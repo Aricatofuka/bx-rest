@@ -4,7 +4,7 @@ import { iBXRestUserFile } from './add'
 /** Parameters of `user.update`. Custom user fields may also be supplied. */
 export interface iBXRestParamUserUpdate {
   ID: number
-  ACTIVE?: boolean
+  ACTIVE?: boolean | 'Y' | 'N'
   EMAIL?: string
   NAME?: string
   LAST_NAME?: string

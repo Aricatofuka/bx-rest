@@ -1,25 +1,26 @@
-import { iBXRestUserKey } from '../user'
 import { iBXRestYesNo } from '../../base/yes-no'
 
 export interface iBXRestUserUserField {
   ID: string,
   ENTITY_ID: "USER",
-  FIELD_NAME: iBXRestUserKey,
-  USER_TYPE_ID: iCustomUserFieldInfoType,
+  FIELD_NAME: string,
+  USER_TYPE_ID: string,
   XML_ID: string | null,
   SORT: string,
   MULTIPLE: iBXRestYesNo,
   MANDATORY: iBXRestYesNo,
-  SHOW_FILTER: 'E' | 'N', // ??? это что вообще?
+  SHOW_FILTER: string,
   SHOW_IN_LIST: iBXRestYesNo,
   EDIT_IN_LIST: iBXRestYesNo,
   IS_SEARCHABLE: iBXRestYesNo,
-  SETTINGS:
-    iCustomUserFieldInfoSETTINGSTypeString
-    | iCustomUserFieldInfoSETTINGSTypeFile
-    | iCustomUserFieldInfoSETTINGSTypeEnumeration
-    | iCustomUserFieldInfoSETTINGSTypeDatetime
+  SETTINGS: Record<string, unknown>
   LIST?: iCustomUserFieldInfoSETTINGSTypeEnumerationLIST[],
+  EDIT_FORM_LABEL?: string | Record<string, string>,
+  LIST_COLUMN_LABEL?: string | Record<string, string>,
+  LIST_FILTER_LABEL?: string | Record<string, string>,
+  ERROR_MESSAGE?: string | Record<string, string>,
+  HELP_MESSAGE?: string | Record<string, string>,
+  USER_TYPE_OWNER?: string,
 }
 
 export interface iCustomUserFieldInfoSETTINGSTypeString {
@@ -52,7 +53,8 @@ export interface iCustomUserFieldInfoSETTINGSTypeEnumerationLIST{
   ID: string,
   SORT: string,
   VALUE: string,
-  DEF: iBXRestYesNo
+  DEF: iBXRestYesNo,
+  XML_ID?: string
 }
 
 export interface iCustomUserFieldInfoSETTINGSTypeDatetime {
@@ -65,6 +67,6 @@ export interface iCustomUserFieldInfoSETTINGSTypeDatetime {
 }
 
 
-export type iCustomUserFieldInfoType = 'string' | 'file' | 'enumeration' | 'datetime'
+export type iCustomUserFieldInfoType = string
 
 

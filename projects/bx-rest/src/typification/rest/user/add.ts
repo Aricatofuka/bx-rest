@@ -57,6 +57,7 @@ export interface iBXRestParamUserAdd {
   UF_DISTRICT?: string
   UF_PHONE_INNER?: string
   EXTRANET?: iBXRestYesNo
-  SONET_GROUP_ID?: number[]
+  SONET_GROUP_ID?: number | number[]
+  MESSAGE_TEXT?: string
   [customField: string]: unknown
 }

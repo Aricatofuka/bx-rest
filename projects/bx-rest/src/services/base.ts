@@ -329,7 +329,7 @@ export function toBool(val: any, throwError = true): boolean {
  *
  * @param val
  */
-export function toBXYorN(val: boolean): string {
+export function toBXYorN(val: boolean | undefined): string {
   return val ? 'Y' : 'N'
 }
 

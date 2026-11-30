@@ -3,7 +3,9 @@ import { iBXRestOptionValues } from '../app/option'
 /** Параметры `user.option.set`. */
 export interface iBXRestParamUserOptionSet {
   /** Настройки: ключ — имя свойства, значение — данные текущего пользователя. */
-  options: iBXRestOptionValues
+  options?: iBXRestOptionValues
+  /** Можно передать настройки напрямую, без объекта `options`. */
+  [setting: string]: unknown
 }
 
 /** Параметры `user.option.get`. */

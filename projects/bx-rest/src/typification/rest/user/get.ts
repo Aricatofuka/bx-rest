@@ -1,14 +1,20 @@
 import { iBXRestYesNo } from '../base/yes-no'
+import { iBXRestParamSort } from '../base/sort'
 import { iBXRestBaseParam } from '../support'
-import { iBXRestOrderOption } from '../base/order-options'
 import { iAllBXGender } from './user'
 
 
 export interface iBXRestParamUserGet extends iBXRestBaseParam {
-  // ID?: number[] | number // по ID так больше не делаем так как FILTER все перебивает к чертям собачим
   FILTER?: iBXRestParamUserGetFilter
-  order?: iBXRestOrderOption
-  ADMIN_MODE?: string
+  /** Поле сортировки; без него используется ID. */
+  sort?: string
+  /** Направление сортировки. */
+  order?: iBXRestParamSort
+  /** Возвращаемые поля; поддерживаются маски `*` и `UF_*`. */
+  select?: string[]
+  /** Размер копии фотографии в `PERSONAL_PHOTO`. */
+  IMAGE_RESIZE?: 'small' | 'medium' | 'large'
+  ADMIN_MODE?: boolean
 }
 
 
@@ -29,13 +35,13 @@ export interface iBXRestParamUserGetFilter {
    * extranet - пользователь экстранета
    * email - почтовый пользователь
    */
-  USER_TYPE?: 'employee' | 'extranet' | 'email'
+  USER_TYPE?: 'employee' | 'extranet' | 'email' | 'bot'
   /**
    * При значении true исключает из запроса уволенных пользователей.
    * False показывает только уволенных
    * Отсутствие указателя показывает и тех и других
    */
-  ACTIVE?: boolean | null
+  ACTIVE?: boolean
   EMAIL?: string
   NAME?: string
   LAST_NAME?: string
@@ -54,11 +60,23 @@ export interface iBXRestParamUserGetFilter {
   PERSONAL_STATE?: string
   PERSONAL_ZIP?: string
   PERSONAL_COUNTRY?: string
-  TIME_ZONE?: string
-  TIME_ZONE_OFFSET?: string
+  PERSONAL_MAILBOX?: string
+  PERSONAL_NOTES?: string
   WORK_COMPANY?: string
   WORK_POSITION?: string
   WORK_PHONE?: string
+  WORK_DEPARTMENT?: string
+  WORK_WWW?: string
+  WORK_FAX?: string
+  WORK_PAGER?: string
+  WORK_STREET?: string
+  WORK_MAILBOX?: string
+  WORK_CITY?: string
+  WORK_STATE?: string
+  WORK_ZIP?: string
+  WORK_COUNTRY?: string
+  WORK_PROFILE?: string
+  WORK_NOTES?: string
   UF_INTERESTS?: string
   UF_SKILLS?: string
   UF_WEB_SITES?: string
@@ -68,4 +86,6 @@ export interface iBXRestParamUserGetFilter {
   UF_TWITTER?: string
   UF_SKYPE?: string
   UF_DISTRICT?: string
+  /** Custom profile fields, including fields created in the portal. */
+  [field: string]: unknown
 }
