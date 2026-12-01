@@ -2,6 +2,7 @@ import { Navvy } from '../../../services/navvy'
 import {
   iBXRestCrmObject,
   iBXRestCrmParams,
+  iBXRestParamCrmId,
   iBXRestParamCrmItemEntityId
 } from '../../../typification/rest/crm'
 import { $add, $crm, $delete, $get, $item, $list, $pay, $payment, $unpay, $update } from '../../../consts/part-name-methods'
@@ -37,8 +38,8 @@ export class BXRestNavvyCrmItemPayment {
   /**
    * Возвращает краткую информацию об оплате
    */
-  get(param: iBXRestCrmParams) {
-    return this.Navvy.simple<iBXRestCrmObject, iBXRestCrmObject, iBXRestCrmParams>([$crm, $item, $payment, $get], param)
+  get(param: iBXRestParamCrmId) {
+    return this.Navvy.simple<iBXRestCrmObject, iBXRestCrmObject, iBXRestParamCrmId>([$crm, $item, $payment, $get], param)
   }
 
   /**

@@ -1,5 +1,6 @@
 import { Navvy } from '../../services/navvy'
 import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $addCatalogProduct, $basketItem, $delete, $get, $getFieldsCatalogProduct, $getFieldsExact, $list, $sale, $update, $updateCatalogProduct } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleBasketItem  {
@@ -38,11 +39,11 @@ export class BXRestNavvySaleBasketItem  {
   /**
    * Возвращает элемент корзины по идентификатору
    */
-  public get(param: iBXRestGenericParams = {}) {
+  public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
       iBXRestGenericObject,
       iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestParamSaleGet
     >([$sale, $basketItem, $get], param)
   }
   /**

@@ -1,5 +1,6 @@
 import { Navvy } from '../../services/navvy'
 import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import { iBXRestParamVoteAttachedVoteGet } from '../../typification/rest/vote/attached-vote/get'
 import { $AttachedVote, $download, $get, $getAnswerVoted, $getMany, $getWithVoted, $recall, $resume, $stop, $vote } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoteAttachedVote {
@@ -19,11 +20,11 @@ export class BXRestNavvyVoteAttachedVote {
   /**
    * Возвращает данные прикреплённого голосования
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamVoteAttachedVoteGet) {
     return this.Navvy.simple<
       iBXRestGenericObject,
       iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestParamVoteAttachedVoteGet
     >([$vote, $AttachedVote, $get], param)
   }
 

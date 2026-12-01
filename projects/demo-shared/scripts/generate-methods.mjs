@@ -41,7 +41,10 @@ writeFileSync(outFile, [
   '  kind: string',
   '}',
   '',
-  `export const CLIENT_METHODS: readonly ClientMethodEntry[] = ${JSON.stringify(methods, null, 2)}`,
+  `export const CLIENT_METHODS = ${JSON.stringify(methods, null, 2)} as const satisfies readonly ClientMethodEntry[]`,
+  '',
+  'type RestMethodOf<Method> = Method extends { rest: infer Rest extends string } ? Rest : never',
+  'export type ClientRestMethod = RestMethodOf<(typeof CLIENT_METHODS)[number]>',
   '',
 ].join('\n'))
 

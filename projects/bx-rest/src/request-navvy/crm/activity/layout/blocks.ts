@@ -1,5 +1,5 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestCrmObject, iBXRestCrmParams } from '../../../../typification/rest/crm'
+import { iBXRestCrmObject, iBXRestCrmParams, iBXRestParamCrmEntityType } from '../../../../typification/rest/crm'
 import { $activity, $blocks, $crm, $delete, $get, $layout, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityLayoutBlocks  {
@@ -15,8 +15,8 @@ export class BXRestNavvyCrmActivityLayoutBlocks  {
   /**
    * Возвращает установленные блоки содержимого дела
    */
-  get(param: iBXRestCrmParams) {
-    return this.Navvy.simple<iBXRestCrmObject[], iBXRestCrmObject[], iBXRestCrmParams>([$crm, $activity, $layout, $blocks, $get], param)
+  get(param: iBXRestParamCrmEntityType) {
+    return this.Navvy.simple<iBXRestCrmObject[], iBXRestCrmObject[], iBXRestParamCrmEntityType>([$crm, $activity, $layout, $blocks, $get], param)
   }
 
   /**

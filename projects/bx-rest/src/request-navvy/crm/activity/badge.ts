@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/crm'
+import { iBXRestCrmObject, iBXRestCrmParams, iBXRestParamCrmActivityCode } from '../../../typification/rest/crm'
 import { $activity, $add, $badge, $crm, $delete, $get, $list } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityBadge  {
@@ -22,8 +22,8 @@ export class BXRestNavvyCrmActivityBadge  {
   /**
    * Возвращает информацию о значке дела
    */
-  get(param: iBXRestCrmParams) {
-    return this.Navvy.simple<iBXRestCrmObject, iBXRestCrmObject, iBXRestCrmParams>([$crm, $activity, $badge, $get], param)
+  get(param: iBXRestParamCrmActivityCode) {
+    return this.Navvy.simple<iBXRestCrmObject, iBXRestCrmObject, iBXRestParamCrmActivityCode>([$crm, $activity, $badge, $get], param)
   }
 
   /**

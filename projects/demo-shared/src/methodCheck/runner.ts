@@ -3,10 +3,11 @@
 // Остальные методы пока не проверяются, в таблице они отмечены как пропущенные.
 import { defaultIfEmpty, firstValueFrom, from, type ObservableInput } from 'rxjs'
 import { BXRestNavvy, BXRestSettings, isBXRestAnswerSuccess, type BXRestRequestLogEntry } from 'bx-rest'
-import { CLIENT_METHODS } from '../generated/clientMethods'
+import type { ClientRestMethod } from '../generated/clientMethods'
 import { t } from '../i18n'
 import { isListMethod, isSingleGet, type MethodPhase, phaseOf, sectionOf } from './classify'
 import { mappingIssues } from './mapping'
+import { METHOD_CHECK_METHODS, readMethodFor } from './read-methods'
 import { type ScenarioContext, type ScenarioStep, WRITE_SCENARIOS, type WriteScenario } from './scenarios'
 
 export type CheckStatus = 'pending' | 'ok' | 'mapping' | 'api-error' | 'error' | 'skipped'
@@ -60,6 +61,8 @@ export interface MethodCheckOptions {
   onRow?(row: CheckRow): void
   /** Свой клиент. По умолчанию — из текущих `BXRestSettings` с очередью и повтором */
   client?: BXRestNavvy
+  /** Параметры, переопределяющие defaults реестра, по REST-имени метода */
+  paramOverrides?: Partial<Record<ClientRestMethod, Readonly<Record<string, unknown>>>>
 }
 
 /** Тип сделки в универсальных методах CRM (`entityTypeId`) */
@@ -118,12 +121,12 @@ interface HttpTimer {
 
 /** Строки таблицы для всех методов клиента, ещё без результата */
 export function createCheckRows(): CheckRow[] {
-  return CLIENT_METHODS.map((method, index) => ({
+  return METHOD_CHECK_METHODS.map((method, index) => ({
     index,
     path: method.path,
-    rest: method.rest,
+    rest: 'rest' in method ? method.rest : undefined,
     kind: method.kind,
-    phase: phaseOf(method.rest),
+    phase: phaseOf('rest' in method ? method.rest : undefined),
     status: 'pending',
     details: '',
   }))
@@ -145,7 +148,7 @@ export async function runMethodCheck(options: MethodCheckOptions): Promise<Check
   for (const row of reads) {
     if (options.signal?.aborted) break
     step(row.rest)
-    await checkRead(client, row, readCtx, requests)
+    await checkRead(client, row, readCtx, requests, options.paramOverrides)
     progress.done++
     report(row)
   }
@@ -177,15 +180,27 @@ function orderReads(reads: CheckRow[]): CheckRow[] {
   return [...reads].sort((a, b) => rank(a) - rank(b) || a.index - b.index)
 }
 
-async function checkRead(client: BXRestNavvy, row: CheckRow, ctx: ReadContext, requests: Requests) {
+async function checkRead(
+  client: BXRestNavvy,
+  row: CheckRow,
+  ctx: ReadContext,
+  requests: Requests,
+  paramOverrides: MethodCheckOptions['paramOverrides'],
+) {
   const rest = row.rest!
-  let params: object | undefined = {}
+  const definition = readMethodFor(rest)
+  let params: object | undefined = definition?.defaultParams ?? {}
   const override = READ_PARAMS[rest]
   if (override) {
-    params = override(ctx)
+    const contextualParams = override(ctx)
+    params = contextualParams === undefined
+      ? undefined
+      : { ...(params ?? {}), ...contextualParams }
   } else if (isSingleGet(rest)) {
-    params = singleGetParams(client, row.path, ctx.firstIds[sectionOf(rest)])
+    if (!definition) params = singleGetParams(client, row.path, ctx.firstIds[sectionOf(rest)])
   }
+  const configuredParams = paramOverrides?.[rest as ClientRestMethod]
+  if (params !== undefined && configuredParams) params = { ...params, ...configuredParams }
   if (params === undefined) {
     row.status = 'skipped'
     row.details = t.methodCheck.reasons.noParams
@@ -193,7 +208,11 @@ async function checkRead(client: BXRestNavvy, row: CheckRow, ctx: ReadContext, r
   }
   row.params = params
 
-  const outcome = await check(() => callMethod(client, row.path, params), requests, `${rest}|${JSON.stringify(params)}`)
+  const outcome = await check(
+    () => definition ? definition.invoke(client, params!) : callMethod(client, row.path, params),
+    requests,
+    `${rest}|${JSON.stringify(params)}`,
+  )
   Object.assign(row, outcome.row)
   if (outcome.result === undefined) return
 

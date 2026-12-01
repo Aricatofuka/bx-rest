@@ -1,5 +1,6 @@
 import { Navvy } from '../../services/navvy'
 import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $delete, $get, $getFieldsExact, $list, $modify, $propertyValue, $sale } from '../../consts/part-name-methods'
 
 export class BXRestNavvySalePropertyValue  {
@@ -18,11 +19,11 @@ export class BXRestNavvySalePropertyValue  {
   /**
    * Возвращает значение свойства заказа по идентификатору
    */
-  public get(param: iBXRestGenericParams = {}) {
+  public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
       iBXRestGenericObject,
       iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestParamSaleGet
     >([$sale, $propertyValue, $get], param)
   }
   /**

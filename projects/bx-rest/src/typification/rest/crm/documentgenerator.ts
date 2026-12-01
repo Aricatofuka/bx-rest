@@ -102,7 +102,7 @@ export interface iBXRestParamCrmDocumentGeneratorTemplateUpdate {
 }
 
 export interface iBXRestParamCrmDocumentGeneratorTemplateGet {
-  id: number
+  templateId: number
 }
 
 export interface iBXRestParamCrmDocumentGeneratorTemplateList extends iBXRestPagination {
@@ -116,9 +116,7 @@ export interface iBXRestParamCrmDocumentGeneratorTemplateDelete {
 }
 
 export interface iBXRestParamCrmDocumentGeneratorTemplateGetFields {
-  id: number
-  entityTypeId: number
-  entityId?: number
+  templateId: number
   values?: iBXRestDocumentGeneratorValues
 }
 

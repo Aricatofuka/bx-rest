@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestTasksObject, iBXRestTasksParams } from '../../../typification/rest/tasks'
+import { iBXRestParamTasksTaskId, iBXRestTasksObject } from '../../../typification/rest/tasks'
 import { $history, $list, $task, $tasks } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTaskHistory  {
@@ -8,8 +8,8 @@ export class BXRestNavvyTasksTaskHistory  {
   /**
    * Возвращает историю задачи
    */
-  list(param: iBXRestTasksParams) {
-    return this.Navvy.simple<iBXRestTasksObject, iBXRestTasksObject, iBXRestTasksParams>([$tasks, $task, $history, $list], param)
+  list(param: iBXRestParamTasksTaskId) {
+    return this.Navvy.simple<iBXRestTasksObject, iBXRestTasksObject, iBXRestParamTasksTaskId>([$tasks, $task, $history, $list], param)
   }
 }
 

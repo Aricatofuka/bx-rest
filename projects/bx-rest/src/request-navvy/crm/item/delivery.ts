@@ -1,7 +1,7 @@
 import { Navvy } from '../../../services/navvy'
 import {
   iBXRestCrmObject,
-  iBXRestCrmParams,
+  iBXRestParamCrmId,
   iBXRestParamCrmItemEntityId
 } from '../../../typification/rest/crm'
 import { $crm, $delivery, $get, $item, $list } from '../../../consts/part-name-methods'
@@ -12,8 +12,8 @@ export class BXRestNavvyCrmItemDelivery {
   /**
    * Возвращает информацию о доставке по идентификатору
    */
-  get(param: iBXRestCrmParams) {
-    return this.Navvy.simple<iBXRestCrmObject, iBXRestCrmObject, iBXRestCrmParams>([$crm, $item, $delivery, $get], param)
+  get(param: iBXRestParamCrmId) {
+    return this.Navvy.simple<iBXRestCrmObject, iBXRestCrmObject, iBXRestParamCrmId>([$crm, $item, $delivery, $get], param)
   }
 
   /**

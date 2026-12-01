@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/crm'
+import { iBXRestCrmObject, iBXRestCrmParams, iBXRestParamCrmActivityId } from '../../../typification/rest/crm'
 import { $activity, $add, $binding, $crm, $delete, $list, $move } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityBinding  {
@@ -22,8 +22,8 @@ export class BXRestNavvyCrmActivityBinding  {
   /**
    * Возвращает список привязок дела к элементам CRM
    */
-  list(param: iBXRestCrmParams) {
-    return this.Navvy.simple<iBXRestCrmObject[], iBXRestCrmObject[], iBXRestCrmParams>([$crm, $activity, $binding, $list], param)
+  list(param: iBXRestParamCrmActivityId) {
+    return this.Navvy.simple<iBXRestCrmObject[], iBXRestCrmObject[], iBXRestParamCrmActivityId>([$crm, $activity, $binding, $list], param)
   }
 
   /**

@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/crm'
+import { iBXRestCrmObject, iBXRestCrmParams, iBXRestParamCrmId } from '../../../typification/rest/crm'
 import { $activity, $add, $configurable, $crm, $get, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityConfigurable  {
@@ -15,8 +15,8 @@ export class BXRestNavvyCrmActivityConfigurable  {
   /**
    * Возвращает настраиваемое дело по идентификатору
    */
-  get(param: iBXRestCrmParams) {
-    return this.Navvy.simple<iBXRestCrmObject, iBXRestCrmObject, iBXRestCrmParams>([$crm, $activity, $configurable, $get], param)
+  get(param: iBXRestParamCrmId) {
+    return this.Navvy.simple<iBXRestCrmObject, iBXRestCrmObject, iBXRestParamCrmId>([$crm, $activity, $configurable, $get], param)
   }
 
   /**

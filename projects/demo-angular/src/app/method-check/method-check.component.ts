@@ -8,6 +8,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar'
 import { MatSelectModule } from '@angular/material/select'
 import { MatTableDataSource, MatTableModule } from '@angular/material/table'
 import { formatResultValueHtml, t } from 'bx-rest-demo-shared'
+import { environment } from '../../environments/environment'
 // Отдельная точка входа: проверка тянет список всех методов клиента, а этот компонент
 // грузится только при открытии вкладки (см. @defer в app.component.html)
 import {
@@ -320,6 +321,7 @@ export class MethodCheckComponent implements AfterViewInit, OnDestroy {
       this.rows = await runMethodCheck({
         write: this.write,
         signal: this.abort.signal,
+        paramOverrides: environment.methodCheckParams,
         onProgress: progress => (this.progress = progress),
         onRow: row => {
           if (row.status !== 'skipped') this.log = [row, ...this.log].slice(0, LOG_SIZE)

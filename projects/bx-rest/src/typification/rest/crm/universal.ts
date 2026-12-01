@@ -159,6 +159,19 @@ export interface iBXRestParamCrmEntityType {
   entityTypeId: number
 }
 
+/** Required parameters for activity methods that read a single entity. */
+export interface iBXRestParamCrmId {
+  id: number
+}
+
+export interface iBXRestParamCrmActivityCode {
+  code: string
+}
+
+export interface iBXRestParamCrmActivityId {
+  activityId: number
+}
+
 export interface iBXRestParamCrmTypeId {
   id: number
 }
@@ -267,7 +280,7 @@ export interface iBXRestParamCrmItemDetailsConfigurationGet {
 
 export interface iBXRestParamCrmStageHistoryList
   extends iBXRestPagination, Record<string, unknown> {
-  entityTypeId?: number
+  entityTypeId: number
   order?: Record<string, 'ASC' | 'DESC'>
   filter?: iBXRestCrmFields
   select?: string[]

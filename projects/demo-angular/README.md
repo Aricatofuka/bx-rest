@@ -97,6 +97,29 @@ npm start
 через очередь `throttle`, не больше двух в секунду, поэтому полная проверка
 занимает несколько минут.
 
+Для методов с обязательными параметрами проверка использует типизированный
+реестр со значениями по умолчанию. Если порталу нужны реальные ID,
+переопределите их в `src/environments/environment.ts` в объекте
+`methodCheckParams`, используя REST-имя метода в качестве ключа:
+
+```typescript
+import type { ClientRestMethod } from 'bx-rest-demo-shared/method-check'
+
+export const environment = {
+  methodCheckParams: {
+    'booking.v1.booking.client.list': { bookingId: 42 },
+    'catalog.product.get': { id: 128 },
+  } satisfies Partial<Record<ClientRestMethod, Readonly<Record<string, unknown>>>>,
+}
+```
+
+`ClientRestMethod` импортируется как тип из `bx-rest-demo-shared/method-check`;
+редактор подсказывает имена REST-методов и сборка проверяет ключи конфигурации.
+
+Ключи и значения `environment.ts` входят в браузерную сборку, поэтому храните
+там только параметры запросов, например ID записей, и не помещайте токены или
+URL входящих вебхуков.
+
 Клик по строке таблицы раскрывает подробности: адрес (`rest/` или
 `rest/api/`), HTTP-статус, параметры запроса, полный ответ портала,
 результат маппера и стек, если что-то упало. Ответ сохраняется только у строк

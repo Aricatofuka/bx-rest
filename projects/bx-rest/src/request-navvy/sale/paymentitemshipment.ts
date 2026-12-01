@@ -1,5 +1,6 @@
 import { Navvy } from '../../services/navvy'
 import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $paymentItemShipment, $sale, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySalePaymentItemShipment  {
@@ -28,11 +29,11 @@ export class BXRestNavvySalePaymentItemShipment  {
   /**
    * Возвращает привязку оплаты к отгрузке
    */
-  public get(param: iBXRestGenericParams = {}) {
+  public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
       iBXRestGenericObject,
       iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestParamSaleGet
     >([$sale, $paymentItemShipment, $get], param)
   }
   /**

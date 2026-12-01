@@ -6,7 +6,7 @@ export interface iBXRestParamTasksTaskId {
 }
 
 export interface iBXRestParamTasksFlowId {
-  id: number
+  flowId: number
 }
 
 export interface iBXRestParamTasksFlowCreate {

@@ -12,7 +12,7 @@ export class BXRestNavvyCrmStageHistory {
    * Возвращает историю движения элемента по стадиям
    * @see https://apidocs.bitrix24.ru/api-reference/crm/crm-stage-history-list.html
    */
-  list(param: iBXRestParamCrmStageHistoryList = {}) {
+  list(param: iBXRestParamCrmStageHistoryList) {
     return this.Navvy.pagNavKeyed<
       { items?: iBXRestCrmObject[] },
       { items?: iBXRestCrmObject[] },
