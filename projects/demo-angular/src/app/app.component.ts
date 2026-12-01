@@ -17,6 +17,8 @@ import {
   type Recipe
 } from 'bx-rest-demo-shared'
 import { BXRestNavvy } from 'bx-rest'
+import bxRestPackage from 'bx-rest/package.json'
+import demoPackage from '../../package.json'
 import { ConnectionFormComponent } from './connection-form/connection-form.component'
 import { RecipePickerComponent } from './recipe-picker/recipe-picker.component'
 import { CodeEditorComponent } from './code-editor/code-editor.component'
@@ -45,6 +47,8 @@ export class AppComponent implements OnInit {
   // Синглтон-клиент через DI — как в README «Использование в Angular».
   private readonly bxRest = inject(BXRestNavvy)
   readonly t = t
+  readonly bxRestVersion = bxRestPackage.version
+  readonly demoVersion = demoPackage.version
 
   connection: Connection = { ...EMPTY_CONNECTION }
   applied = false

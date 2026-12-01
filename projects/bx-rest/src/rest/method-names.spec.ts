@@ -10,7 +10,7 @@ import { listClientMethods } from '../testing/client-methods'
 //   npx vitest run -u projects/bx-rest/src/rest/method-names.spec.ts
 // В CI (переменная окружения CI) снимок только сравнивается, новый не создаётся.
 
-const SNAPSHOT = './__snapshots__/method-names.txt'
+const SNAPSHOT = '../../../demo-shared/method-names.txt'
 
 const HEADER = [
   '# Методы клиента BXRestNavvy: путь -> REST-имя (класс запроса).',

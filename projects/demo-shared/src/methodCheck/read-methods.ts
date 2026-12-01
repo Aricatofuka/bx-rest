@@ -1,10 +1,10 @@
 import type { BXRestNavvy } from 'bx-rest'
 import { CLIENT_METHODS } from '../generated/clientMethods'
 
-interface ReadMethodDefinition {
-  rest: string
-  defaultParams: object
-  invoke(client: BXRestNavvy, params: object): unknown
+interface ReadMethodDefinition<Rest extends string = string, Params extends object = object> {
+  rest: Rest
+  defaultParams: Params
+  invoke(client: BXRestNavvy, params: Params): unknown
 }
 
 /**
@@ -12,19 +12,19 @@ interface ReadMethodDefinition {
  * client signature. Keep required read methods here instead of relying on a
  * string based method lookup.
  */
-function defineReadMethod<Params extends object>(
-  rest: string,
+function defineReadMethod<const Rest extends string, const Params extends object>(
+  rest: Rest,
   defaultParams: Params,
   invoke: (client: BXRestNavvy, params: Params) => unknown,
-): ReadMethodDefinition {
+): ReadMethodDefinition<Lowercase<Rest>, Params> {
   return {
-    rest: rest.toLowerCase(),
+    rest: rest.toLowerCase() as Lowercase<Rest>,
     defaultParams,
     invoke: (client, params) => invoke(client, params as Params),
   }
 }
 
-export const REQUIRED_READ_METHODS: readonly ReadMethodDefinition[] = [
+export const REQUIRED_READ_METHODS = [
   defineReadMethod('booking.v1.booking.client.list', { bookingId: 1 }, (client, params) =>
     client.booking.v1.booking.client.list(params)),
   defineReadMethod('booking.v1.booking.externalData.list', { bookingId: 1 }, (client, params) =>
@@ -43,6 +43,10 @@ export const REQUIRED_READ_METHODS: readonly ReadMethodDefinition[] = [
   defineReadMethod('catalog.extra.get', { id: 1 }, (client, params) => client.catalog.extra.get(params)),
   defineReadMethod('catalog.price.get', { id: 1 }, (client, params) => client.catalog.price.get(params)),
   defineReadMethod('catalog.product.get', { id: 1 }, (client, params) => client.catalog.product.get(params)),
+  defineReadMethod('catalog.product.list', {
+    select: ['id', 'iblockId'] as ['id', 'iblockId'],
+    filter: {},
+  }, (client, params) => client.catalog.product.list(params)),
   defineReadMethod('catalog.product.getFieldsByFilter', { filter: { iblockId: 1 } }, (client, params) =>
     client.catalog.product.getFieldsByFilter(params)),
   defineReadMethod('catalog.product.offer.get', { id: 1 }, (client, params) =>
@@ -155,7 +159,24 @@ export const REQUIRED_READ_METHODS: readonly ReadMethodDefinition[] = [
   defineReadMethod('timeman.schedule.get', { id: 1 }, (client, params) => client.timeMan.schedule.get(params)),
   defineReadMethod('vote.attachedvote.get', { moduleId: 'iblock' }, (client, params) =>
     client.vote.AttachedVote.get(params)),
-]
+] as const
+
+type RequiredParamShape<Value> = Value extends readonly unknown[]
+  ? RequiredParamShape<Value[number]>[]
+  : Value extends object
+    ? { -readonly [Key in keyof Value]-?: RequiredParamShape<Value[Key]> }
+    : Value extends string
+      ? string
+      : Value extends number
+        ? number
+        : Value extends boolean
+          ? boolean
+          : Value
+
+/** Required method keys and parameter fields that the demo must configure with test defaults. */
+export type RequiredReadMethodParams = {
+  [Definition in (typeof REQUIRED_READ_METHODS)[number] as Definition['rest']]: RequiredParamShape<Definition['defaultParams']>
+}
 
 export function readMethodFor(rest: string | undefined): ReadMethodDefinition | undefined {
   return rest ? REQUIRED_READ_METHODS.find(method => method.rest === rest.toLowerCase()) : undefined

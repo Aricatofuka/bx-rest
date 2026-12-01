@@ -5,8 +5,29 @@
 }
 
 .app__header h1 {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 24px;
+}
+
+.app__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.app__version {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--mat-sys-surface-container-high);
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.app__version--demo {
+  background: var(--mat-sys-surface-container);
 }
 
 .app__header p {

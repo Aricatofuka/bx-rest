@@ -97,19 +97,24 @@ npm start
 через очередь `throttle`, не больше двух в секунду, поэтому полная проверка
 занимает несколько минут.
 
-Для методов с обязательными параметрами проверка использует типизированный
-реестр со значениями по умолчанию. Если порталу нужны реальные ID,
-переопределите их в `src/environments/environment.ts` в объекте
-`methodCheckParams`, используя REST-имя метода в качестве ключа:
+Параметры методов для проверки собраны в одном месте:
+`src/environments/environment.ts`, в объекте `methodCheckParams`. Там уже
+заданы тестовые значения по умолчанию для методов из типизированного реестра;
+если параметр не указан в этом объекте, проверка возьмёт его из реестра.
+Сборка проверяет, что для каждого метода реестра настроены все обязательные
+параметры. Если добавить метод в `REQUIRED_READ_METHODS` и забыть его параметры
+в `environment.ts`, Angular-сборка завершится ошибкой TypeScript.
+Поменяйте тестовое значение на ID, существующий на вашем портале, если хотите
+проверить ответ метода на реальной записи:
 
 ```typescript
 import type { ClientRestMethod } from 'bx-rest-demo-shared/method-check'
 
 export const environment = {
   methodCheckParams: {
-    'booking.v1.booking.client.list': { bookingId: 42 },
+    'booking.v1.booking.client.list': { bookingId: 1 },
     'catalog.product.get': { id: 128 },
-  } satisfies Partial<Record<ClientRestMethod, Readonly<Record<string, unknown>>>>,
+  } satisfies Partial<Record<Lowercase<ClientRestMethod>, Readonly<Record<string, unknown>>>>,
 }
 ```
 
@@ -129,7 +134,7 @@ URL входящих вебхуков.
 
 Логика проверки лежит в `bx-rest-demo-shared` (отдельная точка входа
 `bx-rest-demo-shared/method-check`), список методов генерируется из снимка
-`projects/bx-rest/src/rest/__snapshots__/method-names.txt`.
+`projects/demo-shared/method-names.txt`.
 
 Язык интерфейса определяется автоматически по `navigator.language`
 (русский — если он русский, иначе английский), без переключателя — см.

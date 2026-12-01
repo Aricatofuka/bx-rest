@@ -1,7 +1,7 @@
 // Список методов клиента BXRestNavvy для проверки методов в демо.
 //
-// Источник — снимок projects/bx-rest/src/rest/__snapshots__/method-names.txt. Его пишет
-// и сверяет с клиентом тест method-names.spec.ts, поэтому список всегда совпадает с клиентом.
+// Источник — method-names.txt в корне demo-shared. Его пишет и сверяет с клиентом тест
+// method-names.spec.ts, поэтому список всегда совпадает с клиентом.
 // Результат — src/generated/clientMethods.ts, в git он не попадает.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 
 const demoSharedDir = dirname(dirname(fileURLToPath(import.meta.url)))
 const repoRoot = dirname(dirname(demoSharedDir))
-const snapshot = join(repoRoot, 'projects', 'bx-rest', 'src', 'rest', '__snapshots__', 'method-names.txt')
+const snapshot = join(demoSharedDir, 'method-names.txt')
 const outFile = join(demoSharedDir, 'src', 'generated', 'clientMethods.ts')
 
 const methods = []

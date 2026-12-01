@@ -62,7 +62,7 @@ export interface MethodCheckOptions {
   /** Свой клиент. По умолчанию — из текущих `BXRestSettings` с очередью и повтором */
   client?: BXRestNavvy
   /** Параметры, переопределяющие defaults реестра, по REST-имени метода */
-  paramOverrides?: Partial<Record<ClientRestMethod, Readonly<Record<string, unknown>>>>
+  paramOverrides?: Partial<Record<Lowercase<ClientRestMethod>, Readonly<Record<string, unknown>>>>
 }
 
 /** Тип сделки в универсальных методах CRM (`entityTypeId`) */
@@ -186,7 +186,7 @@ async function checkRead(
   ctx: ReadContext,
   requests: Requests,
   paramOverrides: MethodCheckOptions['paramOverrides'],
-) {
+): Promise<void> {
   const rest = row.rest!
   const definition = readMethodFor(rest)
   let params: object | undefined = definition?.defaultParams ?? {}
@@ -199,7 +199,7 @@ async function checkRead(
   } else if (isSingleGet(rest)) {
     if (!definition) params = singleGetParams(client, row.path, ctx.firstIds[sectionOf(rest)])
   }
-  const configuredParams = paramOverrides?.[rest as ClientRestMethod]
+  const configuredParams = paramOverrides?.[rest.toLowerCase() as Lowercase<ClientRestMethod>]
   if (params !== undefined && configuredParams) params = { ...params, ...configuredParams }
   if (params === undefined) {
     row.status = 'skipped'

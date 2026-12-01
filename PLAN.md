@@ -53,7 +53,7 @@
 
 ## 3. Проверка методов в демо
 
-Вкладка «Проверка методов» в demo-angular вызывает методы клиента на подключённом портале. Интерфейс — [method-check.component.ts](projects/demo-angular/src/app/method-check/method-check.component.ts), логика — в [demo-shared/src/methodCheck](projects/demo-shared/src/methodCheck), это отдельная точка входа `bx-rest-demo-shared/method-check`. Список методов генерируется из снимка `method-names.txt`.
+Вкладка «Проверка методов» в demo-angular вызывает методы клиента на подключённом портале. Интерфейс — [method-check.component.ts](projects/demo-angular/src/app/method-check/method-check.component.ts), логика — в [demo-shared/src/methodCheck](projects/demo-shared/src/methodCheck), это отдельная точка входа `bx-rest-demo-shared/method-check`. Список методов хранится в `projects/demo-shared/method-names.txt` и сверяется тестом клиента.
 
 Порядок проверки:
 
