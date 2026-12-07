@@ -6,7 +6,7 @@ export class BXRestMapDepartment {
       if (dep.PARENT) {
         return {
           ID: Number(dep.ID),
-          UF_HEAD: Number(dep.UF_HEAD),
+          ...(dep.UF_HEAD === undefined ? {} : { UF_HEAD: Number(dep.UF_HEAD) }),
           PARENT: Number(dep.PARENT),
           NAME: dep.NAME,
           SORT: dep.SORT,
@@ -14,7 +14,7 @@ export class BXRestMapDepartment {
       } else {
         return {
           ID: Number(dep.ID),
-          UF_HEAD: Number(dep.UF_HEAD),
+          ...(dep.UF_HEAD === undefined ? {} : { UF_HEAD: Number(dep.UF_HEAD) }),
           NAME: dep.NAME,
           SORT: dep.SORT,
         }

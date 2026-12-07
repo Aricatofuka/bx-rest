@@ -45,23 +45,23 @@ export const REQUIRED_READ_METHODS = [
   defineReadMethod('catalog.product.get', { id: 1 }, (client, params) => client.catalog.product.get(params)),
   defineReadMethod('catalog.product.list', {
     select: ['id', 'iblockId'] as ['id', 'iblockId'],
-    filter: {},
+    filter: { iblockId: 2 },
   }, (client, params) => client.catalog.product.list(params)),
-  defineReadMethod('catalog.product.getFieldsByFilter', { filter: { iblockId: 1 } }, (client, params) =>
+  defineReadMethod('catalog.product.getFieldsByFilter', { filter: { iblockId: 2 } }, (client, params) =>
     client.catalog.product.getFieldsByFilter(params)),
   defineReadMethod('catalog.product.offer.get', { id: 1 }, (client, params) =>
     client.catalog.product.offer.get(params)),
-  defineReadMethod('catalog.product.offer.getFieldsByFilter', { filter: { iblockId: 1 } }, (client, params) =>
+  defineReadMethod('catalog.product.offer.getFieldsByFilter', { filter: { iblockId: 2 } }, (client, params) =>
     client.catalog.product.offer.getFieldsByFilter(params)),
   defineReadMethod('catalog.product.service.get', { id: 1 }, (client, params) =>
     client.catalog.product.service.get(params)),
-  defineReadMethod('catalog.product.service.getFieldsByFilter', { filter: { iblockId: 1 } }, (client, params) =>
+  defineReadMethod('catalog.product.service.getFieldsByFilter', { filter: { iblockId: 2 } }, (client, params) =>
     client.catalog.product.service.getFieldsByFilter(params)),
   defineReadMethod('catalog.product.sku.get', { id: 1 }, (client, params) =>
     client.catalog.product.sku.get(params)),
-  defineReadMethod('catalog.product.sku.getFieldsByFilter', { filter: { iblockId: 1 } }, (client, params) =>
+  defineReadMethod('catalog.product.sku.getFieldsByFilter', { filter: { iblockId: 2 } }, (client, params) =>
     client.catalog.product.sku.getFieldsByFilter(params)),
-  defineReadMethod('catalog.productImage.get', { id: 1 }, (client, params) =>
+  defineReadMethod('catalog.productImage.get', { productId: 1, id: 1 }, (client, params) =>
     client.catalog.productImage.get(params)),
   defineReadMethod('catalog.productImage.list', { productId: 1 }, (client, params) =>
     client.catalog.productImage.list(params)),
@@ -78,7 +78,7 @@ export const REQUIRED_READ_METHODS = [
     client.crm.activity.binding.list(params)),
   defineReadMethod('crm.activity.configurable.get', { id: 1 }, (client, params) =>
     client.crm.activity.configurable.get(params)),
-  defineReadMethod('crm.activity.layout.blocks.get', { entityTypeId: 2 }, (client, params) =>
+  defineReadMethod('crm.activity.layout.blocks.get', { entityTypeId: 2, entityId: 1 }, (client, params) =>
     client.crm.activity.layout.blocks.get(params)),
   defineReadMethod('crm.category.fields', { entityTypeId: 2 }, (client, params) =>
     client.crm.category.fields(params)),
@@ -90,7 +90,7 @@ export const REQUIRED_READ_METHODS = [
     client.crm.documentGenerator.document.getFields(params)),
   defineReadMethod('crm.documentgenerator.template.get', { templateId: 1 }, (client, params) =>
     client.crm.documentGenerator.template.get(params)),
-  defineReadMethod('crm.documentgenerator.template.getfields', { templateId: 1 }, (client, params) =>
+  defineReadMethod('crm.documentgenerator.template.getfields', { templateId: 1, entityTypeId: 2 }, (client, params) =>
     client.crm.documentGenerator.template.getFields(params)),
   defineReadMethod('crm.item.delivery.get', { id: 1 }, (client, params) => client.crm.item.delivery.get(params)),
   defineReadMethod('crm.item.delivery.list', { entityId: 1, entityTypeId: 2 }, (client, params) =>
@@ -150,14 +150,14 @@ export const REQUIRED_READ_METHODS = [
   defineReadMethod('tasks.flow.flow.get', { flowId: 1 }, (client, params) => client.tasks.flow.Flow.get(params)),
   defineReadMethod('tasks.task.history.list', { taskId: 1 }, (client, params) => client.tasks.task.history.list(params)),
   defineReadMethod('tasks.task.result.list', { taskId: 1 }, (client, params) => client.tasks.task.result.list(params)),
-  defineReadMethod('tasks.template.checklist.get', { templateId: 1 }, (client, params) =>
+  defineReadMethod('tasks.template.checklist.get', { templateId: 1, checkListItemId: 1 }, (client, params) =>
     client.tasks.template.checklist.get(params)),
   defineReadMethod('tasks.template.checklist.list', { templateId: 1 }, (client, params) =>
     client.tasks.template.checklist.list(params)),
   defineReadMethod('tasks.template.get', { templateId: 1 }, (client, params) => client.tasks.template.get(params)),
 
   defineReadMethod('timeman.schedule.get', { id: 1 }, (client, params) => client.timeMan.schedule.get(params)),
-  defineReadMethod('vote.attachedvote.get', { moduleId: 'iblock' }, (client, params) =>
+  defineReadMethod('vote.attachedvote.get', { moduleId: 'iblock', entityType: 'element', entityId: 1 }, (client, params) =>
     client.vote.AttachedVote.get(params)),
 ] as const
 

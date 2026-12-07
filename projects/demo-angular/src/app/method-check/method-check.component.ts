@@ -14,6 +14,8 @@ import { environment } from '../../environments/environment'
 import {
   checkReportCsv,
   checkReportJson,
+  createCheckClient,
+  createBookingTestData,
   PHASE_ORDER,
   runMethodCheck,
   summarize,
@@ -22,6 +24,7 @@ import {
   type CheckStatus,
   type CheckSummary
 } from 'bx-rest-demo-shared/method-check'
+import type { BookingTestDataIds } from 'bx-rest-demo-shared/method-check'
 
 /** Сколько последних проверенных методов показывать во время проверки */
 const LOG_SIZE = 12
@@ -114,6 +117,19 @@ function paginatorIntl(): MatPaginatorIntl {
       }
 
       @if (summary && !running) {
+        @if (bookingSetupAvailable) {
+          <section class="method-check__booking-setup">
+            <h3>Онлайн-запись не настроена для проверки</h3>
+            <p>Можно создать тестовый тип ресурса, ресурс, бронирование и запись в лист ожидания. Записи останутся в портале.</p>
+            <button mat-raised-button color="primary" [disabled]="bookingSetupRunning" (click)="createBookingData()">
+              {{ bookingSetupRunning ? 'Создаю тестовые данные…' : 'Создать тестовые данные Booking' }}
+            </button>
+            @if (bookingSetupError) { <p class="method-check__warning">{{ bookingSetupError }}</p> }
+            @if (bookingSetupIds) {
+              <p>Создано: тип ресурса #{{ bookingSetupIds.resourceTypeId }}, ресурс #{{ bookingSetupIds.resourceId }}, бронирование #{{ bookingSetupIds.bookingId }}, лист ожидания #{{ bookingSetupIds.waitListId }}.</p>
+            }
+          </section>
+        }
         <h3>{{ t.methodCheck.summaryHeading }}</h3>
         <table class="method-check__summary">
           <thead>
@@ -275,6 +291,9 @@ export class MethodCheckComponent implements AfterViewInit, OnDestroy {
   expanded?: CheckRow
   /** Строка, которую только что скопировали */
   copied?: CheckRow
+  bookingSetupRunning = false
+  bookingSetupError = ''
+  bookingSetupIds?: BookingTestDataIds
 
   private abort?: AbortController
 
@@ -297,6 +316,22 @@ export class MethodCheckComponent implements AfterViewInit, OnDestroy {
 
   get percent(): number {
     return this.progress?.total ? (this.progress.done / this.progress.total) * 100 : 0
+  }
+
+  get bookingSetupAvailable(): boolean {
+    return !this.bookingSetupIds && this.rows.some(row => row.phase === 'read' && row.rest?.startsWith('booking.v1.') && row.status === 'api-error')
+  }
+
+  async createBookingData(): Promise<void> {
+    this.bookingSetupRunning = true
+    this.bookingSetupError = ''
+    try {
+      this.bookingSetupIds = await createBookingTestData(createCheckClient())
+    } catch (error) {
+      this.bookingSetupError = error instanceof Error ? error.message : String(error)
+    } finally {
+      this.bookingSetupRunning = false
+    }
   }
 
   ngAfterViewInit(): void {
@@ -365,11 +400,11 @@ export class MethodCheckComponent implements AfterViewInit, OnDestroy {
   }
 
   downloadJson(): void {
-    this.save(checkReportJson(this.rows), 'application/json', 'json')
+    this.save(checkReportJson(this.dataSource.filteredData), 'application/json', 'json')
   }
 
   downloadCsv(): void {
-    this.save(checkReportCsv(this.rows), 'text/csv;charset=utf-8', 'csv')
+    this.save(checkReportCsv(this.dataSource.filteredData), 'text/csv;charset=utf-8', 'csv')
   }
 
   private save(content: string, type: string, extension: string): void {
