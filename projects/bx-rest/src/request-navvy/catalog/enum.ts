@@ -1,5 +1,8 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestCatalogEnumGetRoundTypesResult,
+  iBXRestCatalogEnumGetStoreDocumentTypesResult
+} from '../../typification/rest/catalog/enum'
 import { $catalog, $enum, $getRoundTypes, $getStoreDocumentTypes } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogEnum  {
@@ -7,25 +10,17 @@ export class BXRestNavvyCatalogEnum  {
 
   /**
    * Возвращает справочник типов округления цен
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/enum/catalog-enum-get-round-types.html
    */
-  public getRoundTypes(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$catalog, $enum, $getRoundTypes], param)
+  public getRoundTypes() {
+    return this.Navvy.simple<iBXRestCatalogEnumGetRoundTypesResult>([$catalog, $enum, $getRoundTypes])
   }
   /**
    * Возвращает справочник типов документов складского учёта
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/enum/catalog-enum-get-store-document-types.html
    */
-  public getStoreDocumentTypes(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([
-    $catalog, $enum, $getStoreDocumentTypes
-  ], param)
+  public getStoreDocumentTypes() {
+    return this.Navvy.simple<iBXRestCatalogEnumGetStoreDocumentTypesResult>([$catalog, $enum, $getStoreDocumentTypes])
   }
 }
 

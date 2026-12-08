@@ -1,5 +1,13 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestLandingRoleGetListResult,
+  iBXRestLandingRoleGetRightsResult,
+  iBXRestParamLandingRoleEnable,
+  iBXRestParamLandingRoleGetList,
+  iBXRestParamLandingRoleGetRights,
+  iBXRestParamLandingRoleSetAccessCodes,
+  iBXRestParamLandingRoleSetRights
+} from '../../typification/rest/landing/role'
 import { $enable, $getList, $getRights, $isEnabled, $landing, $role, $setAccessCodes, $setRights } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingRole  {
@@ -7,62 +15,64 @@ export class BXRestNavvyLandingRole  {
 
   /**
    * Включает модель прав доступа для приложения
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/rights/landing-role-enable.html
    */
-  public enable(param: iBXRestGenericParams = {}) {
+  public enable(param: iBXRestParamLandingRoleEnable) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamLandingRoleEnable
     >([$landing, $role, $enable], param)
   }
   /**
    * Возвращает список ролей модели прав доступа
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/rights/role-model/landing-role-get-list.html
    */
-  public getList(param: iBXRestGenericParams = {}) {
+  public getList(param: iBXRestParamLandingRoleGetList = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingRoleGetListResult,
+      iBXRestLandingRoleGetListResult,
+      iBXRestParamLandingRoleGetList
     >([$landing, $role, $getList], param)
   }
   /**
    * Возвращает права роли модели прав доступа
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/rights/role-model/landing-role-get-rights.html
    */
-  public getRights(param: iBXRestGenericParams = {}) {
+  public getRights(param: iBXRestParamLandingRoleGetRights) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingRoleGetRightsResult,
+      iBXRestLandingRoleGetRightsResult,
+      iBXRestParamLandingRoleGetRights
     >([$landing, $role, $getRights], param)
   }
   /**
    * Проверяет, включена ли модель прав доступа для приложения
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/rights/landing-role-is-enabled.html
    */
-  public isEnabled(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$landing, $role, $isEnabled], param)
+  public isEnabled() {
+    return this.Navvy.simple<boolean>([$landing, $role, $isEnabled])
   }
   /**
    * Назначает роли коды доступа пользователей и групп
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/rights/role-model/landing-role-set-access-codes.html
    */
-  public setAccessCodes(param: iBXRestGenericParams = {}) {
+  public setAccessCodes(param: iBXRestParamLandingRoleSetAccessCodes) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamLandingRoleSetAccessCodes
     >([$landing, $role, $setAccessCodes], param)
   }
   /**
    * Устанавливает права роли модели прав доступа
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/rights/role-model/landing-role-set-rights.html
    */
-  public setRights(param: iBXRestGenericParams = {}) {
+  public setRights(param: iBXRestParamLandingRoleSetRights) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamLandingRoleSetRights
     >([$landing, $role, $setRights], param)
   }
 }

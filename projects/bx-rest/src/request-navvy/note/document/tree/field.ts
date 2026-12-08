@@ -1,5 +1,9 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestNoteDocumentTreeFieldGetResult,
+  iBXRestNoteDocumentTreeFieldListResult,
+  iBXRestParamNoteDocumentTreeFieldList
+} from '../../../../typification/rest/note/document/tree/field'
 import {
   iBXRestNoteCollectionFieldSelect,
   iBXRestNoteDocumentTreeFieldName,
@@ -19,8 +23,8 @@ export class BXRestNavvyNoteDocumentTreeField  {
     iBXRestNoteCollectionFieldSelect
   >) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteDocumentTreeFieldGetResult,
+      iBXRestNoteDocumentTreeFieldGetResult,
       iBXRestParamNoteFieldGet<
         iBXRestNoteDocumentTreeFieldName,
         iBXRestNoteCollectionFieldSelect
@@ -30,12 +34,13 @@ export class BXRestNavvyNoteDocumentTreeField  {
 
   /**
    * Возвращает список полей дерева документов
+   * @see https://apidocs.bitrix24.ru/api-reference/note/document/note-document-tree-field-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamNoteDocumentTreeFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteDocumentTreeFieldListResult,
+      iBXRestNoteDocumentTreeFieldListResult,
+      iBXRestParamNoteDocumentTreeFieldList
     >([$note, $document, $tree, $field, $list], param)
   }
 }

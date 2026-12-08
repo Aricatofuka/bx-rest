@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject } from '../../../typification/rest/common'
+import type { iBXRestNoteDocumentSearchListResult } from '../../../typification/rest/note/document/search'
 import { iBXRestParamNoteDocumentSearchList } from '../../../typification/rest/note'
 import { $document, $list, $note, $search } from '../../../consts/part-name-methods'
 import { BXRestNavvyNoteDocumentSearchField } from './search/field'
@@ -18,8 +18,8 @@ export class BXRestNavvyNoteDocumentSearch  {
    */
   list(param: iBXRestParamNoteDocumentSearchList) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteDocumentSearchListResult,
+      iBXRestNoteDocumentSearchListResult,
       iBXRestParamNoteDocumentSearchList
     >([$note, $document, $search, $list], param)
   }

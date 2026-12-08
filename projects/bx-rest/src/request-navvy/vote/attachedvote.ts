@@ -1,5 +1,19 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamVoteAttachedVoteDownload,
+  iBXRestParamVoteAttachedVoteGetAnswerVoted,
+  iBXRestParamVoteAttachedVoteGetMany,
+  iBXRestParamVoteAttachedVoteGetWithVoted,
+  iBXRestParamVoteAttachedVoteRecall,
+  iBXRestParamVoteAttachedVoteVote,
+  iBXRestVoteAttachedVoteGetAnswerVotedResult,
+  iBXRestVoteAttachedVoteGetManyResult,
+  iBXRestVoteAttachedVoteGetResult,
+  iBXRestVoteAttachedVoteGetWithVotedResult,
+  iBXRestVoteAttachedVoteRecallResult,
+  iBXRestVoteAttachedVoteResumeResult,
+  iBXRestVoteAttachedVoteVoteResult
+} from '../../typification/rest/vote/attachedvote'
 import { iBXRestParamVoteAttachedVoteGet } from '../../typification/rest/vote/attached-vote/get'
 import { $AttachedVote, $download, $get, $getAnswerVoted, $getMany, $getWithVoted, $recall, $resume, $stop, $vote } from '../../consts/part-name-methods'
 
@@ -8,85 +22,111 @@ export class BXRestNavvyVoteAttachedVote {
 
   /**
    * Скачивает отчёт по голосованию
+   * Успешный HTTP-ответ содержит файл без JSON-поля result.
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.download.html
    */
-  download(param: iBXRestGenericParams) {
+  download(param: iBXRestParamVoteAttachedVoteDownload) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      never,
+      never,
+      iBXRestParamVoteAttachedVoteDownload
     >([$vote, $AttachedVote, $download], param)
   }
 
   /**
    * Возвращает данные прикреплённого голосования
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.get.html
    */
   get(param: iBXRestParamVoteAttachedVoteGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestVoteAttachedVoteGetResult,
+      iBXRestVoteAttachedVoteGetResult,
       iBXRestParamVoteAttachedVoteGet
     >([$vote, $AttachedVote, $get], param)
   }
 
   /**
    * Возвращает список проголосовавших за ответ
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.getAnswerVoted.html
    */
-  getAnswerVoted(param: iBXRestGenericParams) {
+  getAnswerVoted(param: iBXRestParamVoteAttachedVoteGetAnswerVoted) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestVoteAttachedVoteGetAnswerVotedResult,
+      iBXRestVoteAttachedVoteGetAnswerVotedResult,
+      iBXRestParamVoteAttachedVoteGetAnswerVoted
     >([$vote, $AttachedVote, $getAnswerVoted], param)
   }
 
   /**
    * Возвращает несколько голосований
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.getMany.html
    */
-  getMany(param: iBXRestGenericParams = {}) {
+  getMany(param: iBXRestParamVoteAttachedVoteGetMany) {
     return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
+      iBXRestVoteAttachedVoteGetManyResult,
+      iBXRestVoteAttachedVoteGetManyResult,
+      iBXRestParamVoteAttachedVoteGetMany
     >([$vote, $AttachedVote, $getMany], param)
   }
 
   /**
    * Возвращает данные голосования вместе со списком проголосовавших
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.getWithVoted.html
    */
-  getWithVoted(param: iBXRestGenericParams) {
+  getWithVoted(param: iBXRestParamVoteAttachedVoteGetWithVoted) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestVoteAttachedVoteGetWithVotedResult,
+      iBXRestVoteAttachedVoteGetWithVotedResult,
+      iBXRestParamVoteAttachedVoteGetWithVoted
     >([$vote, $AttachedVote, $getWithVoted], param)
   }
 
   /**
    * Отзывает голос
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.recall.html
    */
-  recall(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$vote, $AttachedVote, $recall], param)
+  recall(param: iBXRestParamVoteAttachedVoteRecall) {
+    return this.Navvy.simple<
+      iBXRestVoteAttachedVoteRecallResult,
+      iBXRestVoteAttachedVoteRecallResult,
+      iBXRestParamVoteAttachedVoteRecall
+    >([$vote, $AttachedVote, $recall], param)
   }
 
   /**
    * Возобновляет голосование
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.resume.html
    */
-  resume(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$vote, $AttachedVote, $resume], param)
+  resume(param: iBXRestParamVoteAttachedVoteDownload) {
+    return this.Navvy.simple<
+      iBXRestVoteAttachedVoteResumeResult,
+      iBXRestVoteAttachedVoteResumeResult,
+      iBXRestParamVoteAttachedVoteDownload
+    >([$vote, $AttachedVote, $resume], param)
   }
 
   /**
    * Останавливает голосование
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.stop.html
    */
-  stop(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$vote, $AttachedVote, $stop], param)
+  stop(param: iBXRestParamVoteAttachedVoteDownload) {
+    return this.Navvy.simple<
+      iBXRestVoteAttachedVoteResumeResult,
+      iBXRestVoteAttachedVoteResumeResult,
+      iBXRestParamVoteAttachedVoteDownload
+    >([$vote, $AttachedVote, $stop], param)
   }
 
   /**
    * Голосует в прикреплённом голосовании
+   * @see https://apidocs.bitrix24.ru/api-reference/vote/vote.attachedvote.vote.html
    */
-  vote(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$vote, $AttachedVote, $vote], param)
+  vote(param: iBXRestParamVoteAttachedVoteVote) {
+    return this.Navvy.simple<
+      iBXRestVoteAttachedVoteVoteResult,
+      iBXRestVoteAttachedVoteVoteResult,
+      iBXRestParamVoteAttachedVoteVote
+    >([$vote, $AttachedVote, $vote], param)
   }
 }
 

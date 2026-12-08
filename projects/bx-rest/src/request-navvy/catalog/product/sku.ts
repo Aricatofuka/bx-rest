@@ -1,5 +1,13 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestCatalogProductSkuAddResult,
+  iBXRestCatalogProductSkuGetFieldsByFilterResult,
+  iBXRestCatalogProductSkuGetResult,
+  iBXRestCatalogProductSkuListResult,
+  iBXRestParamCatalogProductSkuAdd,
+  iBXRestParamCatalogProductSkuDownload,
+  iBXRestParamCatalogProductSkuUpdate
+} from '../../../typification/rest/catalog/product/sku'
 import {
   iBXRestParamCatalogFieldsByFilter,
   iBXRestParamCatalogGet,
@@ -12,32 +20,35 @@ export class BXRestNavvyCatalogProductSku  {
 
   /**
    * Добавляет товар с вариациями (SKU)
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/sku/catalog-product-sku-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogProductSkuAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductSkuAddResult,
+      iBXRestCatalogProductSkuAddResult,
+      iBXRestParamCatalogProductSkuAdd
     >([$catalog, $product, $sku, $add], param)
   }
   /**
    * Удаляет товар с вариациями
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/sku/catalog-product-sku-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogGet
     >([$catalog, $product, $sku, $delete], param)
   }
   /**
    * Скачивает изображение товара с вариациями
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/sku/catalog-product-sku-download.html
    */
-  public download(param: iBXRestGenericParams = {}) {
+  public download(param: iBXRestParamCatalogProductSkuDownload) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogProductSkuDownload
     >([$catalog, $product, $sku, $download], param)
   }
   /**
@@ -46,8 +57,8 @@ export class BXRestNavvyCatalogProductSku  {
    */
   public get(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductSkuGetResult,
+      iBXRestCatalogProductSkuGetResult,
       iBXRestParamCatalogGet
     >([$catalog, $product, $sku, $get], param)
   }
@@ -57,8 +68,8 @@ export class BXRestNavvyCatalogProductSku  {
    */
   public getFieldsByFilter(param: iBXRestParamCatalogFieldsByFilter) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductSkuGetFieldsByFilterResult,
+      iBXRestCatalogProductSkuGetFieldsByFilterResult,
       iBXRestParamCatalogFieldsByFilter
     >([
     $catalog, $product, $sku, $getFieldsByFilter
@@ -70,19 +81,20 @@ export class BXRestNavvyCatalogProductSku  {
    */
   public list(param: iBXRestParamCatalogProductList) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductSkuListResult,
+      iBXRestCatalogProductSkuListResult,
       iBXRestParamCatalogProductList
     >([$catalog, $product, $sku, $list], param, 'units')
   }
   /**
    * Обновляет товар с вариациями
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/sku/catalog-product-sku-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogProductSkuUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductSkuAddResult,
+      iBXRestCatalogProductSkuAddResult,
+      iBXRestParamCatalogProductSkuUpdate
     >([$catalog, $product, $sku, $update], param)
   }
 }

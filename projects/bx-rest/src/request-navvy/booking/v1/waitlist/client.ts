@@ -1,5 +1,9 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestBookingV1WaitlistClientListResult,
+  iBXRestParamBookingV1WaitlistClientSet,
+  iBXRestParamBookingV1WaitlistClientUnset
+} from '../../../../typification/rest/booking/v1/waitlist/client'
 import { iBXRestParamBookingV1WaitlistClientList } from '../../../../typification/rest/booking'
 import { $booking, $client, $list, $set, $unset, $v1, $waitlist } from '../../../../consts/part-name-methods'
 
@@ -12,31 +16,33 @@ export class BXRestNavvyBookingV1WaitlistClient  {
    */
   list(param: iBXRestParamBookingV1WaitlistClientList) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestBookingV1WaitlistClientListResult,
+      iBXRestBookingV1WaitlistClientListResult,
       iBXRestParamBookingV1WaitlistClientList
     >([$booking, $v1, $waitlist, $client, $list], param)
   }
 
   /**
    * Добавляет клиентов к записи в лист ожидания
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/waitlist/client/booking-v1-waitlist-client-set.html
    */
-  set(param: iBXRestGenericParams) {
+  set(param: iBXRestParamBookingV1WaitlistClientSet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamBookingV1WaitlistClientSet
     >([$booking, $v1, $waitlist, $client, $set], param)
   }
 
   /**
    * Удаляет клиентов из записи в лист ожидания
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/waitlist/client/booking-v1-waitlist-client-unset.html
    */
-  unset(param: iBXRestGenericParams) {
+  unset(param: iBXRestParamBookingV1WaitlistClientUnset) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamBookingV1WaitlistClientUnset
     >([$booking, $v1, $waitlist, $client, $unset], param)
   }
 }

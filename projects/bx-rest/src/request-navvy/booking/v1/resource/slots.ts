@@ -1,5 +1,9 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestBookingV1ResourceSlotsListResult,
+  iBXRestParamBookingV1ResourceSlotsSet,
+  iBXRestParamBookingV1ResourceSlotsUnset
+} from '../../../../typification/rest/booking/v1/resource/slots'
 import { iBXRestParamBookingV1ResourceSlotsList } from '../../../../typification/rest/booking'
 import { $booking, $list, $resource, $set, $slots, $unset, $v1 } from '../../../../consts/part-name-methods'
 
@@ -12,31 +16,33 @@ export class BXRestNavvyBookingV1ResourceSlots  {
    */
   list(param: iBXRestParamBookingV1ResourceSlotsList) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestBookingV1ResourceSlotsListResult,
+      iBXRestBookingV1ResourceSlotsListResult,
       iBXRestParamBookingV1ResourceSlotsList
     >([$booking, $v1, $resource, $slots, $list], param)
   }
 
   /**
    * Устанавливает слоты для ресурса
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/resource/slots/booking-v1-resource-slots-set.html
    */
-  set(param: iBXRestGenericParams) {
+  set(param: iBXRestParamBookingV1ResourceSlotsSet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamBookingV1ResourceSlotsSet
     >([$booking, $v1, $resource, $slots, $set], param)
   }
 
   /**
    * Удаляет слоты для ресурса
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/resource/slots/booking-v1-resource-slots-unset.html
    */
-  unset(param: iBXRestGenericParams) {
+  unset(param: iBXRestParamBookingV1ResourceSlotsUnset) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamBookingV1ResourceSlotsUnset
     >([$booking, $v1, $resource, $slots, $unset], param)
   }
 }

@@ -1,5 +1,8 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestImbotV2ChatInputActionNotifyResult,
+  iBXRestParamImbotV2ChatInputActionNotify
+} from '../../../../typification/rest/imbot/v2/chat/inputaction'
 import { $Chat, $imbot, $inputAction, $notify, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2ChatInputAction  {
@@ -7,12 +10,13 @@ export class BXRestNavvyImBotV2ChatInputAction  {
 
   /**
    * Показывает индикатор действия бота в чате
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/ui/chat-input-action-notify.html
    */
-  notify(param: iBXRestGenericParams) {
+  notify(param: iBXRestParamImbotV2ChatInputActionNotify) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2ChatInputActionNotifyResult,
+      iBXRestImbotV2ChatInputActionNotifyResult,
+      iBXRestParamImbotV2ChatInputActionNotify
     >([$imbot, $v2, $Chat, $inputAction, $notify], param)
   }
 }

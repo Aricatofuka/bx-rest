@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestMailMessageFieldGetResult,
+  iBXRestMailMessageFieldListResult,
+  iBXRestParamMailMessageFieldList
+} from '../../../typification/rest/mail/message/field'
 import { iBXRestParamMailFieldGet } from '../../../typification/rest/mail'
 import { $field, $get, $list, $mail, $message } from '../../../consts/part-name-methods'
 
@@ -12,20 +16,21 @@ export class BXRestNavvyMailMessageField  {
    */
   get(param: iBXRestParamMailFieldGet) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestMailMessageFieldGetResult,
+      iBXRestMailMessageFieldGetResult,
       iBXRestParamMailFieldGet
     >([$mail, $message, $field, $get], param)
   }
 
   /**
    * Возвращает список полей письма
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-field-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamMailMessageFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageFieldListResult,
+      iBXRestMailMessageFieldListResult,
+      iBXRestParamMailMessageFieldList
     >([$mail, $message, $field, $list], param)
   }
 }

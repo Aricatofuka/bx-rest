@@ -66,7 +66,7 @@ export function offsetNav<P extends object, T>(
  * Номер страницы (`page`) при постоянном размере страницы и без общего числа записей:
  * конец списка виден только по неполной странице
  */
-export function pageNumberNav<P extends object>(pageSize: number): BXRestSequentialNav<P, unknown[]> {
+export function pageNumberNav<P extends object, T = unknown[]>(pageSize: number): BXRestSequentialNav<P, T> {
   return {
     next: (param, result) => {
       // Нечисловой, нулевой или отрицательный номер портал понимает как первую страницу

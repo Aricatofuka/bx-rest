@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestBookingV1ClienttypeListResult } from '../../../typification/rest/booking/v1/clienttype'
 import { $booking, $clienttype, $list, $v1 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyBookingV1ClientType  {
@@ -7,13 +7,10 @@ export class BXRestNavvyBookingV1ClientType  {
 
   /**
    * Возвращает список типов клиентов
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/booking-v1-clienttype-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$booking, $v1, $clienttype, $list], param)
+  list() {
+    return this.Navvy.simple<iBXRestBookingV1ClienttypeListResult>([$booking, $v1, $clienttype, $list])
   }
 }
 

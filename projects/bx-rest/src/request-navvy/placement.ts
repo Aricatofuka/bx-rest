@@ -1,5 +1,12 @@
 import { Navvy } from '../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../typification/rest/common'
+import type {
+  iBXRestParamPlacementBind,
+  iBXRestParamPlacementList,
+  iBXRestParamPlacementUnbind,
+  iBXRestPlacementGetResult,
+  iBXRestPlacementListResult,
+  iBXRestPlacementUnbindResult
+} from '../typification/rest/placement'
 import { $bind, $get, $list, $placement, $unbind } from '../consts/part-name-methods'
 
 export class BXRestNavvyPlacement {
@@ -7,42 +14,42 @@ export class BXRestNavvyPlacement {
 
   /**
    * Регистрирует обработчик виджета в указанной точке встраивания
+   * @see https://apidocs.bitrix24.ru/api-reference/widgets/placement-bind.html
    */
-  public bind(param: iBXRestGenericParams = {}) {
+  public bind(param: iBXRestParamPlacementBind) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamPlacementBind
     >([$placement, $bind], param)
   }
   /**
    * Возвращает обработчики, зарегистрированные приложением
+   * @see https://apidocs.bitrix24.ru/api-reference/widgets/placement-get.html
    */
-  public get(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$placement, $get], param)
+  public get() {
+    return this.Navvy.simple<iBXRestPlacementGetResult>([$placement, $get])
   }
   /**
    * Возвращает точки встраивания, доступные приложению
+   * @see https://apidocs.bitrix24.ru/api-reference/widgets/placement-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamPlacementList = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestPlacementListResult,
+      iBXRestPlacementListResult,
+      iBXRestParamPlacementList
     >([$placement, $list], param)
   }
   /**
    * Удаляет регистрацию обработчика виджета
+   * @see https://apidocs.bitrix24.ru/api-reference/widgets/placement-unbind.html
    */
-  public unbind(param: iBXRestGenericParams = {}) {
+  public unbind(param: iBXRestParamPlacementUnbind) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestPlacementUnbindResult,
+      iBXRestPlacementUnbindResult,
+      iBXRestParamPlacementUnbind
     >([$placement, $unbind], param)
   }
 }

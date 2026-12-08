@@ -88,3 +88,14 @@ export interface iBXRestParamNoteDocumentSearchList {
 export interface iBXRestParamNoteDocumentTreeList {
   collectionId: number
 }
+
+export type * from './note/collection'
+export type * from './note/collection/field'
+export type * from './note/document'
+export type * from './note/document/field'
+export type * from './note/document/search'
+export type * from './note/document/search/field'
+export type * from './note/document/tree'
+export type * from './note/document/tree/field'
+export type * from './note/file'
+export type * from './note/file/field'

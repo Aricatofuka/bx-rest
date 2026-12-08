@@ -1,5 +1,8 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestParamSalePaysystemSettingsUpdate,
+  iBXRestSalePaysystemSettingsGetResult
+} from '../../../typification/rest/sale/paysystem/settings'
 import { iBXRestParamSalePaySystemSettingsGet } from '../../../typification/rest/sale'
 import { $get, $paysystem, $sale, $settings, $update } from '../../../consts/part-name-methods'
 import { BXRestNavvySalePaySystemSettingsPayment } from './settings/payment'
@@ -17,19 +20,20 @@ export class BXRestNavvySalePaySystemSettings  {
    */
   public get(param: iBXRestParamSalePaySystemSettingsGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSalePaysystemSettingsGetResult,
+      iBXRestSalePaysystemSettingsGetResult,
       iBXRestParamSalePaySystemSettingsGet
     >([$sale, $paysystem, $settings, $get], param)
   }
   /**
    * Обновляет настройки платёжной системы
+   * @see https://apidocs.bitrix24.ru/api-reference/pay-system/sale-pay-system-settings-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSalePaysystemSettingsUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSalePaysystemSettingsUpdate
     >([$sale, $paysystem, $settings, $update], param)
   }
 }

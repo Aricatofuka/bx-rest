@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestImconnectorSendStatusDeliveryResult,
+  iBXRestParamImconnectorSendStatusDelivery,
+  iBXRestParamImconnectorSendStatusReading
+} from '../../../typification/rest/imconnector/send/status'
 import { $delivery, $imconnector, $reading, $send, $status } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImConnectorSendStatus  {
@@ -7,16 +11,26 @@ export class BXRestNavvyImConnectorSendStatus  {
 
   /**
    * Обновляет статус сообщения на «доставлено»
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-send-status-delivery.html
    */
-  delivery(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$imconnector, $send, $status, $delivery], param)
+  delivery(param: iBXRestParamImconnectorSendStatusDelivery) {
+    return this.Navvy.simple<
+      iBXRestImconnectorSendStatusDeliveryResult,
+      iBXRestImconnectorSendStatusDeliveryResult,
+      iBXRestParamImconnectorSendStatusDelivery
+    >([$imconnector, $send, $status, $delivery], param)
   }
 
   /**
    * Обновляет статус сообщения на «прочитано»
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-send-status-reading.html
    */
-  reading(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$imconnector, $send, $status, $reading], param)
+  reading(param: iBXRestParamImconnectorSendStatusReading) {
+    return this.Navvy.simple<
+      iBXRestImconnectorSendStatusDeliveryResult,
+      iBXRestImconnectorSendStatusDeliveryResult,
+      iBXRestParamImconnectorSendStatusReading
+    >([$imconnector, $send, $status, $reading], param)
   }
 }
 

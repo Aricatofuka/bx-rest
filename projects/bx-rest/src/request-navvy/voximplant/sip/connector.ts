@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestVoximplantSipConnectorStatusResult } from '../../../typification/rest/voximplant/sip/connector'
 import { $connector, $sip, $status, $voximplant } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantSipConnector  {
@@ -7,13 +7,10 @@ export class BXRestNavvyVoxImplantSipConnector  {
 
   /**
    * Возвращает текущий статус SIP-коннектора
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/sip/voximplant-sip-connector-status.html
    */
-  status(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$voximplant, $sip, $connector, $status], param)
+  status() {
+    return this.Navvy.simple<iBXRestVoximplantSipConnectorStatusResult>([$voximplant, $sip, $connector, $status])
   }
 }
 

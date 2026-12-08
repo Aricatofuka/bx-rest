@@ -16,6 +16,19 @@ export interface iBXRestCrmFieldDescription {
   title: string
 }
 
+/** Метаданные полей лида, сделки, компании, контакта и предложения. */
+export interface iBXRestCrmEntityFieldDescription extends iBXRestCrmFieldDescription {
+  statusType?: string
+  isDeprecated?: boolean
+  listLabel?: string
+  formLabel?: string
+  filterLabel?: string
+  settings?: Record<string, unknown>
+  items?: { ID: string | number; VALUE: string }[]
+}
+
+export type iBXRestCrmFieldsDescription = Record<string, iBXRestCrmEntityFieldDescription>
+
 /** Описание полей стандартного элемента перечисления CRM. */
 export interface iBXRestCrmEnumFields {
   ID: iBXRestCrmFieldDescription

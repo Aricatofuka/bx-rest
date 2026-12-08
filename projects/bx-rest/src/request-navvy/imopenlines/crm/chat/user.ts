@@ -1,5 +1,5 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type { iBXRestParamImopenlinesCrmChatUserAdd } from '../../../../typification/rest/imopenlines/crm/chat/user'
 import { $add, $chat, $crm, $delete, $imopenlines, $user } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesCrmChatUser  {
@@ -7,23 +7,25 @@ export class BXRestNavvyImOpenLinesCrmChatUser  {
 
   /**
    * Добавляет пользователя в существующий CRM-чат
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-user-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamImopenlinesCrmChatUserAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamImopenlinesCrmChatUserAdd
     >([$imopenlines, $crm, $chat, $user, $add], param)
   }
 
   /**
    * Удаляет пользователя из CRM-чата
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-user-delete.html
    */
-  delete(param: iBXRestGenericParams) {
+  delete(param: iBXRestParamImopenlinesCrmChatUserAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamImopenlinesCrmChatUserAdd
     >([$imopenlines, $crm, $chat, $user, $delete], param)
   }
 }

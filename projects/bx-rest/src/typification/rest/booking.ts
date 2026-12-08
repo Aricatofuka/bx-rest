@@ -26,3 +26,14 @@ export interface iBXRestParamBookingV1WaitlistClientList {
 export interface iBXRestParamBookingV1WaitlistExternalDataList {
   waitListId: number
 }
+
+export type * from './booking/v1/booking'
+export type * from './booking/v1/booking/client'
+export type * from './booking/v1/booking/externaldata'
+export type * from './booking/v1/clienttype'
+export type * from './booking/v1/resource'
+export type * from './booking/v1/resource/slots'
+export type * from './booking/v1/resourcetype'
+export type * from './booking/v1/waitlist'
+export type * from './booking/v1/waitlist/client'
+export type * from './booking/v1/waitlist/externaldata'

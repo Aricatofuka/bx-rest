@@ -1,5 +1,8 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestImconnectorChatNameSetResult,
+  iBXRestParamImconnectorChatNameSet
+} from '../../../typification/rest/imconnector/chat/name'
 import { $chat, $imconnector, $name, $set } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImConnectorChatName  {
@@ -7,9 +10,14 @@ export class BXRestNavvyImConnectorChatName  {
 
   /**
    * Устанавливает новое имя чата коннектора
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-chat-name-set.html
    */
-  set(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$imconnector, $chat, $name, $set], param)
+  set(param: iBXRestParamImconnectorChatNameSet) {
+    return this.Navvy.simple<
+      iBXRestImconnectorChatNameSetResult,
+      iBXRestImconnectorChatNameSetResult,
+      iBXRestParamImconnectorChatNameSet
+    >([$imconnector, $chat, $name, $set], param)
   }
 }
 

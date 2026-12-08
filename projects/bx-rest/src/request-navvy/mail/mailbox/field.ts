@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestMailMailboxFieldGetResult,
+  iBXRestMailMailboxFieldListResult,
+  iBXRestParamMailMailboxFieldList
+} from '../../../typification/rest/mail/mailbox/field'
 import {
   iBXRestMailFieldSelect,
   iBXRestMailMailboxSelect,
@@ -19,8 +23,8 @@ export class BXRestNavvyMailMailboxField  {
     iBXRestMailFieldSelect
   >) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestMailMailboxFieldGetResult,
+      iBXRestMailMailboxFieldGetResult,
       iBXRestParamMailFieldGet<
         iBXRestMailMailboxSelect,
         iBXRestMailFieldSelect
@@ -30,12 +34,13 @@ export class BXRestNavvyMailMailboxField  {
 
   /**
    * Возвращает список полей почтового ящика
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/mailbox/mail-mailbox-field-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamMailMailboxFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMailboxFieldListResult,
+      iBXRestMailMailboxFieldListResult,
+      iBXRestParamMailMailboxFieldList
     >([$mail, $mailbox, $field, $list], param)
   }
 }

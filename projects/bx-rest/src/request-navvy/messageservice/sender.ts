@@ -1,5 +1,10 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestMessageserviceSenderListResult,
+  iBXRestParamMessageserviceSenderAdd,
+  iBXRestParamMessageserviceSenderDelete,
+  iBXRestParamMessageserviceSenderUpdate
+} from '../../typification/rest/messageservice/sender'
 import { $add, $delete, $list, $messageservice, $sender, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyMessageServiceSender {
@@ -7,38 +12,38 @@ export class BXRestNavvyMessageServiceSender {
 
   /**
    * Регистрирует СМС-провайдер или провайдер сообщений
+   * @see https://apidocs.bitrix24.ru/api-reference/messageservice/messageservice-sender-add.html
    */
-  add(param: iBXRestGenericParams) {
-    return this.Navvy.simple<iBXRestGenericObject, iBXRestGenericObject, iBXRestGenericParams>(
+  add(param: iBXRestParamMessageserviceSenderAdd) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamMessageserviceSenderAdd>(
       [$messageservice, $sender, $add], param
     )
   }
 
   /**
    * Удаляет СМС-провайдер или провайдер сообщений
+   * @see https://apidocs.bitrix24.ru/api-reference/messageservice/messageservice-sender-delete.html
    */
-  delete(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>(
+  delete(param: iBXRestParamMessageserviceSenderDelete) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamMessageserviceSenderDelete>(
       [$messageservice, $sender, $delete], param
     )
   }
 
   /**
    * Возвращает список СМС-провайдеров или провайдеров сообщений
+   * @see https://apidocs.bitrix24.ru/api-reference/messageservice/messageservice-sender-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
-    >([$messageservice, $sender, $list], param)
+  list() {
+    return this.Navvy.simple<iBXRestMessageserviceSenderListResult>([$messageservice, $sender, $list])
   }
 
   /**
    * Обновляет СМС-провайдер или провайдер сообщений
+   * @see https://apidocs.bitrix24.ru/api-reference/messageservice/messageservice-sender-update.html
    */
-  update(param: iBXRestGenericParams) {
-    return this.Navvy.simple<iBXRestGenericObject, iBXRestGenericObject, iBXRestGenericParams>(
+  update(param: iBXRestParamMessageserviceSenderUpdate) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamMessageserviceSenderUpdate>(
       [$messageservice, $sender, $update], param
     )
   }

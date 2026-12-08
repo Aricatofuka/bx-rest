@@ -1,5 +1,9 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestMailRecipientListcontactsResult,
+  iBXRestParamMailRecipientListcontacts,
+  iBXRestParamMailRecipientListemployees
+} from '../../typification/rest/mail/recipient'
 import { $listcontacts, $listemployees, $mail, $recipient } from '../../consts/part-name-methods'
 import { BXRestNavvyMailRecipientField } from './recipient/field'
 
@@ -13,23 +17,25 @@ export class BXRestNavvyMailRecipient  {
 
   /**
    * Ищет контакты из адресной книги
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/recipient/mail-recipient-listcontacts.html
    */
-  listcontacts(param: iBXRestGenericParams = {}) {
+  listcontacts(param: iBXRestParamMailRecipientListcontacts = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailRecipientListcontactsResult,
+      iBXRestMailRecipientListcontactsResult,
+      iBXRestParamMailRecipientListcontacts
     >([$mail, $recipient, $listcontacts], param)
   }
 
   /**
    * Ищет сотрудников по имени или e-mail
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/recipient/mail-recipient-listemployees.html
    */
-  listemployees(param: iBXRestGenericParams = {}) {
+  listemployees(param: iBXRestParamMailRecipientListemployees) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailRecipientListcontactsResult,
+      iBXRestMailRecipientListcontactsResult,
+      iBXRestParamMailRecipientListemployees
     >([$mail, $recipient, $listemployees], param)
   }
 }

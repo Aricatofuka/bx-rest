@@ -1,5 +1,11 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSaleCashboxAdd,
+  iBXRestParamSaleCashboxDelete,
+  iBXRestParamSaleCashboxList,
+  iBXRestParamSaleCashboxUpdate,
+  iBXRestSaleCashboxListResult
+} from '../../typification/rest/sale/cashbox'
 import { $add, $cashbox, $delete, $list, $sale, $update } from '../../consts/part-name-methods'
 import { BXRestNavvySaleCashboxCheck } from './cashbox/check'
 import { BXRestNavvySaleCashboxHandler } from './cashbox/handler'
@@ -17,42 +23,46 @@ export class BXRestNavvySaleCashbox  {
   public readonly handler = new BXRestNavvySaleCashboxHandler()
   /**
    * Добавляет кассу
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/cashbox/sale-cashbox-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSaleCashboxAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamSaleCashboxAdd
     >([$sale, $cashbox, $add], param)
   }
   /**
    * Удаляет кассу
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/cashbox/sale-cashbox-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleCashboxDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleCashboxDelete
     >([$sale, $cashbox, $delete], param)
   }
   /**
    * Возвращает список касс
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/cashbox/sale-cashbox-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSaleCashboxList = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleCashboxListResult,
+      iBXRestSaleCashboxListResult,
+      iBXRestParamSaleCashboxList
     >([$sale, $cashbox, $list], param)
   }
   /**
    * Обновляет кассу
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/cashbox/sale-cashbox-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSaleCashboxUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleCashboxUpdate
     >([$sale, $cashbox, $update], param)
   }
 }

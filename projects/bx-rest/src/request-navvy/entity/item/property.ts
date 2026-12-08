@@ -1,5 +1,10 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestEntityItemPropertyGetResult,
+  iBXRestParamEntityItemPropertyAdd,
+  iBXRestParamEntityItemPropertyDelete,
+  iBXRestParamEntityItemPropertyUpdate
+} from '../../../typification/rest/entity/item/property'
 import { iBXRestParamEntityItemPropertyGet } from '../../../typification/rest/entity'
 import { $add, $delete, $entity, $get, $item, $property, $update } from '../../../consts/part-name-methods'
 
@@ -8,16 +13,18 @@ export class BXRestNavvyEntityItemProperty  {
 
   /**
    * Добавляет дополнительное свойство элементов
+   * @see https://apidocs.bitrix24.ru/api-reference/entity/items/properties/entity-item-property-add.html
    */
-  add(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$entity, $item, $property, $add], param)
+  add(param: iBXRestParamEntityItemPropertyAdd) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamEntityItemPropertyAdd>([$entity, $item, $property, $add], param)
   }
 
   /**
    * Удаляет дополнительное свойство элементов
+   * @see https://apidocs.bitrix24.ru/api-reference/entity/items/properties/entity-item-property-delete.html
    */
-  delete(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$entity, $item, $property, $delete], param)
+  delete(param: iBXRestParamEntityItemPropertyDelete) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamEntityItemPropertyDelete>([$entity, $item, $property, $delete], param)
   }
 
   /**
@@ -26,16 +33,17 @@ export class BXRestNavvyEntityItemProperty  {
    */
   get(param: iBXRestParamEntityItemPropertyGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestEntityItemPropertyGetResult,
+      iBXRestEntityItemPropertyGetResult,
       iBXRestParamEntityItemPropertyGet
     >([$entity, $item, $property, $get], param)
   }
 
   /**
    * Изменяет дополнительное свойство элементов
+   * @see https://apidocs.bitrix24.ru/api-reference/entity/items/properties/entity-item-property-update.html
    */
-  update(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$entity, $item, $property, $update], param)
+  update(param: iBXRestParamEntityItemPropertyUpdate) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamEntityItemPropertyUpdate>([$entity, $item, $property, $update], param)
   }
 }

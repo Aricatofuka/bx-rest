@@ -1,5 +1,5 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericParams } from '../../typification/rest/common'
+import type { iBXRestParamUserconsentConsentAdd } from '../../typification/rest/userconsent/consent'
 import { $add, $consent, $userconsent } from '../../consts/part-name-methods'
 
 export class BXRestNavvyUserConsentConsent {
@@ -7,9 +7,10 @@ export class BXRestNavvyUserConsentConsent {
 
   /**
    * Сохраняет полученное согласие пользователя
+   * @see https://apidocs.bitrix24.ru/api-reference/user-consent/user-consent-consent-add.html
    */
-  add(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>(
+  add(param: iBXRestParamUserconsentConsentAdd) {
+    return this.Navvy.simple<number, number, iBXRestParamUserconsentConsentAdd>(
       [$userconsent, $consent, $add], param
     )
   }

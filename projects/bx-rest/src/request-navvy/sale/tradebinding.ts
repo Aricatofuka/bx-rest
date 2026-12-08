@@ -1,5 +1,9 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSaleTradeBindingList,
+  iBXRestSaleTradeBindingGetFieldsResult,
+  iBXRestSaleTradeBindingListResult
+} from '../../typification/rest/sale/tradebinding'
 import { $getFieldsExact, $list, $sale, $tradeBinding } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleTradeBinding  {
@@ -7,22 +11,20 @@ export class BXRestNavvySaleTradeBinding  {
 
   /**
    * Возвращает описание полей привязки источника заказов
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/trade-binding/sale-trade-binding-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$sale, $tradeBinding, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestSaleTradeBindingGetFieldsResult>([$sale, $tradeBinding, $getFieldsExact])
   }
   /**
    * Возвращает список привязок источников заказов
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/trade-binding/sale-trade-binding-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSaleTradeBindingList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleTradeBindingListResult,
+      iBXRestSaleTradeBindingListResult,
+      iBXRestParamSaleTradeBindingList
     >([$sale, $tradeBinding, $list], param, 'tradeBindings')
   }
 }

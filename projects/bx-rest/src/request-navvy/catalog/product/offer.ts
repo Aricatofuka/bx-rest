@@ -1,5 +1,12 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestCatalogProductOfferAddResult,
+  iBXRestCatalogProductOfferGetFieldsByFilterResult,
+  iBXRestCatalogProductOfferListResult,
+  iBXRestParamCatalogProductOfferAdd,
+  iBXRestParamCatalogProductOfferDownload,
+  iBXRestParamCatalogProductOfferUpdate
+} from '../../../typification/rest/catalog/product/offer'
 import {
   iBXRestParamCatalogFieldsByFilter,
   iBXRestParamCatalogGet,
@@ -12,32 +19,36 @@ export class BXRestNavvyCatalogProductOffer  {
 
   /**
    * Добавляет товар-вариацию (торговое предложение)
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/offer/catalog-product-offer-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogProductOfferAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductOfferAddResult,
+      iBXRestCatalogProductOfferAddResult,
+      iBXRestParamCatalogProductOfferAdd
     >([$catalog, $product, $offer, $add], param)
   }
   /**
    * Удаляет товар-вариацию
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/offer/catalog-product-offer-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogGet
     >([$catalog, $product, $offer, $delete], param)
   }
   /**
    * Скачивает изображение товара-вариации
+   * Успешный HTTP-ответ содержит файл без JSON-поля result.
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/offer/catalog-product-offer-download.html
    */
-  public download(param: iBXRestGenericParams = {}) {
+  public download(param: iBXRestParamCatalogProductOfferDownload) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      never,
+      never,
+      iBXRestParamCatalogProductOfferDownload
     >([$catalog, $product, $offer, $download], param)
   }
   /**
@@ -46,8 +57,8 @@ export class BXRestNavvyCatalogProductOffer  {
    */
   public get(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductOfferAddResult,
+      iBXRestCatalogProductOfferAddResult,
       iBXRestParamCatalogGet
     >([$catalog, $product, $offer, $get], param)
   }
@@ -57,8 +68,8 @@ export class BXRestNavvyCatalogProductOffer  {
    */
   public getFieldsByFilter(param: iBXRestParamCatalogFieldsByFilter) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductOfferGetFieldsByFilterResult,
+      iBXRestCatalogProductOfferGetFieldsByFilterResult,
       iBXRestParamCatalogFieldsByFilter
     >([
     $catalog, $product, $offer, $getFieldsByFilter
@@ -70,19 +81,20 @@ export class BXRestNavvyCatalogProductOffer  {
    */
   public list(param: iBXRestParamCatalogProductList) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductOfferListResult,
+      iBXRestCatalogProductOfferListResult,
       iBXRestParamCatalogProductList
     >([$catalog, $product, $offer, $list], param, 'offers')
   }
   /**
    * Обновляет товар-вариацию
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/offer/catalog-product-offer-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogProductOfferUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductOfferAddResult,
+      iBXRestCatalogProductOfferAddResult,
+      iBXRestParamCatalogProductOfferUpdate
     >([$catalog, $product, $offer, $update], param)
   }
 }

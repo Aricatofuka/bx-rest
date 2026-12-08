@@ -1,5 +1,5 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type { iBXRestImopenlinesRevisionGetResult } from '../../typification/rest/imopenlines/revision'
 import { $get, $imopenlines, $revision } from '../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesRevision  {
@@ -7,13 +7,10 @@ export class BXRestNavvyImOpenLinesRevision  {
 
   /**
    * Возвращает информацию о ревизиях API
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/imopenlines-revision-get.html
    */
-  get(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$imopenlines, $revision, $get], param)
+  get() {
+    return this.Navvy.simple<iBXRestImopenlinesRevisionGetResult>([$imopenlines, $revision, $get])
   }
 }
 

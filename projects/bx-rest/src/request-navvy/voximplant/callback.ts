@@ -1,5 +1,8 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamVoximplantCallbackStart,
+  iBXRestVoximplantCallbackStartResult
+} from '../../typification/rest/voximplant/callback'
 import { $callback, $start, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantCallback  {
@@ -7,12 +10,13 @@ export class BXRestNavvyVoxImplantCallback  {
 
   /**
    * Запускает обратный звонок
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/voximplant-callback-start.html
    */
-  start(param: iBXRestGenericParams) {
+  start(param: iBXRestParamVoximplantCallbackStart) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestVoximplantCallbackStartResult,
+      iBXRestVoximplantCallbackStartResult,
+      iBXRestParamVoximplantCallbackStart
     >([$voximplant, $callback, $start], param)
   }
 }

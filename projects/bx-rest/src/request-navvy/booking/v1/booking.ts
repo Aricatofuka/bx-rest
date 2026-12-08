@@ -1,5 +1,13 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestBookingV1BookingAddResult,
+  iBXRestBookingV1BookingGetResult,
+  iBXRestBookingV1BookingListResult,
+  iBXRestParamBookingV1BookingAdd,
+  iBXRestParamBookingV1BookingCreateFromWaitlist,
+  iBXRestParamBookingV1BookingList,
+  iBXRestParamBookingV1BookingUpdate
+} from '../../../typification/rest/booking/v1/booking'
 import { $add, $booking, $createfromwaitlist, $delete, $get, $list, $update, $v1 } from '../../../consts/part-name-methods'
 import { BXRestNavvyBookingV1BookingClient } from './booking/client'
 import { BXRestNavvyBookingV1BookingExternalData } from './booking/externaldata'
@@ -18,67 +26,73 @@ export class BXRestNavvyBookingV1Booking  {
 
   /**
    * Добавляет бронирование
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/booking/booking-v1-booking-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamBookingV1BookingAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestBookingV1BookingAddResult,
+      iBXRestBookingV1BookingAddResult,
+      iBXRestParamBookingV1BookingAdd
     >([$booking, $v1, $booking, $add], param)
   }
 
   /**
    * Создаёт бронирование из записи в листе ожидания
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/booking/booking-v1-booking-createfromwaitlist.html
    */
-  createFromWaitlist(param: iBXRestGenericParams) {
+  createFromWaitlist(param: iBXRestParamBookingV1BookingCreateFromWaitlist) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamBookingV1BookingCreateFromWaitlist
     >([$booking, $v1, $booking, $createfromwaitlist], param)
   }
 
   /**
    * Удаляет бронирование
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/booking/booking-v1-booking-delete.html
    */
-  delete(param: iBXRestGenericParams) {
+  delete(param: iBXRestBookingV1BookingAddResult) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestBookingV1BookingAddResult
     >([$booking, $v1, $booking, $delete], param)
   }
 
   /**
    * Возвращает информацию о бронировании
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/booking/booking-v1-booking-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestBookingV1BookingAddResult) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestBookingV1BookingGetResult,
+      iBXRestBookingV1BookingGetResult,
+      iBXRestBookingV1BookingAddResult
     >([$booking, $v1, $booking, $get], param)
   }
 
   /**
    * Возвращает список бронирований
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/booking/booking-v1-booking-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamBookingV1BookingList = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestBookingV1BookingListResult,
+      iBXRestBookingV1BookingListResult,
+      iBXRestParamBookingV1BookingList
     >([$booking, $v1, $booking, $list], param)
   }
 
   /**
    * Обновляет бронирование
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/booking/booking-v1-booking-update.html
    */
-  update(param: iBXRestGenericParams) {
+  update(param: iBXRestParamBookingV1BookingUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamBookingV1BookingUpdate
     >([$booking, $v1, $booking, $update], param)
   }
 }

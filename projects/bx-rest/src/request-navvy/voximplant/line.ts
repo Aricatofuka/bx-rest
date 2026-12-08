@@ -1,5 +1,5 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type { iBXRestVoximplantLineGetResult } from '../../typification/rest/voximplant/line'
 import { $get, $line, $voximplant } from '../../consts/part-name-methods'
 import { BXRestNavvyVoxImplantLineOutgoing } from './line/outgoing'
 
@@ -13,13 +13,10 @@ export class BXRestNavvyVoxImplantLine  {
 
   /**
    * Возвращает список доступных исходящих линий
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/lines/voximplant-line-get.html
    */
-  get(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
-    >([$voximplant, $line, $get], param)
+  get() {
+    return this.Navvy.simple<iBXRestVoximplantLineGetResult>([$voximplant, $line, $get])
   }
 }
 

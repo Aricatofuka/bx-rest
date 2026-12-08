@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestParamVoximplantLineOutgoingSet } from '../../../typification/rest/voximplant/line/outgoing'
 import { $get, $line, $outgoing, $set, $voximplant } from '../../../consts/part-name-methods'
 import { BXRestNavvyVoxImplantLineOutgoingSip } from './outgoing/sip'
 
@@ -13,20 +13,18 @@ export class BXRestNavvyVoxImplantLineOutgoing  {
 
   /**
    * Возвращает идентификатор текущей исходящей линии по умолчанию
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/lines/voximplant-line-outgoing-get.html
    */
-  get(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$voximplant, $line, $outgoing, $get], param)
+  get() {
+    return this.Navvy.simple<string>([$voximplant, $line, $outgoing, $get])
   }
 
   /**
    * Устанавливает исходящую линию по умолчанию
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/lines/voximplant-line-outgoing-set.html
    */
-  set(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$voximplant, $line, $outgoing, $set], param)
+  set(param: iBXRestParamVoximplantLineOutgoingSet) {
+    return this.Navvy.simple<number, number, iBXRestParamVoximplantLineOutgoingSet>([$voximplant, $line, $outgoing, $set], param)
   }
 }
 

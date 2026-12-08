@@ -1,5 +1,9 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamVoximplantInfocallStartwithsound,
+  iBXRestParamVoximplantInfocallStartwithtext,
+  iBXRestVoximplantInfocallStartwithsoundResult
+} from '../../typification/rest/voximplant/infocall'
 import { $infocall, $startwithsound, $startwithtext, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantInfoCall  {
@@ -7,23 +11,25 @@ export class BXRestNavvyVoxImplantInfoCall  {
 
   /**
    * Запускает автозвонок и воспроизводит MP3-файл по URL
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/voximplant-infocall-start-with-sound.html
    */
-  startwithsound(param: iBXRestGenericParams) {
+  startwithsound(param: iBXRestParamVoximplantInfocallStartwithsound) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestVoximplantInfocallStartwithsoundResult,
+      iBXRestVoximplantInfocallStartwithsoundResult,
+      iBXRestParamVoximplantInfocallStartwithsound
     >([$voximplant, $infocall, $startwithsound], param)
   }
 
   /**
    * Запускает автозвонок с синтезом речи заданного текста
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/voximplant-infocall-start-with-text.html
    */
-  startwithtext(param: iBXRestGenericParams) {
+  startwithtext(param: iBXRestParamVoximplantInfocallStartwithtext) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestVoximplantInfocallStartwithsoundResult,
+      iBXRestVoximplantInfocallStartwithsoundResult,
+      iBXRestParamVoximplantInfocallStartwithtext
     >([$voximplant, $infocall, $startwithtext], param)
   }
 }

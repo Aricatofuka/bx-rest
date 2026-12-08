@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestParamImopenlinesMessageQuickSave } from '../../../typification/rest/imopenlines/message/quick'
 import { $imopenlines, $message, $quick, $save } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesMessageQuick  {
@@ -7,12 +7,13 @@ export class BXRestNavvyImOpenLinesMessageQuick  {
 
   /**
    * Сохраняет сообщение как быстрый ответ
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/messages/imopenlines-message-quick-save.html
    */
-  save(param: iBXRestGenericParams) {
+  save(param: iBXRestParamImopenlinesMessageQuickSave) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesMessageQuickSave
     >([$imopenlines, $message, $quick, $save], param)
   }
 }

@@ -55,3 +55,10 @@ export interface iBXRestParamMailFieldGet<
   name: TName
   select?: TSelect[]
 }
+
+export type * from './mail/mailbox'
+export type * from './mail/mailbox/field'
+export type * from './mail/message'
+export type * from './mail/message/field'
+export type * from './mail/recipient'
+export type * from './mail/recipient/field'

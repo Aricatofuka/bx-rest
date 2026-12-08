@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestNoteDocumentTreeListResult } from '../../../typification/rest/note/document/tree'
 import { iBXRestParamNoteDocumentTreeList } from '../../../typification/rest/note'
 import { $document, $list, $note, $tree } from '../../../consts/part-name-methods'
 import { BXRestNavvyNoteDocumentTreeField } from './tree/field'
@@ -18,8 +18,8 @@ export class BXRestNavvyNoteDocumentTree  {
    */
   list(param: iBXRestParamNoteDocumentTreeList) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteDocumentTreeListResult,
+      iBXRestNoteDocumentTreeListResult,
       iBXRestParamNoteDocumentTreeList
     >([$note, $document, $tree, $list], param)
   }

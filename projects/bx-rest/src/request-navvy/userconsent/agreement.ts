@@ -1,5 +1,9 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamUserconsentAgreementText,
+  iBXRestUserconsentAgreementListResult,
+  iBXRestUserconsentAgreementTextResult
+} from '../../typification/rest/userconsent/agreement'
 import { $agreement, $list, $text, $userconsent } from '../../consts/part-name-methods'
 
 export class BXRestNavvyUserConsentAgreement {
@@ -7,20 +11,22 @@ export class BXRestNavvyUserConsentAgreement {
 
   /**
    * Возвращает список соглашений
+   * @see https://apidocs.bitrix24.ru/api-reference/user-consent/user-consent-agreement-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
-    >([$userconsent, $agreement, $list], param)
+  list() {
+    return this.Navvy.simple<iBXRestUserconsentAgreementListResult>([$userconsent, $agreement, $list])
   }
 
   /**
    * Возвращает текст соглашения
+   * @see https://apidocs.bitrix24.ru/api-reference/user-consent/user-consent-agreement-text.html
    */
-  text(param: iBXRestGenericParams) {
-    return this.Navvy.simple<string, string, iBXRestGenericParams>(
+  text(param: iBXRestParamUserconsentAgreementText) {
+    return this.Navvy.simple<
+      iBXRestUserconsentAgreementTextResult,
+      iBXRestUserconsentAgreementTextResult,
+      iBXRestParamUserconsentAgreementText
+    >(
       [$userconsent, $agreement, $text], param
     )
   }

@@ -1,5 +1,12 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestImbotV2ChatAddResult,
+  iBXRestImbotV2ChatLeaveResult,
+  iBXRestParamImbotV2ChatAdd,
+  iBXRestParamImbotV2ChatLeave,
+  iBXRestParamImbotV2ChatSetOwner,
+  iBXRestParamImbotV2ChatUpdate
+} from '../../../typification/rest/imbot/v2/chat'
 import { iBXRestParamImBotChatGet } from '../../../typification/rest/imbot'
 import { $Chat, $add, $get, $imbot, $leave, $setOwner, $update, $v2 } from '../../../consts/part-name-methods'
 import { BXRestNavvyImBotV2ChatInputAction } from './chat/inputaction'
@@ -34,12 +41,13 @@ export class BXRestNavvyImBotV2Chat  {
 
   /**
    * Создаёт групповой чат
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/chats/chat-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamImbotV2ChatAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2ChatAddResult,
+      iBXRestImbotV2ChatAddResult,
+      iBXRestParamImbotV2ChatAdd
     >([$imbot, $v2, $Chat, $add], param)
   }
 
@@ -49,42 +57,45 @@ export class BXRestNavvyImBotV2Chat  {
    */
   get(param: iBXRestParamImBotChatGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestImbotV2ChatAddResult,
+      iBXRestImbotV2ChatAddResult,
       iBXRestParamImBotChatGet
     >([$imbot, $v2, $Chat, $get], param)
   }
 
   /**
    * Выводит бота из чата
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/chats/chat-leave.html
    */
-  leave(param: iBXRestGenericParams) {
+  leave(param: iBXRestParamImbotV2ChatLeave) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2ChatLeaveResult,
+      iBXRestImbotV2ChatLeaveResult,
+      iBXRestParamImbotV2ChatLeave
     >([$imbot, $v2, $Chat, $leave], param)
   }
 
   /**
    * Назначает нового владельца чата
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/chats/chat-set-owner.html
    */
-  setOwner(param: iBXRestGenericParams) {
+  setOwner(param: iBXRestParamImbotV2ChatSetOwner) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2ChatLeaveResult,
+      iBXRestImbotV2ChatLeaveResult,
+      iBXRestParamImbotV2ChatSetOwner
     >([$imbot, $v2, $Chat, $setOwner], param)
   }
 
   /**
    * Обновляет свойства чата
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/chats/chat-update.html
    */
-  update(param: iBXRestGenericParams) {
+  update(param: iBXRestParamImbotV2ChatUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2ChatLeaveResult,
+      iBXRestImbotV2ChatLeaveResult,
+      iBXRestParamImbotV2ChatUpdate
     >([$imbot, $v2, $Chat, $update], param)
   }
 }

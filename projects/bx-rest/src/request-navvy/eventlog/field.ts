@@ -1,5 +1,9 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestMainEventlogFieldGetResult,
+  iBXRestMainEventlogFieldListResult,
+  iBXRestParamMainEventlogFieldList
+} from '../../typification/rest/eventlog/field'
 import { iBXRestParamEventLogFieldGet } from '../../typification/rest/eventlog'
 import { $eventlog, $field, $get, $list, $main } from '../../consts/part-name-methods'
 
@@ -12,19 +16,20 @@ export class BXRestNavvyEventLogField  {
    */
   public get(param: iBXRestParamEventLogFieldGet) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestMainEventlogFieldGetResult,
+      iBXRestMainEventlogFieldGetResult,
       iBXRestParamEventLogFieldGet
     >([$main, $eventlog, $field, $get], param)
   }
   /**
    * Возвращает список полей записи журнала событий
+   * @see https://apidocs.bitrix24.ru/api-reference/event-log/main-eventlog-field-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamMainEventlogFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMainEventlogFieldListResult,
+      iBXRestMainEventlogFieldListResult,
+      iBXRestParamMainEventlogFieldList
     >([$main, $eventlog, $field, $list], param)
   }
 }

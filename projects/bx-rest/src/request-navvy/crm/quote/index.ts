@@ -1,3 +1,4 @@
+import type { iBXRestCrmFieldsDescription } from '../../../typification/rest/crm/enum'
 import { Navvy } from '../../../services/navvy'
 import { $add, $crm, $delete, $get, $list, $quote, $update } from '../../../consts/part-name-methods'
 import {
@@ -89,6 +90,6 @@ export class BXRestNavvyCrmQuote {
    * @see https://apidocs.bitrix24.ru/api-reference/crm/quote/crm-quote-fields.html
    */
   fields() {
-    return this.Navvy.simple<Record<string, any>, Record<string, any>, undefined>(this.url.fields)
+    return this.Navvy.simple<iBXRestCrmFieldsDescription>(this.url.fields)
   }
 }

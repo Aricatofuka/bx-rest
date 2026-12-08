@@ -1,5 +1,10 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestParamSaleDeliveryExtraServiceAdd,
+  iBXRestParamSaleDeliveryExtraServiceDelete,
+  iBXRestParamSaleDeliveryExtraServiceUpdate,
+  iBXRestSaleDeliveryExtraServiceGetResult
+} from '../../../../typification/rest/sale/delivery/extra/service'
 import { iBXRestParamSaleDeliveryExtraServiceGet } from '../../../../typification/rest/sale'
 import { $add, $delete, $delivery, $extra, $get, $sale, $service, $update } from '../../../../consts/part-name-methods'
 
@@ -8,22 +13,24 @@ export class BXRestNavvySaleDeliveryExtraService  {
 
   /**
    * Добавляет дополнительную услугу службы доставки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/delivery/extra-service/sale-delivery-extra-service-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSaleDeliveryExtraServiceAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamSaleDeliveryExtraServiceAdd
     >([$sale, $delivery, $extra, $service, $add], param)
   }
   /**
    * Удаляет дополнительную услугу службы доставки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/delivery/extra-service/sale-delivery-extra-service-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleDeliveryExtraServiceDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleDeliveryExtraServiceDelete
     >([$sale, $delivery, $extra, $service, $delete], param)
   }
   /**
@@ -32,19 +39,20 @@ export class BXRestNavvySaleDeliveryExtraService  {
    */
   public get(param: iBXRestParamSaleDeliveryExtraServiceGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSaleDeliveryExtraServiceGetResult,
+      iBXRestSaleDeliveryExtraServiceGetResult,
       iBXRestParamSaleDeliveryExtraServiceGet
     >([$sale, $delivery, $extra, $service, $get], param)
   }
   /**
    * Обновляет дополнительную услугу службы доставки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/delivery/extra-service/sale-delivery-extra-service-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSaleDeliveryExtraServiceUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleDeliveryExtraServiceUpdate
     >([$sale, $delivery, $extra, $service, $update], param)
   }
 }

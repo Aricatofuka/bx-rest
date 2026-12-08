@@ -38,4 +38,6 @@ export * from './im/user/status/set'
 // additional current methods
 export * from './im/operations'
 
-
+export type * from './im/v2/chat/bot'
+export type * from './im/v2/event'
+export type * from './im/v2/file'

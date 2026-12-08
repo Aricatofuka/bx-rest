@@ -1,5 +1,12 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestCatalogSectionAddResult,
+  iBXRestCatalogSectionGetFieldsResult,
+  iBXRestCatalogSectionGetResult,
+  iBXRestCatalogSectionListResult,
+  iBXRestParamCatalogSectionAdd,
+  iBXRestParamCatalogSectionUpdate
+} from '../../typification/rest/catalog/section'
 import {
   iBXRestParamCatalogGet,
   iBXRestParamCatalogSectionList
@@ -11,22 +18,24 @@ export class BXRestNavvyCatalogSection  {
 
   /**
    * Добавляет раздел каталога
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/section/catalog-section-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogSectionAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogSectionAddResult,
+      iBXRestCatalogSectionAddResult,
+      iBXRestParamCatalogSectionAdd
     >([$catalog, $section, $add], param)
   }
   /**
    * Удаляет раздел каталога
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/section/catalog-section-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogGet
     >([$catalog, $section, $delete], param)
   }
   /**
@@ -35,20 +44,17 @@ export class BXRestNavvyCatalogSection  {
    */
   public get(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogSectionGetResult,
+      iBXRestCatalogSectionGetResult,
       iBXRestParamCatalogGet
     >([$catalog, $section, $get], param)
   }
   /**
    * Возвращает описание полей раздела каталога
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/section/catalog-section-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$catalog, $section, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestCatalogSectionGetFieldsResult>([$catalog, $section, $getFieldsExact])
   }
   /**
    * Возвращает список разделов каталога
@@ -56,19 +62,20 @@ export class BXRestNavvyCatalogSection  {
    */
   public list(param: iBXRestParamCatalogSectionList) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogSectionListResult,
+      iBXRestCatalogSectionListResult,
       iBXRestParamCatalogSectionList
     >([$catalog, $section, $list], param, 'sections')
   }
   /**
    * Обновляет раздел каталога
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/section/catalog-section-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogSectionUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogSectionAddResult,
+      iBXRestCatalogSectionAddResult,
+      iBXRestParamCatalogSectionUpdate
     >([$catalog, $section, $update], param)
   }
 }

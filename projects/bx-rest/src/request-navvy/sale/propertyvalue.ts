@@ -1,5 +1,12 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSalePropertyValueList,
+  iBXRestParamSalePropertyValueModify,
+  iBXRestSalePropertyValueGetFieldsResult,
+  iBXRestSalePropertyValueGetResult,
+  iBXRestSalePropertyValueListResult,
+  iBXRestSalePropertyValueModifyResult
+} from '../../typification/rest/sale/propertyvalue'
 import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $delete, $get, $getFieldsExact, $list, $modify, $propertyValue, $sale } from '../../consts/part-name-methods'
 
@@ -8,52 +15,53 @@ export class BXRestNavvySalePropertyValue  {
 
   /**
    * Удаляет значение свойства заказа
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/property-value/sale-property-value-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleGet
     >([$sale, $propertyValue, $delete], param)
   }
   /**
    * Возвращает значение свойства заказа по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/property-value/sale-property-value-get.html
    */
   public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSalePropertyValueGetResult,
+      iBXRestSalePropertyValueGetResult,
       iBXRestParamSaleGet
     >([$sale, $propertyValue, $get], param)
   }
   /**
    * Возвращает описание полей значения свойства заказа
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/property-value/sale-property-value-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$sale, $propertyValue, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestSalePropertyValueGetFieldsResult>([$sale, $propertyValue, $getFieldsExact])
   }
   /**
    * Возвращает список значений свойств заказа
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/property-value/sale-property-value-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSalePropertyValueList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePropertyValueListResult,
+      iBXRestSalePropertyValueListResult,
+      iBXRestParamSalePropertyValueList
     >([$sale, $propertyValue, $list], param, 'propertyValues')
   }
   /**
    * Устанавливает или изменяет значение свойства заказа
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/property-value/sale-property-value-modify.html
    */
-  public modify(param: iBXRestGenericParams = {}) {
+  public modify(param: iBXRestParamSalePropertyValueModify) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePropertyValueModifyResult,
+      iBXRestSalePropertyValueModifyResult,
+      iBXRestParamSalePropertyValueModify
     >([$sale, $propertyValue, $modify], param)
   }
 }

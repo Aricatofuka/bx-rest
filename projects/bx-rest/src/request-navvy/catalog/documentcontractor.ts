@@ -1,5 +1,12 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestCatalogDocumentcontractorAddResult,
+  iBXRestCatalogDocumentcontractorGetFieldsResult,
+  iBXRestCatalogDocumentcontractorListResult,
+  iBXRestParamCatalogDocumentcontractorAdd,
+  iBXRestParamCatalogDocumentcontractorList
+} from '../../typification/rest/catalog/documentcontractor'
+import type { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $documentcontractor, $getFieldsExact, $list } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogDocumentContractor  {
@@ -7,42 +14,44 @@ export class BXRestNavvyCatalogDocumentContractor  {
 
   /**
    * Добавляет поставщика в документ складского учёта
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/documentcontractor/catalog-documentcontractor-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogDocumentcontractorAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogDocumentcontractorAddResult,
+      iBXRestCatalogDocumentcontractorAddResult,
+      iBXRestParamCatalogDocumentcontractorAdd
     >([$catalog, $documentcontractor, $add], param)
   }
   /**
    * Удаляет поставщика из документа складского учёта
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/documentcontractor/catalog-documentcontractor-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogGet
     >([$catalog, $documentcontractor, $delete], param)
   }
   /**
    * Возвращает описание полей поставщика документа
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/documentcontractor/catalog-documentcontractor-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$catalog, $documentcontractor, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestCatalogDocumentcontractorGetFieldsResult>(
+      [$catalog, $documentcontractor, $getFieldsExact]
+    )
   }
   /**
    * Возвращает список поставщиков документов складского учёта
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/documentcontractor/catalog-documentcontractor-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamCatalogDocumentcontractorList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogDocumentcontractorListResult,
+      iBXRestCatalogDocumentcontractorListResult,
+      iBXRestParamCatalogDocumentcontractorList
     >([$catalog, $documentcontractor, $list], param, 'documentContractor')
   }
 }

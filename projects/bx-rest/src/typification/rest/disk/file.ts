@@ -23,3 +23,10 @@ export interface iBXRestDiskFileBase extends iBXRestFolderOrFileBase{
   GLOBAL_CONTENT_VERSION: number
   TYPE: 'file'
 }
+
+/** Результат disk.file.getFields. */
+export type iBXRestDiskFileGetFieldsResult = Record<string, {
+  TYPE: string
+  USE_IN_FILTER: boolean
+  USE_IN_SHOW: boolean
+}>

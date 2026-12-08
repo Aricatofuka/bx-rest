@@ -1,5 +1,13 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSalePaymentAdd,
+  iBXRestParamSalePaymentList,
+  iBXRestParamSalePaymentUpdate,
+  iBXRestSalePaymentAddResult,
+  iBXRestSalePaymentGetFieldsResult,
+  iBXRestSalePaymentGetResult,
+  iBXRestSalePaymentListResult
+} from '../../typification/rest/sale/payment'
 import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $payment, $sale, $update } from '../../consts/part-name-methods'
 
@@ -8,62 +16,64 @@ export class BXRestNavvySalePayment  {
 
   /**
    * Добавляет оплату
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment/sale-payment-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSalePaymentAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePaymentAddResult,
+      iBXRestSalePaymentAddResult,
+      iBXRestParamSalePaymentAdd
     >([$sale, $payment, $add], param)
   }
   /**
    * Удаляет оплату
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment/sale-payment-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleGet
     >([$sale, $payment, $delete], param)
   }
   /**
    * Возвращает оплату по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment/sale-payment-get.html
    */
   public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSalePaymentGetResult,
+      iBXRestSalePaymentGetResult,
       iBXRestParamSaleGet
     >([$sale, $payment, $get], param)
   }
   /**
    * Возвращает описание полей оплаты
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment/sale-payment-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$sale, $payment, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestSalePaymentGetFieldsResult>([$sale, $payment, $getFieldsExact])
   }
   /**
    * Возвращает список оплат
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment/sale-payment-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSalePaymentList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePaymentListResult,
+      iBXRestSalePaymentListResult,
+      iBXRestParamSalePaymentList
     >([$sale, $payment, $list], param, 'payments')
   }
   /**
    * Обновляет оплату
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment/sale-payment-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSalePaymentUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePaymentAddResult,
+      iBXRestSalePaymentAddResult,
+      iBXRestParamSalePaymentUpdate
     >([$sale, $payment, $update], param)
   }
 }

@@ -1,5 +1,12 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestDocumentgeneratorRegionAddResult,
+  iBXRestDocumentgeneratorRegionListResult,
+  iBXRestParamDocumentgeneratorRegionAdd,
+  iBXRestParamDocumentgeneratorRegionDelete,
+  iBXRestParamDocumentgeneratorRegionGet,
+  iBXRestParamDocumentgeneratorRegionUpdate
+} from '../../typification/rest/documentgenerator/region'
 import { $add, $delete, $documentgenerator, $get, $list, $region, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyDocumentGeneratorRegion  {
@@ -7,56 +14,57 @@ export class BXRestNavvyDocumentGeneratorRegion  {
 
   /**
    * Добавляет пользовательский регион
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/region/document-generator-region-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamDocumentgeneratorRegionAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorRegionAddResult,
+      iBXRestDocumentgeneratorRegionAddResult,
+      iBXRestParamDocumentgeneratorRegionAdd
     >([$documentgenerator, $region, $add], param)
   }
 
   /**
    * Удаляет пользовательский регион
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/region/document-generator-region-delete.html
    */
-  delete(param: iBXRestGenericParams) {
+  delete(param: iBXRestParamDocumentgeneratorRegionDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      null,
+      null,
+      iBXRestParamDocumentgeneratorRegionDelete
     >([$documentgenerator, $region, $delete], param)
   }
 
   /**
    * Возвращает данные региона по идентификатору или коду
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/region/document-generator-region-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamDocumentgeneratorRegionGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorRegionAddResult,
+      iBXRestDocumentgeneratorRegionAddResult,
+      iBXRestParamDocumentgeneratorRegionGet
     >([$documentgenerator, $region, $get], param)
   }
 
   /**
    * Возвращает список предустановленных и пользовательских регионов
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/region/document-generator-region-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$documentgenerator, $region, $list], param)
+  list() {
+    return this.Navvy.simple<iBXRestDocumentgeneratorRegionListResult>([$documentgenerator, $region, $list])
   }
 
   /**
    * Обновляет пользовательский регион
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/region/document-generator-region-update.html
    */
-  update(param: iBXRestGenericParams) {
+  update(param: iBXRestParamDocumentgeneratorRegionUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorRegionAddResult,
+      iBXRestDocumentgeneratorRegionAddResult,
+      iBXRestParamDocumentgeneratorRegionUpdate
     >([$documentgenerator, $region, $update], param)
   }
 }

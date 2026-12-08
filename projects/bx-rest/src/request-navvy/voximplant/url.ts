@@ -1,5 +1,5 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type { iBXRestVoximplantUrlGetResult } from '../../typification/rest/voximplant/url'
 import { $get, $url, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantUrl  {
@@ -7,13 +7,10 @@ export class BXRestNavvyVoxImplantUrl  {
 
   /**
    * Возвращает ссылки для навигации по страницам телефонии
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/voximplant-url-get.html
    */
-  get(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$voximplant, $url, $get], param)
+  get() {
+    return this.Navvy.simple<iBXRestVoximplantUrlGetResult>([$voximplant, $url, $get])
   }
 }
 

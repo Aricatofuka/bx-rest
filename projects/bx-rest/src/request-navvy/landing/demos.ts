@@ -1,5 +1,13 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestLandingDemosGetListResult,
+  iBXRestLandingDemosGetPageListResult,
+  iBXRestLandingDemosRegisterResult,
+  iBXRestParamLandingDemosGetList,
+  iBXRestParamLandingDemosGetPageList,
+  iBXRestParamLandingDemosRegister,
+  iBXRestParamLandingDemosUnregister
+} from '../../typification/rest/landing/demos'
 import { $demos, $getList, $getPageList, $getSiteList, $landing, $register, $unregister } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingDemos  {
@@ -7,52 +15,57 @@ export class BXRestNavvyLandingDemos  {
 
   /**
    * Возвращает список зарегистрированных шаблонов
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/demos/landing-demos-get-list.html
    */
-  public getList(param: iBXRestGenericParams = {}) {
+  public getList(param: iBXRestParamLandingDemosGetList = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingDemosGetListResult,
+      iBXRestLandingDemosGetListResult,
+      iBXRestParamLandingDemosGetList
     >([$landing, $demos, $getList], param)
   }
   /**
    * Возвращает список шаблонов для создания страниц
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/demos/landing-demos-get-page-list.html
    */
-  public getPageList(param: iBXRestGenericParams = {}) {
+  public getPageList(param: iBXRestParamLandingDemosGetPageList) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingDemosGetPageListResult,
+      iBXRestLandingDemosGetPageListResult,
+      iBXRestParamLandingDemosGetPageList
     >([$landing, $demos, $getPageList], param)
   }
   /**
    * Возвращает список шаблонов для создания сайтов
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/demos/landing-demos-get-site-list.html
    */
-  public getSiteList(param: iBXRestGenericParams = {}) {
+  public getSiteList(param: iBXRestParamLandingDemosGetPageList) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingDemosGetPageListResult,
+      iBXRestLandingDemosGetPageListResult,
+      iBXRestParamLandingDemosGetPageList
     >([$landing, $demos, $getSiteList], param)
   }
   /**
    * Регистрирует шаблон в мастере создания сайта и страницы
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/demos/landing-demos-register.html
    */
-  public register(param: iBXRestGenericParams = {}) {
+  public register(param: iBXRestParamLandingDemosRegister) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingDemosRegisterResult,
+      iBXRestLandingDemosRegisterResult,
+      iBXRestParamLandingDemosRegister
     >([$landing, $demos, $register], param)
   }
   /**
    * Удаляет зарегистрированный пользовательский шаблон
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/demos/landing-demos-unregister.html
    */
-  public unregister(param: iBXRestGenericParams = {}) {
+  public unregister(param: iBXRestParamLandingDemosUnregister) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamLandingDemosUnregister
     >([$landing, $demos, $unregister], param)
   }
 }

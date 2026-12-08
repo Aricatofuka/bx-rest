@@ -1,5 +1,8 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestImopenlinesSessionHistoryGetResult,
+  iBXRestParamImopenlinesSessionHistoryGet
+} from '../../../typification/rest/imopenlines/session/history'
 import { $get, $history, $imopenlines, $session } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesSessionHistory  {
@@ -7,12 +10,13 @@ export class BXRestNavvyImOpenLinesSessionHistory  {
 
   /**
    * Возвращает историю сообщений и данные сессии
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/sessions/imopenlines-session-history-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamImopenlinesSessionHistoryGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImopenlinesSessionHistoryGetResult,
+      iBXRestImopenlinesSessionHistoryGetResult,
+      iBXRestParamImopenlinesSessionHistoryGet
     >([$imopenlines, $session, $history, $get], param)
   }
 }

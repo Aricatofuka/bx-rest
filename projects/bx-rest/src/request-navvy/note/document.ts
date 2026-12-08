@@ -1,5 +1,12 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestNoteDocumentAddResult,
+  iBXRestNoteDocumentArchiveResult,
+  iBXRestNoteDocumentGetResult,
+  iBXRestParamNoteDocumentAdd,
+  iBXRestParamNoteDocumentArchive,
+  iBXRestParamNoteDocumentUpdate
+} from '../../typification/rest/note/document'
 import { iBXRestParamNoteGet } from '../../typification/rest/note'
 import { $add, $archive, $delete, $document, $get, $note, $update } from '../../consts/part-name-methods'
 import { BXRestNavvyNoteDocumentField } from './document/field'
@@ -24,34 +31,37 @@ export class BXRestNavvyNoteDocument  {
 
   /**
    * Создаёт документ
+   * @see https://apidocs.bitrix24.ru/api-reference/note/document/note-document-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamNoteDocumentAdd) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteDocumentAddResult,
+      iBXRestNoteDocumentAddResult,
+      iBXRestParamNoteDocumentAdd
     >([$note, $document, $add], param)
   }
 
   /**
    * Архивирует документ и его дочерние страницы
+   * @see https://apidocs.bitrix24.ru/api-reference/note/document/note-document-archive.html
    */
-  archive(param: iBXRestGenericParams) {
+  archive(param: iBXRestParamNoteDocumentArchive) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteDocumentArchiveResult,
+      iBXRestNoteDocumentArchiveResult,
+      iBXRestParamNoteDocumentArchive
     >([$note, $document, $archive], param)
   }
 
   /**
    * Переносит документ и его дочерние страницы в корзину
+   * @see https://apidocs.bitrix24.ru/api-reference/note/document/note-document-delete.html
    */
-  delete(param: iBXRestGenericParams) {
+  delete(param: iBXRestParamNoteDocumentArchive) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteDocumentArchiveResult,
+      iBXRestNoteDocumentArchiveResult,
+      iBXRestParamNoteDocumentArchive
     >([$note, $document, $delete], param)
   }
 
@@ -61,20 +71,21 @@ export class BXRestNavvyNoteDocument  {
    */
   get(param: iBXRestParamNoteGet) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteDocumentGetResult,
+      iBXRestNoteDocumentGetResult,
       iBXRestParamNoteGet
     >([$note, $document, $get], param)
   }
 
   /**
    * Обновляет заголовок и содержимое документа
+   * @see https://apidocs.bitrix24.ru/api-reference/note/document/note-document-update.html
    */
-  update(param: iBXRestGenericParams) {
+  update(param: iBXRestParamNoteDocumentUpdate) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteDocumentGetResult,
+      iBXRestNoteDocumentGetResult,
+      iBXRestParamNoteDocumentUpdate
     >([$note, $document, $update], param)
   }
 }

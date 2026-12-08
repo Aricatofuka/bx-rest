@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestParamImopenlinesOperatorAnotherFinish } from '../../../typification/rest/imopenlines/operator/another'
 import { $another, $finish, $imopenlines, $operator } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesOperatorAnother  {
@@ -7,12 +7,13 @@ export class BXRestNavvyImOpenLinesOperatorAnother  {
 
   /**
    * Завершает диалог другого оператора
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/operators/imopenlines-operator-another-finish.html
    */
-  finish(param: iBXRestGenericParams) {
+  finish(param: iBXRestParamImopenlinesOperatorAnotherFinish) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesOperatorAnotherFinish
     >([$imopenlines, $operator, $another, $finish], param)
   }
 }

@@ -1,5 +1,5 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type { iBXRestParamImopenlinesNetworkJoin } from '../../typification/rest/imopenlines/network'
 import { $imopenlines, $join, $network } from '../../consts/part-name-methods'
 import { BXRestNavvyImOpenLinesNetworkMessage } from './network/message'
 
@@ -13,12 +13,13 @@ export class BXRestNavvyImOpenLinesNetwork  {
 
   /**
    * Подключает внешнюю открытую линию к порталу
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/imopenlines-network-join.html
    */
-  join(param: iBXRestGenericParams) {
+  join(param: iBXRestParamImopenlinesNetworkJoin) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamImopenlinesNetworkJoin
     >([$imopenlines, $network, $join], param)
   }
 }

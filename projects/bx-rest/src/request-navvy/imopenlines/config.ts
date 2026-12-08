@@ -1,5 +1,11 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestImopenlinesConfigGetResult,
+  iBXRestParamImopenlinesConfigAdd,
+  iBXRestParamImopenlinesConfigDelete,
+  iBXRestParamImopenlinesConfigGet,
+  iBXRestParamImopenlinesConfigUpdate
+} from '../../typification/rest/imopenlines/config'
 import { $add, $config, $delete, $get, $imopenlines, $update } from '../../consts/part-name-methods'
 import { BXRestNavvyImOpenLinesConfigList } from './config/list'
 import { BXRestNavvyImOpenLinesConfigPath } from './config/path'
@@ -18,45 +24,49 @@ export class BXRestNavvyImOpenLinesConfig  {
 
   /**
    * Добавляет новую открытую линию
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/imopenlines-config-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamImopenlinesConfigAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamImopenlinesConfigAdd
     >([$imopenlines, $config, $add], param)
   }
 
   /**
    * Удаляет открытую линию
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/imopenlines-config-delete.html
    */
-  delete(param: iBXRestGenericParams) {
+  delete(param: iBXRestParamImopenlinesConfigDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesConfigDelete
     >([$imopenlines, $config, $delete], param)
   }
 
   /**
    * Возвращает открытую линию по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/imopenlines-config-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamImopenlinesConfigGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImopenlinesConfigGetResult,
+      iBXRestImopenlinesConfigGetResult,
+      iBXRestParamImopenlinesConfigGet
     >([$imopenlines, $config, $get], param)
   }
 
   /**
    * Изменяет настройки открытой линии
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/imopenlines-config-update.html
    */
-  update(param: iBXRestGenericParams) {
+  update(param: iBXRestParamImopenlinesConfigUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesConfigUpdate
     >([$imopenlines, $config, $update], param)
   }
 }

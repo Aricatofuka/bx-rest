@@ -1,5 +1,11 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSalePaysystemAdd,
+  iBXRestParamSalePaysystemDelete,
+  iBXRestParamSalePaysystemList,
+  iBXRestParamSalePaysystemUpdate,
+  iBXRestSalePaysystemListResult
+} from '../../typification/rest/sale/paysystem'
 import { $add, $delete, $list, $paysystem, $sale, $update } from '../../consts/part-name-methods'
 import { BXRestNavvySalePaySystemHandler } from './paysystem/handler'
 import { BXRestNavvySalePaySystemPay } from './paysystem/pay'
@@ -22,42 +28,46 @@ export class BXRestNavvySalePaySystem  {
   public readonly settings = new BXRestNavvySalePaySystemSettings()
   /**
    * Добавляет платёжную систему
+   * @see https://apidocs.bitrix24.ru/api-reference/pay-system/sale-pay-system-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSalePaysystemAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamSalePaysystemAdd
     >([$sale, $paysystem, $add], param)
   }
   /**
    * Удаляет платёжную систему
+   * @see https://apidocs.bitrix24.ru/api-reference/pay-system/sale-pay-system-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSalePaysystemDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSalePaysystemDelete
     >([$sale, $paysystem, $delete], param)
   }
   /**
    * Возвращает список платёжных систем
+   * @see https://apidocs.bitrix24.ru/api-reference/pay-system/sale-pay-system-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSalePaysystemList = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePaysystemListResult,
+      iBXRestSalePaysystemListResult,
+      iBXRestParamSalePaysystemList
     >([$sale, $paysystem, $list], param)
   }
   /**
    * Обновляет платёжную систему
+   * @see https://apidocs.bitrix24.ru/api-reference/pay-system/sale-pay-system-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSalePaysystemUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSalePaysystemUpdate
     >([$sale, $paysystem, $update], param)
   }
 }

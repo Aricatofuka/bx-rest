@@ -1,5 +1,15 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestCatalogProductPropertyFeatureAddResult,
+  iBXRestCatalogProductPropertyFeatureGetAvailableFeaturesByPropertyResult,
+  iBXRestCatalogProductPropertyFeatureGetFieldsResult,
+  iBXRestCatalogProductPropertyFeatureListResult,
+  iBXRestParamCatalogProductPropertyFeatureAdd,
+  iBXRestParamCatalogProductPropertyFeatureGetAvailableFeaturesByProperty,
+  iBXRestParamCatalogProductPropertyFeatureList,
+  iBXRestParamCatalogProductPropertyFeatureUpdate
+} from '../../typification/rest/catalog/productpropertyfeature'
+import type { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $get, $getAvailableFeaturesByProperty, $getFieldsExact, $list, $productPropertyFeature, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogProductPropertyFeature  {
@@ -7,64 +17,68 @@ export class BXRestNavvyCatalogProductPropertyFeature  {
 
   /**
    * Добавляет параметр свойства товара
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-feature/catalog-product-property-feature-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogProductPropertyFeatureAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyFeatureAddResult,
+      iBXRestCatalogProductPropertyFeatureAddResult,
+      iBXRestParamCatalogProductPropertyFeatureAdd
     >([$catalog, $productPropertyFeature, $add], param)
   }
   /**
    * Возвращает параметр свойства товара по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-feature/catalog-product-property-feature-get.html
    */
-  public get(param: iBXRestGenericParams = {}) {
+  public get(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyFeatureAddResult,
+      iBXRestCatalogProductPropertyFeatureAddResult,
+      iBXRestParamCatalogGet
     >([$catalog, $productPropertyFeature, $get], param)
   }
   /**
    * Возвращает доступные параметры для указанного свойства
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-feature/catalog-product-property-feature-get-available-features-by-property.html
    */
-  public getAvailableFeaturesByProperty(param: iBXRestGenericParams = {}) {
+  public getAvailableFeaturesByProperty(param: iBXRestParamCatalogProductPropertyFeatureGetAvailableFeaturesByProperty) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyFeatureGetAvailableFeaturesByPropertyResult,
+      iBXRestCatalogProductPropertyFeatureGetAvailableFeaturesByPropertyResult,
+      iBXRestParamCatalogProductPropertyFeatureGetAvailableFeaturesByProperty
     >([
     $catalog, $productPropertyFeature, $getAvailableFeaturesByProperty
   ], param)
   }
   /**
    * Возвращает описание полей параметра свойства
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-feature/catalog-product-property-feature-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$catalog, $productPropertyFeature, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestCatalogProductPropertyFeatureGetFieldsResult>(
+      [$catalog, $productPropertyFeature, $getFieldsExact]
+    )
   }
   /**
    * Возвращает список параметров свойств товаров
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-feature/catalog-product-property-feature-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamCatalogProductPropertyFeatureList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyFeatureListResult,
+      iBXRestCatalogProductPropertyFeatureListResult,
+      iBXRestParamCatalogProductPropertyFeatureList
     >([$catalog, $productPropertyFeature, $list], param, 'productPropertyFeatures')
   }
   /**
    * Обновляет параметр свойства товара
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-feature/catalog-product-property-feature-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogProductPropertyFeatureUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyFeatureAddResult,
+      iBXRestCatalogProductPropertyFeatureAddResult,
+      iBXRestParamCatalogProductPropertyFeatureUpdate
     >([$catalog, $productPropertyFeature, $update], param)
   }
 }

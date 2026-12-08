@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestParamMessageserviceMessageStatusUpdate } from '../../../typification/rest/messageservice/message/status'
 import { $message, $messageservice, $status, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyMessageServiceMessageStatus {
@@ -7,9 +7,10 @@ export class BXRestNavvyMessageServiceMessageStatus {
 
   /**
    * Обновляет статус доставки сообщения
+   * @see https://apidocs.bitrix24.ru/api-reference/messageservice/messageservice-message-status-update.html
    */
-  update(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>(
+  update(param: iBXRestParamMessageserviceMessageStatusUpdate) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamMessageserviceMessageStatusUpdate>(
       [$messageservice, $message, $status, $update], param
     )
   }

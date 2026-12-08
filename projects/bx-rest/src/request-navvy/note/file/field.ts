@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestNoteFileFieldGetResult,
+  iBXRestNoteFileFieldListResult,
+  iBXRestParamNoteFileFieldList
+} from '../../../typification/rest/note/file/field'
 import {
   iBXRestNoteCollectionFieldSelect,
   iBXRestNoteFileFieldName,
@@ -19,8 +23,8 @@ export class BXRestNavvyNoteFileField  {
     iBXRestNoteCollectionFieldSelect
   >) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteFileFieldGetResult,
+      iBXRestNoteFileFieldGetResult,
       iBXRestParamNoteFieldGet<
         iBXRestNoteFileFieldName,
         iBXRestNoteCollectionFieldSelect
@@ -30,12 +34,13 @@ export class BXRestNavvyNoteFileField  {
 
   /**
    * Возвращает список полей файла документа
+   * @see https://apidocs.bitrix24.ru/api-reference/note/file/note-file-field-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamNoteFileFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteFileFieldListResult,
+      iBXRestNoteFileFieldListResult,
+      iBXRestParamNoteFileFieldList
     >([$note, $file, $field, $list], param)
   }
 }

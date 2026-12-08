@@ -1,5 +1,9 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestImopenlinesSessionOpenResult,
+  iBXRestParamImopenlinesSessionIntercept,
+  iBXRestParamImopenlinesSessionOpen
+} from '../../typification/rest/imopenlines/session'
 import { $imopenlines, $intercept, $join, $open, $session, $start } from '../../consts/part-name-methods'
 import { BXRestNavvyImOpenLinesSessionHead } from './session/head'
 import { BXRestNavvyImOpenLinesSessionHistory } from './session/history'
@@ -23,45 +27,49 @@ export class BXRestNavvyImOpenLinesSession  {
 
   /**
    * Переводит диалог на текущего оператора
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/sessions/imopenlines-session-intercept.html
    */
-  intercept(param: iBXRestGenericParams) {
+  intercept(param: iBXRestParamImopenlinesSessionIntercept) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesSessionIntercept
     >([$imopenlines, $session, $intercept], param)
   }
 
   /**
    * Присоединяет оператора к диалогу
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/sessions/imopenlines-session-join.html
    */
-  join(param: iBXRestGenericParams) {
+  join(param: iBXRestParamImopenlinesSessionIntercept) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesSessionIntercept
     >([$imopenlines, $session, $join], param)
   }
 
   /**
    * Возвращает идентификатор чата по коду пользователя
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/sessions/imopenlines-session-open.html
    */
-  open(param: iBXRestGenericParams) {
+  open(param: iBXRestParamImopenlinesSessionOpen) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImopenlinesSessionOpenResult,
+      iBXRestImopenlinesSessionOpenResult,
+      iBXRestParamImopenlinesSessionOpen
     >([$imopenlines, $session, $open], param)
   }
 
   /**
    * Запускает новую сессию в чате
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/sessions/imopenlines-session-start.html
    */
-  start(param: iBXRestGenericParams) {
+  start(param: iBXRestParamImopenlinesSessionIntercept) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesSessionIntercept
     >([$imopenlines, $session, $start], param)
   }
 }

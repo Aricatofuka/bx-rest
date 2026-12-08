@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestParamImconnectorConnectorDataSet } from '../../../typification/rest/imconnector/connector/data'
 import { $connector, $data, $imconnector, $set } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImConnectorConnectorData  {
@@ -7,9 +7,10 @@ export class BXRestNavvyImConnectorConnectorData  {
 
   /**
    * Изменяет настройки коннектора
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-connector-data-set.html
    */
-  set(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$imconnector, $connector, $data, $set], param)
+  set(param: iBXRestParamImconnectorConnectorDataSet) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamImconnectorConnectorDataSet>([$imconnector, $connector, $data, $set], param)
   }
 }
 

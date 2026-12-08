@@ -1,5 +1,9 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamVoximplantUserActivatephone,
+  iBXRestParamVoximplantUserGet,
+  iBXRestVoximplantUserGetResult
+} from '../../typification/rest/voximplant/user'
 import { $activatephone, $deactivatephone, $get, $user, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantUser  {
@@ -7,26 +11,29 @@ export class BXRestNavvyVoxImplantUser  {
 
   /**
    * Устанавливает сотруднику признак наличия SIP-аппарата
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/users/voximplant-user-activate-phone.html
    */
-  activatephone(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$voximplant, $user, $activatephone], param)
+  activatephone(param: iBXRestParamVoximplantUserActivatephone) {
+    return this.Navvy.simple<number, number, iBXRestParamVoximplantUserActivatephone>([$voximplant, $user, $activatephone], param)
   }
 
   /**
    * Снимает с сотрудника признак наличия SIP-аппарата
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/users/voximplant-user-deactivate-phone.html
    */
-  deactivatephone(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$voximplant, $user, $deactivatephone], param)
+  deactivatephone(param: iBXRestParamVoximplantUserActivatephone) {
+    return this.Navvy.simple<number, number, iBXRestParamVoximplantUserActivatephone>([$voximplant, $user, $deactivatephone], param)
   }
 
   /**
    * Возвращает настройки пользователей телефонии
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/users/voximplant-user-get.html
    */
-  get(param: iBXRestGenericParams = {}) {
+  get(param: iBXRestParamVoximplantUserGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
+      iBXRestVoximplantUserGetResult,
+      iBXRestVoximplantUserGetResult,
+      iBXRestParamVoximplantUserGet
     >([$voximplant, $user, $get], param)
   }
 }

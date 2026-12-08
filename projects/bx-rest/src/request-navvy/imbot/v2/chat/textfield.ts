@@ -1,5 +1,8 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestImbotV2ChatTextFieldEnabledResult,
+  iBXRestParamImbotV2ChatTextFieldEnabled
+} from '../../../../typification/rest/imbot/v2/chat/textfield'
 import { $Chat, $enabled, $imbot, $textField, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2ChatTextField  {
@@ -7,12 +10,13 @@ export class BXRestNavvyImBotV2ChatTextField  {
 
   /**
    * Включает или отключает поле ввода текста в чате
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/ui/chat-text-field-enabled.html
    */
-  enabled(param: iBXRestGenericParams) {
+  enabled(param: iBXRestParamImbotV2ChatTextFieldEnabled) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2ChatTextFieldEnabledResult,
+      iBXRestImbotV2ChatTextFieldEnabledResult,
+      iBXRestParamImbotV2ChatTextFieldEnabled
     >([$imbot, $v2, $Chat, $textField, $enabled], param)
   }
 }

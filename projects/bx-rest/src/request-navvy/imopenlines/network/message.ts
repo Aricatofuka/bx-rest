@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestParamImopenlinesNetworkMessageAdd } from '../../../typification/rest/imopenlines/network/message'
 import { $add, $imopenlines, $message, $network } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesNetworkMessage  {
@@ -7,12 +7,13 @@ export class BXRestNavvyImOpenLinesNetworkMessage  {
 
   /**
    * Отправляет сообщение пользователю от имени открытой линии
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/imopenlines-network-message-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamImopenlinesNetworkMessageAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesNetworkMessageAdd
     >([$imopenlines, $network, $message, $add], param)
   }
 }

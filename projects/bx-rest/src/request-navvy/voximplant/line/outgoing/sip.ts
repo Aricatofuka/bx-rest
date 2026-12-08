@@ -1,5 +1,5 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericParams } from '../../../../typification/rest/common'
+import type { iBXRestParamVoximplantLineOutgoingSipSet } from '../../../../typification/rest/voximplant/line/outgoing/sip'
 import { $line, $outgoing, $set, $sip, $voximplant } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantLineOutgoingSip  {
@@ -7,9 +7,10 @@ export class BXRestNavvyVoxImplantLineOutgoingSip  {
 
   /**
    * Устанавливает исходящую SIP-линию по умолчанию
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/lines/voximplant-line-outgoing-sip-set.html
    */
-  set(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$voximplant, $line, $outgoing, $sip, $set], param)
+  set(param: iBXRestParamVoximplantLineOutgoingSipSet) {
+    return this.Navvy.simple<number, number, iBXRestParamVoximplantLineOutgoingSipSet>([$voximplant, $line, $outgoing, $sip, $set], param)
   }
 }
 

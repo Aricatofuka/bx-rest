@@ -1,5 +1,8 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamVoximplantStatisticGet,
+  iBXRestVoximplantStatisticGetResult
+} from '../../typification/rest/voximplant/statistic'
 import { $get, $statistic, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantStatistic  {
@@ -7,12 +10,13 @@ export class BXRestNavvyVoxImplantStatistic  {
 
   /**
    * Возвращает список звонков
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/voximplant-statistic-get.html
    */
-  get(param: iBXRestGenericParams = {}) {
+  get(param: iBXRestParamVoximplantStatisticGet = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
+      iBXRestVoximplantStatisticGetResult,
+      iBXRestVoximplantStatisticGetResult,
+      iBXRestParamVoximplantStatisticGet
     >([$voximplant, $statistic, $get], param)
   }
 }

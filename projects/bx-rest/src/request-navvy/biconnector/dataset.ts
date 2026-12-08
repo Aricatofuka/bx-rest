@@ -1,5 +1,15 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestBiconnectorDatasetAddResult,
+  iBXRestBiconnectorDatasetDeleteResult,
+  iBXRestBiconnectorDatasetFieldsResult,
+  iBXRestBiconnectorDatasetGetResult,
+  iBXRestBiconnectorDatasetListResult,
+  iBXRestParamBiconnectorDatasetAdd,
+  iBXRestParamBiconnectorDatasetDelete,
+  iBXRestParamBiconnectorDatasetList,
+  iBXRestParamBiconnectorDatasetUpdate
+} from '../../typification/rest/biconnector/dataset'
 import { $add, $biconnector, $dataset, $delete, $fields, $get, $list, $update } from '../../consts/part-name-methods'
 import { pageNumberNav } from '../../services/navvy/sequential-navs'
 import { PAGE_SIZE } from '../../consts/page-size'
@@ -8,31 +18,36 @@ import { BXRestNavvyBiConnectorDatasetFields } from './dataset/fields'
 export class BXRestNavvyBiConnectorDataset {
   private readonly Navvy = new Navvy()
 
+  /**
+   * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-fields.html
+   */
   public readonly fields = Object.assign(
-    (param: iBXRestGenericParams) => this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$biconnector, $dataset, $fields], param),
+    () => this.Navvy.simple<iBXRestBiconnectorDatasetFieldsResult>([$biconnector, $dataset, $fields]),
     new BXRestNavvyBiConnectorDatasetFields()
   )
 
   /**
    * Добавляет новый датасет
+   * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamBiconnectorDatasetAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestBiconnectorDatasetAddResult,
+      iBXRestBiconnectorDatasetAddResult,
+      iBXRestParamBiconnectorDatasetAdd
     >([$biconnector, $dataset, $add], param)
   }
 
   /**
    * Удаляет датасет
+   * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-delete.html
    */
-  delete(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>(
+  delete(param: iBXRestParamBiconnectorDatasetDelete) {
+    return this.Navvy.simple<
+      iBXRestBiconnectorDatasetDeleteResult,
+      iBXRestBiconnectorDatasetDeleteResult,
+      iBXRestParamBiconnectorDatasetDelete
+    >(
       [$biconnector, $dataset, $delete],
       param
     )
@@ -40,31 +55,38 @@ export class BXRestNavvyBiConnectorDataset {
 
   /**
    * Возвращает информацию о датасете
+   * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamBiconnectorDatasetDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestBiconnectorDatasetGetResult,
+      iBXRestBiconnectorDatasetGetResult,
+      iBXRestParamBiconnectorDatasetDelete
     >([$biconnector, $dataset, $get], param)
   }
 
   /**
    * Возвращает список доступных датасетов
+   * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamBiconnectorDatasetList = {}) {
     return this.Navvy.pagNavSequential<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
+      iBXRestBiconnectorDatasetListResult,
+      iBXRestBiconnectorDatasetListResult,
+      iBXRestParamBiconnectorDatasetList
     >([$biconnector, $dataset, $list], param, pageNumberNav(PAGE_SIZE))
   }
 
   /**
    * Обновляет существующий датасет
+   * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-update.html
    */
-  update(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>(
+  update(param: iBXRestParamBiconnectorDatasetUpdate) {
+    return this.Navvy.simple<
+      iBXRestBiconnectorDatasetDeleteResult,
+      iBXRestBiconnectorDatasetDeleteResult,
+      iBXRestParamBiconnectorDatasetUpdate
+    >(
       [$biconnector, $dataset, $update],
       param
     )

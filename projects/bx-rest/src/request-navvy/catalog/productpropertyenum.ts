@@ -1,5 +1,13 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestCatalogProductPropertyEnumAddResult,
+  iBXRestCatalogProductPropertyEnumGetFieldsResult,
+  iBXRestCatalogProductPropertyEnumListResult,
+  iBXRestParamCatalogProductPropertyEnumAdd,
+  iBXRestParamCatalogProductPropertyEnumList,
+  iBXRestParamCatalogProductPropertyEnumUpdate
+} from '../../typification/rest/catalog/productpropertyenum'
+import type { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $get, $getFieldsExact, $list, $productPropertyEnum, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogProductPropertyEnum  {
@@ -7,62 +15,66 @@ export class BXRestNavvyCatalogProductPropertyEnum  {
 
   /**
    * Добавляет значение списочного свойства товара
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-enum/catalog-product-property-enum-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogProductPropertyEnumAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyEnumAddResult,
+      iBXRestCatalogProductPropertyEnumAddResult,
+      iBXRestParamCatalogProductPropertyEnumAdd
     >([$catalog, $productPropertyEnum, $add], param)
   }
   /**
    * Удаляет значение списочного свойства товара
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-enum/catalog-product-property-enum-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogGet
     >([$catalog, $productPropertyEnum, $delete], param)
   }
   /**
    * Возвращает значение списочного свойства по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-enum/catalog-product-property-enum-get.html
    */
-  public get(param: iBXRestGenericParams = {}) {
+  public get(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyEnumAddResult,
+      iBXRestCatalogProductPropertyEnumAddResult,
+      iBXRestParamCatalogGet
     >([$catalog, $productPropertyEnum, $get], param)
   }
   /**
    * Возвращает описание полей значения списочного свойства
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-enum/catalog-product-property-enum-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$catalog, $productPropertyEnum, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestCatalogProductPropertyEnumGetFieldsResult>(
+      [$catalog, $productPropertyEnum, $getFieldsExact]
+    )
   }
   /**
    * Возвращает список значений списочного свойства
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-enum/catalog-product-property-enum-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamCatalogProductPropertyEnumList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyEnumListResult,
+      iBXRestCatalogProductPropertyEnumListResult,
+      iBXRestParamCatalogProductPropertyEnumList
     >([$catalog, $productPropertyEnum, $list], param, 'productPropertyEnums')
   }
   /**
    * Обновляет значение списочного свойства товара
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product-property-enum/catalog-product-property-enum-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogProductPropertyEnumUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductPropertyEnumAddResult,
+      iBXRestCatalogProductPropertyEnumAddResult,
+      iBXRestParamCatalogProductPropertyEnumUpdate
     >([$catalog, $productPropertyEnum, $update], param)
   }
 }

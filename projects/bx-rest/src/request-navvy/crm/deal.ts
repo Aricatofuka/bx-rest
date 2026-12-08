@@ -1,3 +1,4 @@
+import type { iBXRestCrmFieldsDescription } from '../../typification/rest/crm/enum'
 import { Navvy } from '../../services/navvy'
 import { lowerCaseOrder } from '../../functions/lowerCaseOrder'
 import { $add, $crm, $deal, $delete, $fields, $get, $list, $update } from '../../consts/part-name-methods'
@@ -119,9 +120,10 @@ export class BXRestNavvyCrmDeal {
 
   /**
    * Возвращает описание полей сделки
+   * @see https://apidocs.bitrix24.ru/api-reference/crm/deals/crm-deal-fields.html
    */
   fields() {
-    return this.Navvy.simple<Record<string, any>, Record<string, any>, undefined>(this.url.fields)
+    return this.Navvy.simple<iBXRestCrmFieldsDescription>(this.url.fields)
   }
 }
 

@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestImopenlinesConfigPathGetResult } from '../../../typification/rest/imopenlines/config/path'
 import { $config, $get, $imopenlines, $path } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesConfigPath  {
@@ -7,13 +7,10 @@ export class BXRestNavvyImOpenLinesConfigPath  {
 
   /**
    * Возвращает ссылку на публичную страницу открытых линий портала
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/imopenlines-config-path-get.html
    */
-  get(param: iBXRestGenericParams) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$imopenlines, $config, $path, $get], param)
+  get() {
+    return this.Navvy.simple<iBXRestImopenlinesConfigPathGetResult>([$imopenlines, $config, $path, $get])
   }
 }
 

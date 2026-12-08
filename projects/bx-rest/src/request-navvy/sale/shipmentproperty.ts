@@ -1,5 +1,14 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSaleShipmentPropertyAdd,
+  iBXRestParamSaleShipmentPropertyGetFieldsByType,
+  iBXRestParamSaleShipmentPropertyList,
+  iBXRestParamSaleShipmentPropertyUpdate,
+  iBXRestSaleShipmentPropertyAddResult,
+  iBXRestSaleShipmentPropertyGetFieldsByTypeResult,
+  iBXRestSaleShipmentPropertyGetResult,
+  iBXRestSaleShipmentPropertyListResult
+} from '../../typification/rest/sale/shipmentproperty'
 import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsByType, $list, $sale, $shipmentProperty, $update } from '../../consts/part-name-methods'
 
@@ -8,22 +17,24 @@ export class BXRestNavvySaleShipmentProperty  {
 
   /**
    * Добавляет свойство отгрузки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment-property/sale-shipment-property-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSaleShipmentPropertyAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleShipmentPropertyAddResult,
+      iBXRestSaleShipmentPropertyAddResult,
+      iBXRestParamSaleShipmentPropertyAdd
     >([$sale, $shipmentProperty, $add], param)
   }
   /**
    * Удаляет свойство отгрузки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment-property/sale-shipment-property-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleGet
     >([$sale, $shipmentProperty, $delete], param)
   }
   /**
@@ -32,39 +43,42 @@ export class BXRestNavvySaleShipmentProperty  {
    */
   public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSaleShipmentPropertyGetResult,
+      iBXRestSaleShipmentPropertyGetResult,
       iBXRestParamSaleGet
     >([$sale, $shipmentProperty, $get], param)
   }
   /**
    * Возвращает описание полей свойства отгрузки для указанного типа
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment-property/sale-shipment-property-get-fields-by-type.html
    */
-  public getFieldsByType(param: iBXRestGenericParams = {}) {
+  public getFieldsByType(param: iBXRestParamSaleShipmentPropertyGetFieldsByType) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleShipmentPropertyGetFieldsByTypeResult,
+      iBXRestSaleShipmentPropertyGetFieldsByTypeResult,
+      iBXRestParamSaleShipmentPropertyGetFieldsByType
     >([$sale, $shipmentProperty, $getFieldsByType], param)
   }
   /**
    * Возвращает список свойств отгрузки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment-property/sale-shipment-property-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSaleShipmentPropertyList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleShipmentPropertyListResult,
+      iBXRestSaleShipmentPropertyListResult,
+      iBXRestParamSaleShipmentPropertyList
     >([$sale, $shipmentProperty, $list], param, 'properties')
   }
   /**
    * Обновляет свойство отгрузки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment-property/sale-shipment-property-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSaleShipmentPropertyUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleShipmentPropertyAddResult,
+      iBXRestSaleShipmentPropertyAddResult,
+      iBXRestParamSaleShipmentPropertyUpdate
     >([$sale, $shipmentProperty, $update], param)
   }
 }

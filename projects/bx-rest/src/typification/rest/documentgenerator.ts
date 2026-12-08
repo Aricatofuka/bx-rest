@@ -1,0 +1,5 @@
+export type * from './documentgenerator/document'
+export type * from './documentgenerator/numerator'
+export type * from './documentgenerator/region'
+export type * from './documentgenerator/role'
+export type * from './documentgenerator/template'

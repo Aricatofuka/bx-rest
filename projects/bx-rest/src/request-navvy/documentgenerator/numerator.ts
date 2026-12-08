@@ -1,5 +1,14 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestDocumentgeneratorNumeratorAddResult,
+  iBXRestDocumentgeneratorNumeratorGetResult,
+  iBXRestDocumentgeneratorNumeratorListResult,
+  iBXRestDocumentgeneratorNumeratorUpdateResult,
+  iBXRestParamDocumentgeneratorNumeratorAdd,
+  iBXRestParamDocumentgeneratorNumeratorDelete,
+  iBXRestParamDocumentgeneratorNumeratorUpdate
+} from '../../typification/rest/documentgenerator/numerator'
+import type { iBXRestPagination } from '../../typification/rest/base/api-pagination-bx'
 import { $add, $delete, $documentgenerator, $get, $list, $numerator, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyDocumentGeneratorNumerator  {
@@ -7,56 +16,61 @@ export class BXRestNavvyDocumentGeneratorNumerator  {
 
   /**
    * Добавляет нумератор
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/numerators/document-generator-numerator-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamDocumentgeneratorNumeratorAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorNumeratorAddResult,
+      iBXRestDocumentgeneratorNumeratorAddResult,
+      iBXRestParamDocumentgeneratorNumeratorAdd
     >([$documentgenerator, $numerator, $add], param)
   }
 
   /**
    * Удаляет нумератор
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/numerators/document-generator-numerator-delete.html
    */
-  delete(param: iBXRestGenericParams) {
+  delete(param: iBXRestParamDocumentgeneratorNumeratorDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      null,
+      null,
+      iBXRestParamDocumentgeneratorNumeratorDelete
     >([$documentgenerator, $numerator, $delete], param)
   }
 
   /**
    * Возвращает нумератор по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/numerators/document-generator-numerator-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamDocumentgeneratorNumeratorDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorNumeratorGetResult,
+      iBXRestDocumentgeneratorNumeratorGetResult,
+      iBXRestParamDocumentgeneratorNumeratorDelete
     >([$documentgenerator, $numerator, $get], param)
   }
 
   /**
    * Возвращает список нумераторов
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/numerators/document-generator-numerator-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestPagination = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorNumeratorListResult,
+      iBXRestDocumentgeneratorNumeratorListResult,
+      iBXRestPagination
     >([$documentgenerator, $numerator, $list], param, 'numerators')
   }
 
   /**
    * Изменяет нумератор
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/numerators/document-generator-numerator-update.html
    */
-  update(param: iBXRestGenericParams) {
+  update(param: iBXRestParamDocumentgeneratorNumeratorUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorNumeratorUpdateResult,
+      iBXRestDocumentgeneratorNumeratorUpdateResult,
+      iBXRestParamDocumentgeneratorNumeratorUpdate
     >([$documentgenerator, $numerator, $update], param)
   }
 }

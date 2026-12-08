@@ -1,5 +1,8 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestImopenlinesDialogGetResult,
+  iBXRestParamImopenlinesDialogGet
+} from '../../typification/rest/imopenlines/dialog'
 import { $dialog, $get, $imopenlines } from '../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesDialog  {
@@ -7,12 +10,13 @@ export class BXRestNavvyImOpenLinesDialog  {
 
   /**
    * Возвращает данные диалога оператора
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/sessions/imopenlines-dialog-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamImopenlinesDialogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImopenlinesDialogGetResult,
+      iBXRestImopenlinesDialogGetResult,
+      iBXRestParamImopenlinesDialogGet
     >([$imopenlines, $dialog, $get], param)
   }
 }

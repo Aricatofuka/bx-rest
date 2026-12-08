@@ -1,5 +1,13 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestImconnectorListResult,
+  iBXRestImconnectorRegisterResult,
+  iBXRestImconnectorStatusResult,
+  iBXRestImconnectorUnregisterResult,
+  iBXRestParamImconnectorActivate,
+  iBXRestParamImconnectorRegister,
+  iBXRestParamImconnectorUnregister
+} from '../../typification/rest/imconnector/index'
 import { iBXRestParamImConnectorStatus } from '../../typification/rest/imconnector'
 import { $activate, $imconnector, $list, $register, $status, $unregister } from '../../consts/part-name-methods'
 import { BXRestNavvyImConnectorChat } from './chat'
@@ -34,27 +42,30 @@ export class BXRestNavvyImConnector  {
 
   /**
    * Активирует коннектор
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-activate.html
    */
-  activate(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$imconnector, $activate], param)
+  activate(param: iBXRestParamImconnectorActivate) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamImconnectorActivate>([$imconnector, $activate], param)
   }
 
   /**
    * Возвращает список коннекторов
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
-    >([$imconnector, $list], param)
+  list() {
+    return this.Navvy.simple<iBXRestImconnectorListResult>([$imconnector, $list])
   }
 
   /**
    * Регистрирует коннектор открытых линий
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-register.html
    */
-  register(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$imconnector, $register], param)
+  register(param: iBXRestParamImconnectorRegister) {
+    return this.Navvy.simple<
+      iBXRestImconnectorRegisterResult,
+      iBXRestImconnectorRegisterResult,
+      iBXRestParamImconnectorRegister
+    >([$imconnector, $register], param)
   }
 
   /**
@@ -63,16 +74,21 @@ export class BXRestNavvyImConnector  {
    */
   status(param: iBXRestParamImConnectorStatus) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestImconnectorStatusResult,
+      iBXRestImconnectorStatusResult,
       iBXRestParamImConnectorStatus
     >([$imconnector, $status], param)
   }
 
   /**
    * Отменяет регистрацию коннектора
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-unregister.html
    */
-  unregister(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$imconnector, $unregister], param)
+  unregister(param: iBXRestParamImconnectorUnregister) {
+    return this.Navvy.simple<
+      iBXRestImconnectorUnregisterResult,
+      iBXRestImconnectorUnregisterResult,
+      iBXRestParamImconnectorUnregister
+    >([$imconnector, $unregister], param)
   }
 }

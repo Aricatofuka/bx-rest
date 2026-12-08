@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestImopenlinesCrmChatGetResult,
+  iBXRestParamImopenlinesCrmChatGet,
+  iBXRestParamImopenlinesCrmChatGetLastId
+} from '../../../typification/rest/imopenlines/crm/chat'
 import { $chat, $crm, $get, $getLastId, $imopenlines } from '../../../consts/part-name-methods'
 import { BXRestNavvyImOpenLinesCrmChatUser } from './chat/user'
 
@@ -13,23 +17,25 @@ export class BXRestNavvyImOpenLinesCrmChat  {
 
   /**
    * Возвращает чат по объекту CRM
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamImopenlinesCrmChatGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImopenlinesCrmChatGetResult,
+      iBXRestImopenlinesCrmChatGetResult,
+      iBXRestParamImopenlinesCrmChatGet
     >([$imopenlines, $crm, $chat, $get], param)
   }
 
   /**
    * Возвращает идентификатор последнего CRM-чата
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-get-last-id.html
    */
-  getLastId(param: iBXRestGenericParams) {
+  getLastId(param: iBXRestParamImopenlinesCrmChatGetLastId) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      number,
+      number,
+      iBXRestParamImopenlinesCrmChatGetLastId
     >([$imopenlines, $crm, $chat, $getLastId], param)
   }
 }

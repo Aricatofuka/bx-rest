@@ -1,5 +1,4 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
 import { $catalog, $document, $mode, $status } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogDocumentMode  {
@@ -7,13 +6,10 @@ export class BXRestNavvyCatalogDocumentMode  {
 
   /**
    * Возвращает или устанавливает режим работы с документами складского учёта
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/document/catalog-document-mode-status.html
    */
-  public status(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$catalog, $document, $mode, $status], param)
+  public status() {
+    return this.Navvy.simple<string>([$catalog, $document, $mode, $status])
   }
 }
 

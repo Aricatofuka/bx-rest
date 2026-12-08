@@ -1,5 +1,8 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestNoteFileAddResult,
+  iBXRestParamNoteFileAdd
+} from '../../typification/rest/note/file'
 import { iBXRestParamNoteFileGet } from '../../typification/rest/note'
 import { $add, $file, $get, $note } from '../../consts/part-name-methods'
 import { BXRestNavvyNoteFileField } from './file/field'
@@ -14,12 +17,13 @@ export class BXRestNavvyNoteFile  {
 
   /**
    * Загружает файл в документ
+   * @see https://apidocs.bitrix24.ru/api-reference/note/file/note-file-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamNoteFileAdd) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteFileAddResult,
+      iBXRestNoteFileAddResult,
+      iBXRestParamNoteFileAdd
     >([$note, $file, $add], param)
   }
 
@@ -29,8 +33,8 @@ export class BXRestNavvyNoteFile  {
    */
   get(param: iBXRestParamNoteFileGet) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteFileAddResult,
+      iBXRestNoteFileAddResult,
       iBXRestParamNoteFileGet
     >([$note, $file, $get], param)
   }

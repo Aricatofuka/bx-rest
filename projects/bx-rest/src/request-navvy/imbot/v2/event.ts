@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestImbotV2EventGetResult } from '../../../typification/rest/imbot/v2/event'
 import { iBXRestParamImBotEventGet } from '../../../typification/rest/imbot'
 import { $Event, $get, $imbot, $v2 } from '../../../consts/part-name-methods'
 
@@ -12,8 +12,8 @@ export class BXRestNavvyImBotV2Event  {
    */
   get(param: iBXRestParamImBotEventGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestImbotV2EventGetResult,
+      iBXRestImbotV2EventGetResult,
       iBXRestParamImBotEventGet
     >([$imbot, $v2, $Event, $get], param)
   }

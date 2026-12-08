@@ -21,3 +21,16 @@ export interface iBXRestParamImBotEventGet {
   limit?: number
   withUserEvents?: boolean
 }
+
+export type * from './imbot/v2/bot'
+export type * from './imbot/v2/chat'
+export type * from './imbot/v2/chat/inputaction'
+export type * from './imbot/v2/chat/manager'
+export type * from './imbot/v2/chat/message'
+export type * from './imbot/v2/chat/message/reaction'
+export type * from './imbot/v2/chat/textfield'
+export type * from './imbot/v2/chat/user'
+export type * from './imbot/v2/command'
+export type * from './imbot/v2/event'
+export type * from './imbot/v2/file'
+export type * from './imbot/v2/revision'

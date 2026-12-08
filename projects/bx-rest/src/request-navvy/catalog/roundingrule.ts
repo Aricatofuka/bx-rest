@@ -1,5 +1,12 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestCatalogRoundingRuleAddResult,
+  iBXRestCatalogRoundingRuleGetFieldsResult,
+  iBXRestCatalogRoundingRuleListResult,
+  iBXRestParamCatalogRoundingRuleAdd,
+  iBXRestParamCatalogRoundingRuleList,
+  iBXRestParamCatalogRoundingRuleUpdate
+} from '../../typification/rest/catalog/roundingrule'
 import { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $get, $getFieldsExact, $list, $roundingRule, $update } from '../../consts/part-name-methods'
 
@@ -8,22 +15,24 @@ export class BXRestNavvyCatalogRoundingRule  {
 
   /**
    * Добавляет правило округления цен
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/rounding-rule/catalog-rounding-rule-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogRoundingRuleAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogRoundingRuleAddResult,
+      iBXRestCatalogRoundingRuleAddResult,
+      iBXRestParamCatalogRoundingRuleAdd
     >([$catalog, $roundingRule, $add], param)
   }
   /**
    * Удаляет правило округления цен
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/rounding-rule/catalog-rounding-rule-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogGet
     >([$catalog, $roundingRule, $delete], param)
   }
   /**
@@ -32,39 +41,38 @@ export class BXRestNavvyCatalogRoundingRule  {
    */
   public get(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogRoundingRuleAddResult,
+      iBXRestCatalogRoundingRuleAddResult,
       iBXRestParamCatalogGet
     >([$catalog, $roundingRule, $get], param)
   }
   /**
    * Возвращает описание полей правила округления цен
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/rounding-rule/catalog-rounding-rule-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$catalog, $roundingRule, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestCatalogRoundingRuleGetFieldsResult>([$catalog, $roundingRule, $getFieldsExact])
   }
   /**
    * Возвращает список правил округления цен
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/rounding-rule/catalog-rounding-rule-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamCatalogRoundingRuleList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogRoundingRuleListResult,
+      iBXRestCatalogRoundingRuleListResult,
+      iBXRestParamCatalogRoundingRuleList
     >([$catalog, $roundingRule, $list], param, 'roundingRules')
   }
   /**
    * Обновляет правило округления цен
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/rounding-rule/catalog-rounding-rule-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogRoundingRuleUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogRoundingRuleAddResult,
+      iBXRestCatalogRoundingRuleAddResult,
+      iBXRestParamCatalogRoundingRuleUpdate
     >([$catalog, $roundingRule, $update], param)
   }
 }

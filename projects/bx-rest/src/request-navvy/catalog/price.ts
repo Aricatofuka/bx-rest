@@ -1,5 +1,15 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestCatalogPriceAddResult,
+  iBXRestCatalogPriceGetFieldsResult,
+  iBXRestCatalogPriceGetResult,
+  iBXRestCatalogPriceListResult,
+  iBXRestCatalogPriceModifyResult,
+  iBXRestParamCatalogPriceAdd,
+  iBXRestParamCatalogPriceList,
+  iBXRestParamCatalogPriceModify,
+  iBXRestParamCatalogPriceUpdate
+} from '../../typification/rest/catalog/price'
 import { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $get, $getFieldsExact, $list, $modify, $price, $update } from '../../consts/part-name-methods'
 
@@ -8,22 +18,24 @@ export class BXRestNavvyCatalogPrice  {
 
   /**
    * Добавляет цену
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/price/catalog-price-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogPriceAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogPriceAddResult,
+      iBXRestCatalogPriceAddResult,
+      iBXRestParamCatalogPriceAdd
     >([$catalog, $price, $add], param)
   }
   /**
    * Удаляет цену
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/price/catalog-price-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogGet
     >([$catalog, $price, $delete], param)
   }
   /**
@@ -32,49 +44,49 @@ export class BXRestNavvyCatalogPrice  {
    */
   public get(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogPriceGetResult,
+      iBXRestCatalogPriceGetResult,
       iBXRestParamCatalogGet
     >([$catalog, $price, $get], param)
   }
   /**
    * Возвращает описание полей цены
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/price/catalog-price-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$catalog, $price, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestCatalogPriceGetFieldsResult>([$catalog, $price, $getFieldsExact])
   }
   /**
    * Возвращает список цен
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/price/catalog-price-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamCatalogPriceList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogPriceListResult,
+      iBXRestCatalogPriceListResult,
+      iBXRestParamCatalogPriceList
     >([$catalog, $price, $list], param, 'prices')
   }
   /**
    * Устанавливает или изменяет цену товара, создавая запись при её отсутствии
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/price/catalog-price-modify.html
    */
-  public modify(param: iBXRestGenericParams = {}) {
+  public modify(param: iBXRestParamCatalogPriceModify) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogPriceModifyResult,
+      iBXRestCatalogPriceModifyResult,
+      iBXRestParamCatalogPriceModify
     >([$catalog, $price, $modify], param)
   }
   /**
    * Обновляет цену
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/price/catalog-price-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogPriceUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogPriceGetResult,
+      iBXRestCatalogPriceGetResult,
+      iBXRestParamCatalogPriceUpdate
     >([$catalog, $price, $update], param)
   }
 }

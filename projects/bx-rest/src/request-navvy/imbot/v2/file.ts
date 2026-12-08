@@ -1,5 +1,10 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestImbotV2FileDownloadResult,
+  iBXRestImbotV2FileUploadResult,
+  iBXRestParamImbotV2FileDownload,
+  iBXRestParamImbotV2FileUpload
+} from '../../../typification/rest/imbot/v2/file'
 import { $File, $download, $imbot, $upload, $v2 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2File  {
@@ -7,23 +12,25 @@ export class BXRestNavvyImBotV2File  {
 
   /**
    * Возвращает ссылку для скачивания файла
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/files/file-download.html
    */
-  download(param: iBXRestGenericParams) {
+  download(param: iBXRestParamImbotV2FileDownload) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2FileDownloadResult,
+      iBXRestImbotV2FileDownloadResult,
+      iBXRestParamImbotV2FileDownload
     >([$imbot, $v2, $File, $download], param)
   }
 
   /**
    * Загружает файл в чат
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/files/file-upload.html
    */
-  upload(param: iBXRestGenericParams) {
+  upload(param: iBXRestParamImbotV2FileUpload) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2FileUploadResult,
+      iBXRestImbotV2FileUploadResult,
+      iBXRestParamImbotV2FileUpload
     >([$imbot, $v2, $File, $upload], param)
   }
 }

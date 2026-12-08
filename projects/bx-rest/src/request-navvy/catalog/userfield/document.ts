@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestCatalogUserfieldDocumentListResult,
+  iBXRestCatalogUserfieldDocumentUpdateResult,
+  iBXRestParamCatalogUserfieldDocumentUpdate
+} from '../../../typification/rest/catalog/userfield/document'
 import { iBXRestParamCatalogUserFieldDocumentList } from '../../../typification/rest/catalog'
 import { $catalog, $document, $list, $update, $userfield } from '../../../consts/part-name-methods'
 
@@ -12,19 +16,20 @@ export class BXRestNavvyCatalogUserfieldDocument  {
    */
   public list(param: iBXRestParamCatalogUserFieldDocumentList) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogUserfieldDocumentListResult,
+      iBXRestCatalogUserfieldDocumentListResult,
       iBXRestParamCatalogUserFieldDocumentList
     >([$catalog, $userfield, $document, $list], param, 'documents')
   }
   /**
    * Обновляет пользовательское поле документа складского учёта
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/userfield-document/catalog-userfield-document-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogUserfieldDocumentUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogUserfieldDocumentUpdateResult,
+      iBXRestCatalogUserfieldDocumentUpdateResult,
+      iBXRestParamCatalogUserfieldDocumentUpdate
     >([$catalog, $userfield, $document, $update], param)
   }
 }

@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestNoteCollectionFieldGetResult,
+  iBXRestNoteCollectionFieldListResult,
+  iBXRestParamNoteCollectionFieldList
+} from '../../../typification/rest/note/collection/field'
 import {
   iBXRestNoteCollectionFieldName,
   iBXRestNoteCollectionFieldSelect,
@@ -19,8 +23,8 @@ export class BXRestNavvyNoteCollectionField  {
     iBXRestNoteCollectionFieldSelect
   >) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteCollectionFieldGetResult,
+      iBXRestNoteCollectionFieldGetResult,
       iBXRestParamNoteFieldGet<
         iBXRestNoteCollectionFieldName,
         iBXRestNoteCollectionFieldSelect
@@ -30,12 +34,13 @@ export class BXRestNavvyNoteCollectionField  {
 
   /**
    * Возвращает список полей базы знаний
+   * @see https://apidocs.bitrix24.ru/api-reference/note/collection/note-collection-field-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamNoteCollectionFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteCollectionFieldListResult,
+      iBXRestNoteCollectionFieldListResult,
+      iBXRestParamNoteCollectionFieldList
     >([$note, $collection, $field, $list], param)
   }
 }

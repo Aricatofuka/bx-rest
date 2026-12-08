@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestNoteDocumentFieldGetResult,
+  iBXRestNoteDocumentFieldListResult,
+  iBXRestParamNoteDocumentFieldList
+} from '../../../typification/rest/note/document/field'
 import { iBXRestParamNoteFieldGet } from '../../../typification/rest/note'
 import { $document, $field, $get, $list, $note } from '../../../consts/part-name-methods'
 
@@ -12,20 +16,21 @@ export class BXRestNavvyNoteDocumentField  {
    */
   get(param: iBXRestParamNoteFieldGet) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteDocumentFieldGetResult,
+      iBXRestNoteDocumentFieldGetResult,
       iBXRestParamNoteFieldGet
     >([$note, $document, $field, $get], param)
   }
 
   /**
    * Возвращает список полей документа
+   * @see https://apidocs.bitrix24.ru/api-reference/note/document/note-document-field-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamNoteDocumentFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteDocumentFieldListResult,
+      iBXRestNoteDocumentFieldListResult,
+      iBXRestParamNoteDocumentFieldList
     >([$note, $document, $field, $list], param)
   }
 }

@@ -1,5 +1,8 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestImbotV2ChatManagerAddResult,
+  iBXRestParamImbotV2ChatManagerAdd
+} from '../../../../typification/rest/imbot/v2/chat/manager'
 import { $Chat, $add, $delete, $imbot, $manager, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2ChatManager  {
@@ -7,23 +10,25 @@ export class BXRestNavvyImBotV2ChatManager  {
 
   /**
    * Добавляет менеджеров чата
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/chats/chat-manager-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamImbotV2ChatManagerAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2ChatManagerAddResult,
+      iBXRestImbotV2ChatManagerAddResult,
+      iBXRestParamImbotV2ChatManagerAdd
     >([$imbot, $v2, $Chat, $manager, $add], param)
   }
 
   /**
    * Удаляет менеджеров чата
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/chats/chat-manager-delete.html
    */
-  delete(param: iBXRestGenericParams) {
+  delete(param: iBXRestParamImbotV2ChatManagerAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImbotV2ChatManagerAddResult,
+      iBXRestImbotV2ChatManagerAddResult,
+      iBXRestParamImbotV2ChatManagerAdd
     >([$imbot, $v2, $Chat, $manager, $delete], param)
   }
 }

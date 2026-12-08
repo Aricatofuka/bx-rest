@@ -1,5 +1,11 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestLandingTemplateGetLandingRefResult,
+  iBXRestLandingTemplateGetListResult,
+  iBXRestParamLandingTemplateGetLandingRef,
+  iBXRestParamLandingTemplateGetList,
+  iBXRestParamLandingTemplateSetLandingRef
+} from '../../typification/rest/landing/template'
 import { $getLandingRef, $getList, $getSiteRef, $landing, $setLandingRef, $setSiteRef, $template } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingTemplate  {
@@ -7,52 +13,57 @@ export class BXRestNavvyLandingTemplate  {
 
   /**
    * Возвращает включаемые области для страницы
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/template/landing-template-get-landing-ref.html
    */
-  public getLandingRef(param: iBXRestGenericParams = {}) {
+  public getLandingRef(param: iBXRestParamLandingTemplateGetLandingRef) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingTemplateGetLandingRefResult,
+      iBXRestLandingTemplateGetLandingRefResult,
+      iBXRestParamLandingTemplateGetLandingRef
     >([$landing, $template, $getLandingRef], param)
   }
   /**
    * Возвращает список шаблонов представления
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/template/landing-template-get-list.html
    */
-  public getList(param: iBXRestGenericParams = {}) {
+  public getList(param: iBXRestParamLandingTemplateGetList = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingTemplateGetListResult,
+      iBXRestLandingTemplateGetListResult,
+      iBXRestParamLandingTemplateGetList
     >([$landing, $template, $getList], param)
   }
   /**
    * Возвращает включаемые области для сайта
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/template/landing-template-get-site-ref.html
    */
-  public getSiteRef(param: iBXRestGenericParams = {}) {
+  public getSiteRef(param: iBXRestParamLandingTemplateGetLandingRef) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestLandingTemplateGetLandingRefResult,
+      iBXRestLandingTemplateGetLandingRefResult,
+      iBXRestParamLandingTemplateGetLandingRef
     >([$landing, $template, $getSiteRef], param)
   }
   /**
    * Устанавливает включаемые области для страницы
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/template/landing-template-set-landing-ref.html
    */
-  public setLandingRef(param: iBXRestGenericParams = {}) {
+  public setLandingRef(param: iBXRestParamLandingTemplateSetLandingRef) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamLandingTemplateSetLandingRef
     >([$landing, $template, $setLandingRef], param)
   }
   /**
    * Устанавливает включаемые области для сайта
+   * @see https://apidocs.bitrix24.ru/api-reference/landing/template/landing-template-set-site-ref.html
    */
-  public setSiteRef(param: iBXRestGenericParams = {}) {
+  public setSiteRef(param: iBXRestParamLandingTemplateSetLandingRef) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamLandingTemplateSetLandingRef
     >([$landing, $template, $setSiteRef], param)
   }
 }

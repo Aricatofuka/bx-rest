@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestParamImopenlinesCrmLeadCreate } from '../../../typification/rest/imopenlines/crm/lead'
 import { $create, $crm, $imopenlines, $lead } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesCrmLead  {
@@ -7,12 +7,13 @@ export class BXRestNavvyImOpenLinesCrmLead  {
 
   /**
    * Создаёт лид CRM по диалогу
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/sessions/imopenlines-crm-lead-create.html
    */
-  create(param: iBXRestGenericParams) {
+  create(param: iBXRestParamImopenlinesCrmLeadCreate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesCrmLeadCreate
     >([$imopenlines, $crm, $lead, $create], param)
   }
 }

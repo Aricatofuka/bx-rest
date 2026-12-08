@@ -1,5 +1,12 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamTelephonyExternalLineAdd,
+  iBXRestParamTelephonyExternalLineDelete,
+  iBXRestTelephonyExternalLineAddResult,
+  iBXRestTelephonyExternalLineDeleteResult,
+  iBXRestTelephonyExternalLineGetResult,
+  iBXRestTelephonyExternalLineUpdateResult
+} from '../../typification/rest/telephony/externalline'
 import { $add, $delete, $externalLine, $get, $telephony, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTelephonyExternalLine  {
@@ -7,38 +14,46 @@ export class BXRestNavvyTelephonyExternalLine  {
 
   /**
    * Регистрирует внешнюю линию
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/telephony-external-line-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamTelephonyExternalLineAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestTelephonyExternalLineAddResult,
+      iBXRestTelephonyExternalLineAddResult,
+      iBXRestParamTelephonyExternalLineAdd
     >([$telephony, $externalLine, $add], param)
   }
 
   /**
    * Удаляет внешнюю линию
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/telephony-external-line-delete.html
    */
-  delete(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$telephony, $externalLine, $delete], param)
+  delete(param: iBXRestParamTelephonyExternalLineDelete) {
+    return this.Navvy.simple<
+      iBXRestTelephonyExternalLineDeleteResult,
+      iBXRestTelephonyExternalLineDeleteResult,
+      iBXRestParamTelephonyExternalLineDelete
+    >([$telephony, $externalLine, $delete], param)
   }
 
   /**
    * Возвращает список внешних линий
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/telephony-external-line-get.html
    */
-  get(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$telephony, $externalLine, $get], param)
+  get() {
+    return this.Navvy.simple<iBXRestTelephonyExternalLineGetResult>([$telephony, $externalLine, $get])
   }
 
   /**
    * Изменяет внешнюю линию
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/telephony-external-line-update.html
    */
-  update(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$telephony, $externalLine, $update], param)
+  update(param: iBXRestParamTelephonyExternalLineAdd) {
+    return this.Navvy.simple<
+      iBXRestTelephonyExternalLineUpdateResult,
+      iBXRestTelephonyExternalLineUpdateResult,
+      iBXRestParamTelephonyExternalLineAdd
+    >([$telephony, $externalLine, $update], param)
   }
 }
 

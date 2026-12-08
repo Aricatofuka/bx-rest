@@ -1,4 +1,5 @@
 import { $copyto, $delete, $disk, $file, $get, $getExternalLink, $getFields, $getVersions, $markdeleted, $moveto, $rename, $restore, $restoreFromVersion, $search, $uploadversion } from '../../consts/part-name-methods'
+import type { iBXRestDiskFileGetFieldsResult } from '../../typification/rest/disk/file'
 import { BXRestMapDiskFile } from '../../map/disk/file'
 import { Navvy } from '../../services/navvy'
 import {
@@ -42,9 +43,10 @@ export class BXRestNavvyDiskFile {
 
   /**
    * Возвращает описание полей файла
+   * @see https://apidocs.bitrix24.ru/api-reference/disk/file/disk-file-get-fields.html
    */
   getFields() {
-    return this.Navvy.simple<Record<string, unknown>>(this.url.getFields)
+    return this.Navvy.simple<iBXRestDiskFileGetFieldsResult>(this.url.getFields)
   }
 
   /**

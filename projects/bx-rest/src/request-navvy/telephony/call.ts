@@ -1,5 +1,8 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamTelephonyCallAttachTranscription,
+  iBXRestTelephonyCallAttachTranscriptionResult
+} from '../../typification/rest/telephony/call'
 import { $attachTranscription, $call, $telephony } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTelephonyCall  {
@@ -7,9 +10,14 @@ export class BXRestNavvyTelephonyCall  {
 
   /**
    * Добавляет расшифровку записи к звонку
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/telephony-call-attach-transcription.html
    */
-  attachTranscription(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>([$telephony, $call, $attachTranscription], param)
+  attachTranscription(param: iBXRestParamTelephonyCallAttachTranscription) {
+    return this.Navvy.simple<
+      iBXRestTelephonyCallAttachTranscriptionResult,
+      iBXRestTelephonyCallAttachTranscriptionResult,
+      iBXRestParamTelephonyCallAttachTranscription
+    >([$telephony, $call, $attachTranscription], param)
   }
 }
 

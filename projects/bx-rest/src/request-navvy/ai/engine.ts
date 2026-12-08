@@ -1,5 +1,10 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestAiEngineListResult,
+  iBXRestParamAiEngineList,
+  iBXRestParamAiEngineRegister,
+  iBXRestParamAiEngineUnregister
+} from '../../typification/rest/ai/engine'
 import { $ai, $engine, $list, $register, $unregister } from '../../consts/part-name-methods'
 
 export class BXRestNavvyAiEngine {
@@ -7,29 +12,32 @@ export class BXRestNavvyAiEngine {
 
   /**
    * Возвращает список зарегистрированных AI-сервисов
+   * @see https://apidocs.bitrix24.ru/api-reference/ai/ai-engine-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamAiEngineList = {}) {
     return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
+      iBXRestAiEngineListResult,
+      iBXRestAiEngineListResult,
+      iBXRestParamAiEngineList
     >([$ai, $engine, $list], param)
   }
 
   /**
    * Регистрирует пользовательский AI-сервис
+   * @see https://apidocs.bitrix24.ru/api-reference/ai/ai-engine-register.html
    */
-  register(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>(
+  register(param: iBXRestParamAiEngineRegister) {
+    return this.Navvy.simple<number, number, iBXRestParamAiEngineRegister>(
       [$ai, $engine, $register], param
     )
   }
 
   /**
    * Удаляет зарегистрированный AI-сервис
+   * @see https://apidocs.bitrix24.ru/api-reference/ai/ai-engine-unregister.html
    */
-  unregister(param: iBXRestGenericParams) {
-    return this.Navvy.simple<boolean, boolean, iBXRestGenericParams>(
+  unregister(param: iBXRestParamAiEngineUnregister) {
+    return this.Navvy.simple<boolean, boolean, iBXRestParamAiEngineUnregister>(
       [$ai, $engine, $unregister], param
     )
   }

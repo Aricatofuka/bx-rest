@@ -1,12 +1,22 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestBiconnectorDatasetFieldsUpdateResult,
+  iBXRestParamBiconnectorDatasetFieldsUpdate
+} from '../../../typification/rest/biconnector/dataset/fields'
 import { $biconnector, $dataset, $fields, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyBiConnectorDatasetFields {
   private readonly Navvy = new Navvy()
 
-  public readonly update = (param: iBXRestGenericParams) =>
-    this.Navvy.simple<boolean, boolean, iBXRestGenericParams>(
+  /**
+   * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-fields-update.html
+   */
+  public readonly update = (param: iBXRestParamBiconnectorDatasetFieldsUpdate) =>
+    this.Navvy.simple<
+      iBXRestBiconnectorDatasetFieldsUpdateResult,
+      iBXRestBiconnectorDatasetFieldsUpdateResult,
+      iBXRestParamBiconnectorDatasetFieldsUpdate
+    >(
       [$biconnector, $dataset, $fields, $update],
       param
     )

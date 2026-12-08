@@ -5,6 +5,7 @@ import {
   iBXRestTasksTaskBaseAnswer,
   iBXRestTask, iBXRestTasksTaskGetFields, iBXRestTasksTaskDeferHttp,
   iBXRestParamTasksTaskGet, iBXRestTasksTaskGet, iBXRestTasksTaskGetHttp, iBXRestTasksTaskGetHttpDefault,
+  iBXRestParamTasksTaskUpdate,
   iBXRestParamTasksTaskUpdateFields,
   iBXRestTasksTaskFieldsCanUpdate,
   iBXRestParamTasksTaskApprove,
@@ -200,7 +201,7 @@ export class BXRestNavvyTasksTask {
         return this.Navvy.simple<
           iBXRestTasksTaskBaseAnswer<iBXRestTasksTaskDeferHttp>,
           iBXRestTasksTaskBaseAnswer<iBXRestTasksTaskDeferHttp>,
-          any
+          iBXRestParamTasksTaskUpdate & { fields: AllKeyFree<CustomFields> }
         >(this.url.update, {taskId: task.id, fields: sendTask})
       }
     }

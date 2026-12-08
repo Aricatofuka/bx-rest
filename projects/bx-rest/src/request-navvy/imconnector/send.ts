@@ -1,5 +1,8 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestImconnectorSendMessagesResult,
+  iBXRestParamImconnectorSendMessages
+} from '../../typification/rest/imconnector/send'
 import { $imconnector, $messages, $send } from '../../consts/part-name-methods'
 import { BXRestNavvyImConnectorSendStatus } from './send/status'
 
@@ -13,12 +16,13 @@ export class BXRestNavvyImConnectorSend  {
 
   /**
    * Отправляет сообщения в Битрикс24
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/imconnector/imconnector-send-messages.html
    */
-  messages(param: iBXRestGenericParams) {
+  messages(param: iBXRestParamImconnectorSendMessages) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestImconnectorSendMessagesResult,
+      iBXRestImconnectorSendMessagesResult,
+      iBXRestParamImconnectorSendMessages
     >([$imconnector, $send, $messages], param)
   }
 }

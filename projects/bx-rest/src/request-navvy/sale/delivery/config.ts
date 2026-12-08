@@ -1,5 +1,8 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestParamSaleDeliveryConfigUpdate,
+  iBXRestSaleDeliveryConfigGetResult
+} from '../../../typification/rest/sale/delivery/config'
 import { iBXRestParamSaleDeliveryConfigGet } from '../../../typification/rest/sale'
 import { $config, $delivery, $get, $sale, $update } from '../../../consts/part-name-methods'
 
@@ -12,19 +15,20 @@ export class BXRestNavvySaleDeliveryConfig  {
    */
   public get(param: iBXRestParamSaleDeliveryConfigGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSaleDeliveryConfigGetResult,
+      iBXRestSaleDeliveryConfigGetResult,
       iBXRestParamSaleDeliveryConfigGet
     >([$sale, $delivery, $config, $get], param)
   }
   /**
    * Обновляет настройки службы доставки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/delivery/delivery/sale-delivery-config-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSaleDeliveryConfigUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleDeliveryConfigUpdate
     >([$sale, $delivery, $config, $update], param)
   }
 }

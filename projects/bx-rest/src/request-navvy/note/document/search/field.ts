@@ -1,5 +1,9 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestNoteDocumentSearchFieldGetResult,
+  iBXRestNoteDocumentSearchFieldListResult,
+  iBXRestParamNoteDocumentSearchFieldList
+} from '../../../../typification/rest/note/document/search/field'
 import {
   iBXRestNoteCollectionFieldSelect,
   iBXRestNoteDocumentSearchFieldName,
@@ -19,8 +23,8 @@ export class BXRestNavvyNoteDocumentSearchField  {
     iBXRestNoteCollectionFieldSelect
   >) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestNoteDocumentSearchFieldGetResult,
+      iBXRestNoteDocumentSearchFieldGetResult,
       iBXRestParamNoteFieldGet<
         iBXRestNoteDocumentSearchFieldName,
         iBXRestNoteCollectionFieldSelect
@@ -30,12 +34,13 @@ export class BXRestNavvyNoteDocumentSearchField  {
 
   /**
    * Возвращает список полей результата поиска документов
+   * @see https://apidocs.bitrix24.ru/api-reference/note/document/note-document-search-field-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamNoteDocumentSearchFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestNoteDocumentSearchFieldListResult,
+      iBXRestNoteDocumentSearchFieldListResult,
+      iBXRestParamNoteDocumentSearchFieldList
     >([$note, $document, $search, $field, $list], param)
   }
 }

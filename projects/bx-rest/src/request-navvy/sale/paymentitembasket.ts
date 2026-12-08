@@ -1,5 +1,12 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSalePaymentItemBasketAdd,
+  iBXRestParamSalePaymentItemBasketList,
+  iBXRestParamSalePaymentItemBasketUpdate,
+  iBXRestSalePaymentItemBasketAddResult,
+  iBXRestSalePaymentItemBasketGetFieldsResult,
+  iBXRestSalePaymentItemBasketListResult
+} from '../../typification/rest/sale/paymentitembasket'
 import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $paymentItemBasket, $sale, $update } from '../../consts/part-name-methods'
 
@@ -8,62 +15,64 @@ export class BXRestNavvySalePaymentItemBasket  {
 
   /**
    * Привязывает элемент корзины к оплате
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment-item-basket/sale-payment-item-basket-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSalePaymentItemBasketAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePaymentItemBasketAddResult,
+      iBXRestSalePaymentItemBasketAddResult,
+      iBXRestParamSalePaymentItemBasketAdd
     >([$sale, $paymentItemBasket, $add], param)
   }
   /**
    * Удаляет привязку элемента корзины к оплате
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment-item-basket/sale-payment-item-basket-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleGet
     >([$sale, $paymentItemBasket, $delete], param)
   }
   /**
    * Возвращает привязку элемента корзины к оплате
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment-item-basket/sale-payment-item-basket-get.html
    */
   public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSalePaymentItemBasketAddResult,
+      iBXRestSalePaymentItemBasketAddResult,
       iBXRestParamSaleGet
     >([$sale, $paymentItemBasket, $get], param)
   }
   /**
    * Возвращает описание полей привязки элемента корзины к оплате
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment-item-basket/sale-payment-item-basket-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$sale, $paymentItemBasket, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestSalePaymentItemBasketGetFieldsResult>([$sale, $paymentItemBasket, $getFieldsExact])
   }
   /**
    * Возвращает список привязок элементов корзины к оплатам
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment-item-basket/sale-payment-item-basket-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSalePaymentItemBasketList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePaymentItemBasketListResult,
+      iBXRestSalePaymentItemBasketListResult,
+      iBXRestParamSalePaymentItemBasketList
     >([$sale, $paymentItemBasket, $list], param, 'paymentItemsBasket')
   }
   /**
    * Обновляет привязку элемента корзины к оплате
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/payment-item-basket/sale-payment-item-basket-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSalePaymentItemBasketUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSalePaymentItemBasketAddResult,
+      iBXRestSalePaymentItemBasketAddResult,
+      iBXRestParamSalePaymentItemBasketUpdate
     >([$sale, $paymentItemBasket, $update], param)
   }
 }

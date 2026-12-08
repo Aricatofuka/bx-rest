@@ -1,5 +1,27 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestMailMessageCreatecalendareventResult,
+  iBXRestMailMessageCreatechatResult,
+  iBXRestMailMessageCreatecrmactivityResult,
+  iBXRestMailMessageCreatefeedpostResult,
+  iBXRestMailMessageCreatetaskResult,
+  iBXRestMailMessageForwardResult,
+  iBXRestMailMessageGetResult,
+  iBXRestMailMessageListResult,
+  iBXRestMailMessageMovetofolderResult,
+  iBXRestMailMessageRemovecrmactivityResult,
+  iBXRestMailMessageThreadResult,
+  iBXRestParamMailMessageCreatecalendarevent,
+  iBXRestParamMailMessageCreatechat,
+  iBXRestParamMailMessageCreatefeedpost,
+  iBXRestParamMailMessageCreatetask,
+  iBXRestParamMailMessageForward,
+  iBXRestParamMailMessageList,
+  iBXRestParamMailMessageMovetofolder,
+  iBXRestParamMailMessageReply,
+  iBXRestParamMailMessageSend,
+  iBXRestParamMailMessageThread
+} from '../../typification/rest/mail/message'
 import {
   iBXRestMailMessageSelect,
   iBXRestParamMailGet
@@ -19,67 +41,73 @@ export class BXRestNavvyMailMessage  {
 
   /**
    * Создаёт событие календаря из письма
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-createcalendarevent.html
    */
-  createcalendarevent(param: iBXRestGenericParams) {
+  createcalendarevent(param: iBXRestParamMailMessageCreatecalendarevent) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageCreatecalendareventResult,
+      iBXRestMailMessageCreatecalendareventResult,
+      iBXRestParamMailMessageCreatecalendarevent
     >([$mail, $message, $createcalendarevent], param)
   }
 
   /**
    * Создаёт чат из письма
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-createchat.html
    */
-  createchat(param: iBXRestGenericParams) {
+  createchat(param: iBXRestParamMailMessageCreatechat) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageCreatechatResult,
+      iBXRestMailMessageCreatechatResult,
+      iBXRestParamMailMessageCreatechat
     >([$mail, $message, $createchat], param)
   }
 
   /**
    * Создаёт дело CRM из письма
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-createcrmactivity.html
    */
-  createcrmactivity(param: iBXRestGenericParams) {
+  createcrmactivity(param: iBXRestParamMailMessageCreatechat) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageCreatecrmactivityResult,
+      iBXRestMailMessageCreatecrmactivityResult,
+      iBXRestParamMailMessageCreatechat
     >([$mail, $message, $createcrmactivity], param)
   }
 
   /**
    * Создаёт сообщение Ленты новостей из письма
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-createfeedpost.html
    */
-  createfeedpost(param: iBXRestGenericParams) {
+  createfeedpost(param: iBXRestParamMailMessageCreatefeedpost) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageCreatefeedpostResult,
+      iBXRestMailMessageCreatefeedpostResult,
+      iBXRestParamMailMessageCreatefeedpost
     >([$mail, $message, $createfeedpost], param)
   }
 
   /**
    * Создаёт задачу из письма
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-createtask.html
    */
-  createtask(param: iBXRestGenericParams) {
+  createtask(param: iBXRestParamMailMessageCreatetask) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageCreatetaskResult,
+      iBXRestMailMessageCreatetaskResult,
+      iBXRestParamMailMessageCreatetask
     >([$mail, $message, $createtask], param)
   }
 
   /**
    * Пересылает письмо
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-forward.html
    */
-  forward(param: iBXRestGenericParams) {
+  forward(param: iBXRestParamMailMessageForward) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageForwardResult,
+      iBXRestMailMessageForwardResult,
+      iBXRestParamMailMessageForward
     >([$mail, $message, $forward], param)
   }
 
@@ -89,75 +117,81 @@ export class BXRestNavvyMailMessage  {
    */
   get(param: iBXRestParamMailGet<iBXRestMailMessageSelect>) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestMailMessageGetResult,
+      iBXRestMailMessageGetResult,
       iBXRestParamMailGet<iBXRestMailMessageSelect>
     >([$mail, $message, $get], param)
   }
 
   /**
    * Ищет письма в почтовых ящиках текущего пользователя
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamMailMessageList = {}) {
     return this.Navvy.pagNavSequentialV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageListResult,
+      iBXRestMailMessageListResult,
+      iBXRestParamMailMessageList
     >([$mail, $message, $list], param, restV3PageNav(MAIL_PAGE_SIZE, MAIL_MESSAGE_MAX_PAGE_SIZE))
   }
 
   /**
    * Перемещает письма в папку, спам или корзину
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-movetofolder.html
    */
-  movetofolder(param: iBXRestGenericParams) {
+  movetofolder(param: iBXRestParamMailMessageMovetofolder) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageMovetofolderResult,
+      iBXRestMailMessageMovetofolderResult,
+      iBXRestParamMailMessageMovetofolder
     >([$mail, $message, $movetofolder], param)
   }
 
   /**
    * Удаляет связь письма с делом CRM
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-removecrmactivity.html
    */
-  removecrmactivity(param: iBXRestGenericParams) {
+  removecrmactivity(param: iBXRestParamMailMessageCreatechat) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageRemovecrmactivityResult,
+      iBXRestMailMessageRemovecrmactivityResult,
+      iBXRestParamMailMessageCreatechat
     >([$mail, $message, $removecrmactivity], param)
   }
 
   /**
    * Отправляет ответ на письмо
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-reply.html
    */
-  reply(param: iBXRestGenericParams) {
+  reply(param: iBXRestParamMailMessageReply) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageForwardResult,
+      iBXRestMailMessageForwardResult,
+      iBXRestParamMailMessageReply
     >([$mail, $message, $reply], param)
   }
 
   /**
    * Отправляет новое письмо
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-send.html
    */
-  send(param: iBXRestGenericParams) {
+  send(param: iBXRestParamMailMessageSend) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageForwardResult,
+      iBXRestMailMessageForwardResult,
+      iBXRestParamMailMessageSend
     >([$mail, $message, $send], param)
   }
 
   /**
    * Возвращает цепочку писем по идентификатору одного письма
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/message/mail-message-thread.html
    */
-  thread(param: iBXRestGenericParams) {
+  thread(param: iBXRestParamMailMessageThread) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailMessageThreadResult,
+      iBXRestMailMessageThreadResult,
+      iBXRestParamMailMessageThread
     >([$mail, $message, $thread], param)
   }
 }

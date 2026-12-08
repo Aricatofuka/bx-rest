@@ -1,5 +1,5 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type { iBXRestParamImV2ChatBotSendContext } from '../../../../typification/rest/im/v2/chat/bot'
 import { $Bot, $Chat, $im, $sendContext, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImV2ChatBot  {
@@ -7,12 +7,14 @@ export class BXRestNavvyImV2ChatBot  {
 
   /**
    * Отправляет боту контекст сообщений чата
+   * Документация описывает передачу контекста. Структура успешного ответа в справке не описана.
+   * @see https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/bot-context.html#js-api
    */
-  sendContext(param: iBXRestGenericParams) {
+  sendContext(param: iBXRestParamImV2ChatBotSendContext) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      unknown,
+      unknown,
+      iBXRestParamImV2ChatBotSendContext
     >([$im, $v2, $Chat, $Bot, $sendContext], param)
   }
 }

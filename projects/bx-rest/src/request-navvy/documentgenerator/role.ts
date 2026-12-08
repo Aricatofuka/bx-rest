@@ -1,5 +1,13 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestDocumentgeneratorRoleAddResult,
+  iBXRestDocumentgeneratorRoleListResult,
+  iBXRestParamDocumentgeneratorRoleAdd,
+  iBXRestParamDocumentgeneratorRoleDelete,
+  iBXRestParamDocumentgeneratorRoleFillaccesses,
+  iBXRestParamDocumentgeneratorRoleUpdate
+} from '../../typification/rest/documentgenerator/role'
+import type { iBXRestPagination } from '../../typification/rest/base/api-pagination-bx'
 import { $add, $delete, $documentgenerator, $fillaccesses, $get, $list, $role, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyDocumentGeneratorRole  {
@@ -7,67 +15,73 @@ export class BXRestNavvyDocumentGeneratorRole  {
 
   /**
    * Добавляет роль и возвращает её данные вместе с правами
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/role/document-generator-role-add.html
    */
-  add(param: iBXRestGenericParams) {
+  add(param: iBXRestParamDocumentgeneratorRoleAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorRoleAddResult,
+      iBXRestDocumentgeneratorRoleAddResult,
+      iBXRestParamDocumentgeneratorRoleAdd
     >([$documentgenerator, $role, $add], param)
   }
 
   /**
    * Удаляет роль по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/role/document-generator-role-delete.html
    */
-  delete(param: iBXRestGenericParams) {
+  delete(param: iBXRestParamDocumentgeneratorRoleDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      null,
+      null,
+      iBXRestParamDocumentgeneratorRoleDelete
     >([$documentgenerator, $role, $delete], param)
   }
 
   /**
    * Полностью перезаписывает привязки роли к кодам доступа
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/role/document-generator-role-fill-accesses.html
    */
-  fillAccesses(param: iBXRestGenericParams) {
+  fillAccesses(param: iBXRestParamDocumentgeneratorRoleFillaccesses) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      null,
+      null,
+      iBXRestParamDocumentgeneratorRoleFillaccesses
     >([$documentgenerator, $role, $fillaccesses], param)
   }
 
   /**
    * Возвращает роль по идентификатору вместе с правами
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/role/document-generator-role-get.html
    */
-  get(param: iBXRestGenericParams) {
+  get(param: iBXRestParamDocumentgeneratorRoleDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorRoleAddResult,
+      iBXRestDocumentgeneratorRoleAddResult,
+      iBXRestParamDocumentgeneratorRoleDelete
     >([$documentgenerator, $role, $get], param)
   }
 
   /**
    * Возвращает список ролей без детального состава прав
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/role/document-generator-role-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestPagination = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorRoleListResult,
+      iBXRestDocumentgeneratorRoleListResult,
+      iBXRestPagination
     >([$documentgenerator, $role, $list], param, 'roles')
   }
 
   /**
    * Обновляет роль и возвращает актуальные данные
+   * @see https://apidocs.bitrix24.ru/api-reference/document-generator/role/document-generator-role-update.html
    */
-  update(param: iBXRestGenericParams) {
+  update(param: iBXRestParamDocumentgeneratorRoleUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestDocumentgeneratorRoleAddResult,
+      iBXRestDocumentgeneratorRoleAddResult,
+      iBXRestParamDocumentgeneratorRoleUpdate
     >([$documentgenerator, $role, $update], param)
   }
 }

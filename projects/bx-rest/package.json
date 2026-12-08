@@ -1,6 +1,6 @@
 {
   "name": "bx-rest",
-  "version": "1.9.4",
+  "version": "1.10.0",
   "description": "Bitrix24 REST API client and TypeScript SDK for Angular, Vue and browser apps",
   "keywords": [
     "bitrix",
@@ -62,20 +62,35 @@
     "typification"
   ],
   "exports": {
-    "./typification/base": {
-      "types": "./typification/rest/base.d.ts"
+    "./services/navvy": {
+      "types": "./services/navvy.d.ts"
+    },
+    "./typification/ai": {
+      "types": "./typification/rest/ai.d.ts"
     },
     "./typification/app": {
       "types": "./typification/rest/app.d.ts"
     },
+    "./typification/base": {
+      "types": "./typification/rest/base.d.ts"
+    },
     "./typification/batch": {
       "types": "./typification/rest/batch.d.ts"
+    },
+    "./typification/biconnector": {
+      "types": "./typification/rest/biconnector.d.ts"
     },
     "./typification/bizproc": {
       "types": "./typification/rest/bizproc.d.ts"
     },
+    "./typification/booking": {
+      "types": "./typification/rest/booking.d.ts"
+    },
     "./typification/calendar": {
       "types": "./typification/rest/calendar.d.ts"
+    },
+    "./typification/catalog": {
+      "types": "./typification/rest/catalog.d.ts"
     },
     "./typification/common": {
       "types": "./typification/rest/common.d.ts"
@@ -89,11 +104,32 @@
     "./typification/disk": {
       "types": "./typification/rest/disk.d.ts"
     },
+    "./typification/documentgenerator": {
+      "types": "./typification/rest/documentgenerator.d.ts"
+    },
+    "./typification/entity": {
+      "types": "./typification/rest/entity.d.ts"
+    },
     "./typification/event": {
       "types": "./typification/rest/event.d.ts"
     },
+    "./typification/eventlog": {
+      "types": "./typification/rest/eventlog.d.ts"
+    },
     "./typification/im": {
       "types": "./typification/rest/im.d.ts"
+    },
+    "./typification/imbot": {
+      "types": "./typification/rest/imbot.d.ts"
+    },
+    "./typification/imconnector": {
+      "types": "./typification/rest/imconnector.d.ts"
+    },
+    "./typification/imopenlines": {
+      "types": "./typification/rest/imopenlines.d.ts"
+    },
+    "./typification/landing": {
+      "types": "./typification/rest/landing.d.ts"
     },
     "./typification/lists": {
       "types": "./typification/rest/lists.d.ts"
@@ -101,14 +137,35 @@
     "./typification/log": {
       "types": "./typification/rest/log.d.ts"
     },
+    "./typification/mail": {
+      "types": "./typification/rest/mail.d.ts"
+    },
+    "./typification/mailservice": {
+      "types": "./typification/rest/mailservice.d.ts"
+    },
+    "./typification/messageservice": {
+      "types": "./typification/rest/messageservice.d.ts"
+    },
+    "./typification/note": {
+      "types": "./typification/rest/note.d.ts"
+    },
+    "./typification/placement": {
+      "types": "./typification/rest/placement.d.ts"
+    },
     "./typification/profile": {
       "types": "./typification/rest/profile.d.ts"
     },
     "./typification/pull": {
       "types": "./typification/rest/pull.d.ts"
     },
+    "./typification/sale": {
+      "types": "./typification/rest/sale.d.ts"
+    },
     "./typification/settings": {
       "types": "./typification/rest/settings.d.ts"
+    },
+    "./typification/sign": {
+      "types": "./typification/rest/sign.d.ts"
     },
     "./typification/socialnetwork": {
       "types": "./typification/rest/socialnetwork.d.ts"
@@ -125,14 +182,26 @@
     "./typification/tasks": {
       "types": "./typification/rest/tasks.d.ts"
     },
+    "./typification/telephony": {
+      "types": "./typification/rest/telephony.d.ts"
+    },
     "./typification/timeman": {
       "types": "./typification/rest/timeman.d.ts"
     },
     "./typification/user": {
       "types": "./typification/rest/user.d.ts"
     },
-    "./services/navvy": {
-      "types": "./services/navvy.d.ts"
+    "./typification/userconsent": {
+      "types": "./typification/rest/userconsent.d.ts"
+    },
+    "./typification/userfieldtype": {
+      "types": "./typification/rest/userfieldtype.d.ts"
+    },
+    "./typification/vote": {
+      "types": "./typification/rest/vote.d.ts"
+    },
+    "./typification/voximplant": {
+      "types": "./typification/rest/voximplant.d.ts"
     }
   },
   "module": "esm2022/bx-rest.mjs",

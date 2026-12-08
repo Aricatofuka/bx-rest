@@ -1,5 +1,5 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type { iBXRestParamImopenlinesBotSessionMessageSend } from '../../../../typification/rest/imopenlines/bot/session/message'
 import { $bot, $imopenlines, $message, $send, $session } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesBotSessionMessage  {
@@ -7,12 +7,13 @@ export class BXRestNavvyImOpenLinesBotSessionMessage  {
 
   /**
    * Отправляет автоматическое сообщение в диалог
+   * @see https://apidocs.bitrix24.ru/api-reference/imopenlines/openlines/chat-bots/imopenlines-bot-session-message-send.html
    */
-  send(param: iBXRestGenericParams) {
+  send(param: iBXRestParamImopenlinesBotSessionMessageSend) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamImopenlinesBotSessionMessageSend
     >([$imopenlines, $bot, $session, $message, $send], param)
   }
 }

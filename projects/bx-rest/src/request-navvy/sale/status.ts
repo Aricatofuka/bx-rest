@@ -1,5 +1,14 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSaleStatusAdd,
+  iBXRestParamSaleStatusDelete,
+  iBXRestParamSaleStatusList,
+  iBXRestParamSaleStatusUpdate,
+  iBXRestSaleStatusAddResult,
+  iBXRestSaleStatusGetFieldsResult,
+  iBXRestSaleStatusGetResult,
+  iBXRestSaleStatusListResult
+} from '../../typification/rest/sale/status'
 import { $add, $delete, $get, $getFieldsExact, $list, $sale, $status, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleStatus  {
@@ -7,62 +16,64 @@ export class BXRestNavvySaleStatus  {
 
   /**
    * Добавляет статус
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/status/sale-status-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSaleStatusAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleStatusAddResult,
+      iBXRestSaleStatusAddResult,
+      iBXRestParamSaleStatusAdd
     >([$sale, $status, $add], param)
   }
   /**
    * Удаляет статус
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/status/sale-status-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleStatusDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleStatusDelete
     >([$sale, $status, $delete], param)
   }
   /**
    * Возвращает статус по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/status/sale-status-get.html
    */
-  public get(param: iBXRestGenericParams = {}) {
+  public get(param: iBXRestParamSaleStatusDelete) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleStatusGetResult,
+      iBXRestSaleStatusGetResult,
+      iBXRestParamSaleStatusDelete
     >([$sale, $status, $get], param)
   }
   /**
    * Возвращает описание полей статуса
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/status/sale-status-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$sale, $status, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestSaleStatusGetFieldsResult>([$sale, $status, $getFieldsExact])
   }
   /**
    * Возвращает список статусов
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/status/sale-status-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSaleStatusList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleStatusListResult,
+      iBXRestSaleStatusListResult,
+      iBXRestParamSaleStatusList
     >([$sale, $status, $list], param, 'statuses')
   }
   /**
    * Обновляет статус
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/status/sale-status-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSaleStatusUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleStatusAddResult,
+      iBXRestSaleStatusAddResult,
+      iBXRestParamSaleStatusUpdate
     >([$sale, $status, $update], param)
   }
 }

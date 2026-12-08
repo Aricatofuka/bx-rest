@@ -1,5 +1,5 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject } from '../../../../typification/rest/common'
+import type { iBXRestSalePaysystemSettingsPaymentGetResult } from '../../../../typification/rest/sale/paysystem/settings/payment'
 import { iBXRestParamSalePaySystemSettingsPaymentGet } from '../../../../typification/rest/sale'
 import { $get, $payment, $paysystem, $sale, $settings } from '../../../../consts/part-name-methods'
 
@@ -12,8 +12,8 @@ export class BXRestNavvySalePaySystemSettingsPayment  {
    */
   public get(param: iBXRestParamSalePaySystemSettingsPaymentGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSalePaysystemSettingsPaymentGetResult,
+      iBXRestSalePaysystemSettingsPaymentGetResult,
       iBXRestParamSalePaySystemSettingsPaymentGet
     >([$sale, $paysystem, $settings, $payment, $get], param)
   }

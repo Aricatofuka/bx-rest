@@ -1,11 +1,5 @@
 # План развития bx-rest
 
-Обновлён 2026-11-13. Здесь только открытые пункты и принятые решения. Что уже выпущено, описано в [CHANGELOG](projects/bx-rest/CHANGELOG.md).
-
-Последний выпуск — 1.7.0 (2026-11-11, коммит `e25ed81`, опубликован в npm).
-
-1.8.0 подготовлена к выпуску 2026-11-13: пагинация оставшихся методов из раздела 2, адрес REST v3 у вебхука, методы REST v3 по верному адресу, см. [CHANGELOG](projects/bx-rest/CHANGELOG.md). Тег `v1.8.0` ставится на коммит выпуска.
-
 | Раздел | Статус |
 | --- | --- |
 | [1. Проверки на портале](#1-проверки-на-портале) | Тестируется |
@@ -25,13 +19,27 @@
 | --- | --- |
 | `getListByIDTask` для задачи, где больше 50 записей времени | С 1.7.0 метод листает страницы по `result_total`. Проверено на локальном сервере, который режет страницу до 50 |
 | `getByInterval` с текущим форматом даты и с ISO 8601 | См. [раздел 5](#5-учёт-времени-в-задачах) |
-| Ответ `pull.config.get` через вебхук и из приложения | Метода нет в документации, типы сверены только с SDK. После проверки снять `@experimental` ([pull/config.ts:20](projects/bx-rest/src/request-navvy/pull/config.ts#L20)) |
-| Ответ `pull.channel.public.get` | Метода тоже нет в документации |
 | Приходит ли `total` у `booking.v1.booking.list`, `crm.calllist.list`, `sale.propertyGroup.list`, `tasks.task.history.list` | `start` описан, но в примере ответа нет `total`. Если приходит, перевести на `pagNav` и убрать из исключений в [list-pagination.spec.ts](projects/bx-rest/src/rest/list-pagination.spec.ts) |
 | Код ошибки `ERROR_ELEMENT_ALREADY_EXISTS` у `lists.element.add` | На него `startProcFormNewsFeed` повторяет запрос с новым `ELEMENT_CODE`. Код взят из документации |
 | `.resAll()` у методов без `start`, хотя бы по одному из каждой группы: `im.dialog.users.list`, `im.recent.list`, `biconnector.dataset.list`, `mail.message.list`, `note.collection.list` | Обход написан по документации и проверен только на заглушке, см. [раздел 2](#2-пагинация-оставшиеся-методы). Особо: шаг по `next` у `im.*`, перекрытие страниц `im.recent.list`, размер страницы `biconnector` |
-| Методы, которые клиент перевёл на `rest/api/`: `main.eventlog.list`, `timeman.record.list`, `tasks.task.field.list`, `tasks.task.result.add` | По документации они есть только в REST v3. `tasks.task.access.field.*` и `tasks.task.file.field.*` в документации нет совсем, на REST v3 их перевели по имени. Список сверяет [rest-v3-methods.spec.ts](projects/bx-rest/src/rest/rest-v3-methods.spec.ts) |
+| Методы, которые клиент перевёл на `rest/api/`: `main.eventlog.list`, `timeman.record.list`, `tasks.task.field.list`, `tasks.task.result.add`, `tasks.task.access.field.*` и `tasks.task.file.field.*` | Справочник описывает для них REST v3. Список сверяет [rest-v3-methods.spec.ts](projects/bx-rest/src/rest/rest-v3-methods.spec.ts). См. [поля прав доступа](https://apidocs.bitrix24.ru/api-reference/tasks/tasks-task-access-field-get.html) и [поля файлов задачи](https://apidocs.bitrix24.ru/api-reference/tasks/tasks-task-file-field-list.html) |
 | Любой метод REST v3 через вебхук, например `mail.mailbox.list` | С 2026-11-13 запрос уходит на `rest/api/1/CODE/<метод>`, как в документации и b24jssdk. Раньше уходил на `rest/1/CODE/api/<метод>`, проверено только на заглушке ([restApiUrl.ts](projects/bx-rest/src/services/http/restApiUrl.ts)) |
+
+### Ответы для ручной проверки
+
+Сверка со справочником от 2026-12-08. Для `im.v2.Chat.Bot.sendContext` описаны параметры и событие. Для остальных методов в таблице не найдены страницы с контрактами ответа.
+
+На тестовом портале зафиксировать способ авторизации, версию REST, HTTP-статус и тело ответа через `.resVanilla()`. В успешном ответе проверить наличие и тип `result`, включая `null` и пустой ответ. По подтверждённым примерам уточнить типы и добавить фикстуры.
+
+| REST-метод | Что проверить |
+| --- | --- |
+| `im.v2.Chat.Bot.sendContext` | Передать тестовый `context` в диалоге с ботом. Зафиксировать ответ самого вызова и отдельно проверить доставку `ONIMBOTV2CONTEXTGET`. В SDK тип результата — `unknown`. [Обёртка](projects/bx-rest/src/request-navvy/im/v2/chat/bot.ts), [документация](https://apidocs.bitrix24.ru/api-reference/chat-bots/chat-bots-v2/imbot.v2/bot-context.html#js-api) |
+| `pull.config.get` | Сверить поля конфигурации через вебхук и из приложения с OAuth. Текущий тип взят из JS SDK. После подтверждения снять `@experimental`. [Обёртка](projects/bx-rest/src/request-navvy/pull/config.ts#L20) |
+| `pull.channel.public.get` | Сверить поля публичного канала, подписи и времени жизни с текущим типом и маппером. [Обёртка](projects/bx-rest/src/request-navvy/pull/channel/public.ts) |
+| `socialnetwork.api.contentView.set` | Отметить тестовый элемент Ленты новостей как просмотренный. Проверить регистр `SUCCESS`, тип значения и расположение поля в ответе. [Обёртка](projects/bx-rest/src/request-navvy/socialnetwork/api/contentview.ts) |
+| `socialnetwork.api.liveFeed.blogPost.important.vote` | Отметить тестовое важное сообщение как прочитанное. Сверить исходное значение `success` с преобразованием в `boolean`. [Обёртка](projects/bx-rest/src/request-navvy/socialnetwork/api/livefeed/blogpost/important.ts) |
+| `task.commentitem.getmanifest` | Проверить доступность метода для старых комментариев задач и структуру списка операций. [Обёртка](projects/bx-rest/src/request-navvy/task/commentitem.ts#L94) |
+| `task.commentitem.isactionallowed` | Для тестового комментария проверить ответ при разрешённом и запрещённом действии. SDK ожидает `boolean`. [Обёртка](projects/bx-rest/src/request-navvy/task/commentitem.ts#L101) |
 
 ## 2. Пагинация: оставшиеся методы
 

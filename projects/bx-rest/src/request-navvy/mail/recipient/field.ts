@@ -1,5 +1,9 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestMailRecipientFieldGetResult,
+  iBXRestMailRecipientFieldListResult,
+  iBXRestParamMailRecipientFieldList
+} from '../../../typification/rest/mail/recipient/field'
 import {
   iBXRestMailFieldSelect,
   iBXRestMailRecipientSelect,
@@ -19,8 +23,8 @@ export class BXRestNavvyMailRecipientField  {
     iBXRestMailFieldSelect
   >) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestMailRecipientFieldGetResult,
+      iBXRestMailRecipientFieldGetResult,
       iBXRestParamMailFieldGet<
         iBXRestMailRecipientSelect,
         iBXRestMailFieldSelect
@@ -30,12 +34,13 @@ export class BXRestNavvyMailRecipientField  {
 
   /**
    * Возвращает список полей получателя
+   * @see https://apidocs.bitrix24.ru/api-reference/mail/recipient/mail-recipient-field-list.html
    */
-  list(param: iBXRestGenericParams = {}) {
+  list(param: iBXRestParamMailRecipientFieldList = {}) {
     return this.Navvy.simpleV3<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestMailRecipientFieldListResult,
+      iBXRestMailRecipientFieldListResult,
+      iBXRestParamMailRecipientFieldList
     >([$mail, $recipient, $field, $list], param)
   }
 }

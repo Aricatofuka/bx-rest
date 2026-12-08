@@ -1,5 +1,14 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSaleShipmentAdd,
+  iBXRestParamSaleShipmentList,
+  iBXRestParamSaleShipmentUpdate,
+  iBXRestSaleShipmentAddResult,
+  iBXRestSaleShipmentGetFieldsResult,
+  iBXRestSaleShipmentGetResult,
+  iBXRestSaleShipmentListResult,
+  iBXRestSaleShipmentUpdateResult
+} from '../../typification/rest/sale/shipment'
 import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $sale, $shipment, $update } from '../../consts/part-name-methods'
 
@@ -8,62 +17,64 @@ export class BXRestNavvySaleShipment  {
 
   /**
    * Добавляет отгрузку
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment/sale-shipment-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSaleShipmentAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleShipmentAddResult,
+      iBXRestSaleShipmentAddResult,
+      iBXRestParamSaleShipmentAdd
     >([$sale, $shipment, $add], param)
   }
   /**
    * Удаляет отгрузку
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment/sale-shipment-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleGet
     >([$sale, $shipment, $delete], param)
   }
   /**
    * Возвращает отгрузку по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment/sale-shipment-get.html
    */
   public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSaleShipmentGetResult,
+      iBXRestSaleShipmentGetResult,
       iBXRestParamSaleGet
     >([$sale, $shipment, $get], param)
   }
   /**
    * Возвращает описание полей отгрузки
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment/sale-shipment-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$sale, $shipment, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestSaleShipmentGetFieldsResult>([$sale, $shipment, $getFieldsExact])
   }
   /**
    * Возвращает список отгрузок
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment/sale-shipment-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSaleShipmentList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleShipmentListResult,
+      iBXRestSaleShipmentListResult,
+      iBXRestParamSaleShipmentList
     >([$sale, $shipment, $list], param, 'shipments')
   }
   /**
    * Обновляет отгрузку
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/shipment/sale-shipment-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSaleShipmentUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleShipmentUpdateResult,
+      iBXRestSaleShipmentUpdateResult,
+      iBXRestParamSaleShipmentUpdate
     >([$sale, $shipment, $update], param)
   }
 }

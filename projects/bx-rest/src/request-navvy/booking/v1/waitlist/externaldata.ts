@@ -1,5 +1,9 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../../typification/rest/common'
+import type {
+  iBXRestBookingV1WaitlistExternalDataListResult,
+  iBXRestParamBookingV1WaitlistExternalDataSet,
+  iBXRestParamBookingV1WaitlistExternalDataUnset
+} from '../../../../typification/rest/booking/v1/waitlist/externaldata'
 import { iBXRestParamBookingV1WaitlistExternalDataList } from '../../../../typification/rest/booking'
 import { $booking, $externaldata, $list, $set, $unset, $v1, $waitlist } from '../../../../consts/part-name-methods'
 
@@ -12,31 +16,33 @@ export class BXRestNavvyBookingV1WaitlistExternalData  {
    */
   list(param: iBXRestParamBookingV1WaitlistExternalDataList) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestBookingV1WaitlistExternalDataListResult,
+      iBXRestBookingV1WaitlistExternalDataListResult,
       iBXRestParamBookingV1WaitlistExternalDataList
     >([$booking, $v1, $waitlist, $externaldata, $list], param)
   }
 
   /**
    * Устанавливает связи для записи в лист ожидания с внешними системами
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/waitlist/external-data/booking-v1-waitlist-externaldata-set.html
    */
-  set(param: iBXRestGenericParams) {
+  set(param: iBXRestParamBookingV1WaitlistExternalDataSet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamBookingV1WaitlistExternalDataSet
     >([$booking, $v1, $waitlist, $externaldata, $set], param)
   }
 
   /**
    * Удаляет связи для записи в лист ожидания с внешними системами
+   * @see https://apidocs.bitrix24.ru/api-reference/booking/waitlist/external-data/booking-v1-waitlist-externaldata-unset.html
    */
-  unset(param: iBXRestGenericParams) {
+  unset(param: iBXRestParamBookingV1WaitlistExternalDataUnset) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamBookingV1WaitlistExternalDataUnset
     >([$booking, $v1, $waitlist, $externaldata, $unset], param)
   }
 }

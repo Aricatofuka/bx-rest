@@ -1,5 +1,5 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type { iBXRestVoximplantTtsVoicesGetResult } from '../../../typification/rest/voximplant/tts/voices'
 import { $get, $tts, $voices, $voximplant } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantTtsVoices  {
@@ -7,13 +7,10 @@ export class BXRestNavvyVoxImplantTtsVoices  {
 
   /**
    * Возвращает список доступных голосов для синтеза речи
+   * @see https://apidocs.bitrix24.ru/api-reference/telephony/voximplant/voximplant-tts-voices-get.html
    */
-  get(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
-      iBXRestGenericParams
-    >([$voximplant, $tts, $voices, $get], param)
+  get() {
+    return this.Navvy.simple<iBXRestVoximplantTtsVoicesGetResult>([$voximplant, $tts, $voices, $get])
   }
 }
 

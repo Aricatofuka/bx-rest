@@ -1,5 +1,14 @@
 import { Navvy } from '../../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../../typification/rest/common'
+import type {
+  iBXRestCatalogProductServiceAddResult,
+  iBXRestCatalogProductServiceGetFieldsByFilterResult,
+  iBXRestCatalogProductServiceGetResult,
+  iBXRestCatalogProductServiceListResult,
+  iBXRestCatalogProductServiceUpdateResult,
+  iBXRestParamCatalogProductServiceAdd,
+  iBXRestParamCatalogProductServiceDownload,
+  iBXRestParamCatalogProductServiceUpdate
+} from '../../../typification/rest/catalog/product/service'
 import {
   iBXRestParamCatalogFieldsByFilter,
   iBXRestParamCatalogGet,
@@ -12,32 +21,36 @@ export class BXRestNavvyCatalogProductService  {
 
   /**
    * Добавляет услугу
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/service/catalog-product-service-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamCatalogProductServiceAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductServiceAddResult,
+      iBXRestCatalogProductServiceAddResult,
+      iBXRestParamCatalogProductServiceAdd
     >([$catalog, $product, $service, $add], param)
   }
   /**
    * Удаляет услугу
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/service/catalog-product-service-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamCatalogGet
     >([$catalog, $product, $service, $delete], param)
   }
   /**
    * Скачивает изображение услуги
+   * Успешный HTTP-ответ содержит файл без JSON-поля result.
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/service/catalog-product-service-download.html
    */
-  public download(param: iBXRestGenericParams = {}) {
+  public download(param: iBXRestParamCatalogProductServiceDownload) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      never,
+      never,
+      iBXRestParamCatalogProductServiceDownload
     >([$catalog, $product, $service, $download], param)
   }
   /**
@@ -46,8 +59,8 @@ export class BXRestNavvyCatalogProductService  {
    */
   public get(param: iBXRestParamCatalogGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductServiceGetResult,
+      iBXRestCatalogProductServiceGetResult,
       iBXRestParamCatalogGet
     >([$catalog, $product, $service, $get], param)
   }
@@ -57,8 +70,8 @@ export class BXRestNavvyCatalogProductService  {
    */
   public getFieldsByFilter(param: iBXRestParamCatalogFieldsByFilter) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductServiceGetFieldsByFilterResult,
+      iBXRestCatalogProductServiceGetFieldsByFilterResult,
       iBXRestParamCatalogFieldsByFilter
     >([
     $catalog, $product, $service, $getFieldsByFilter
@@ -70,19 +83,20 @@ export class BXRestNavvyCatalogProductService  {
    */
   public list(param: iBXRestParamCatalogProductList) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestCatalogProductServiceListResult,
+      iBXRestCatalogProductServiceListResult,
       iBXRestParamCatalogProductList
     >([$catalog, $product, $service, $list], param, 'services')
   }
   /**
    * Обновляет услугу
+   * @see https://apidocs.bitrix24.ru/api-reference/catalog/product/service/catalog-product-service-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamCatalogProductServiceUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestCatalogProductServiceUpdateResult,
+      iBXRestCatalogProductServiceUpdateResult,
+      iBXRestParamCatalogProductServiceUpdate
     >([$catalog, $product, $service, $update], param)
   }
 }

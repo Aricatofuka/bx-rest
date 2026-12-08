@@ -1,5 +1,5 @@
 import { Navvy } from '../../../../services/navvy'
-import { iBXRestGenericObject } from '../../../../typification/rest/common'
+import type { iBXRestSignB2eCompanyProviderListResult } from '../../../../typification/rest/sign/b2e/company/provider'
 import { iBXRestParamSignB2ECompanyProviderList } from '../../../../typification/rest/sign'
 import { $b2e, $company, $list, $provider, $sign } from '../../../../consts/part-name-methods'
 import { isFullPage, offsetNav } from '../../../../services/navvy/sequential-navs'
@@ -14,8 +14,8 @@ export class BXRestNavvySignB2ECompanyProvider  {
    */
   public list(param: iBXRestParamSignB2ECompanyProviderList) {
     return this.Navvy.pagNavSequential<
-      iBXRestGenericObject[],
-      iBXRestGenericObject[],
+      iBXRestSignB2eCompanyProviderListResult,
+      iBXRestSignB2eCompanyProviderListResult,
       iBXRestParamSignB2ECompanyProviderList
     >(
       [$sign, $b2e, $company, $provider, $list],

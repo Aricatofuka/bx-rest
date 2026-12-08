@@ -1,5 +1,13 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSaleBasketPropertiesAdd,
+  iBXRestParamSaleBasketPropertiesList,
+  iBXRestParamSaleBasketPropertiesUpdate,
+  iBXRestSaleBasketPropertiesAddResult,
+  iBXRestSaleBasketPropertiesGetFieldsResult,
+  iBXRestSaleBasketPropertiesGetResult,
+  iBXRestSaleBasketPropertiesListResult
+} from '../../typification/rest/sale/basketproperties'
 import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $basketProperties, $delete, $get, $getFieldsExact, $list, $sale, $update } from '../../consts/part-name-methods'
 
@@ -8,62 +16,64 @@ export class BXRestNavvySaleBasketProperties  {
 
   /**
    * Добавляет свойство элемента корзины
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/basket-properties/sale-basket-properties-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSaleBasketPropertiesAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleBasketPropertiesAddResult,
+      iBXRestSaleBasketPropertiesAddResult,
+      iBXRestParamSaleBasketPropertiesAdd
     >([$sale, $basketProperties, $add], param)
   }
   /**
    * Удаляет свойство элемента корзины
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/basket-properties/sale-basket-properties-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleGet
     >([$sale, $basketProperties, $delete], param)
   }
   /**
    * Возвращает свойство элемента корзины по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/basket-properties/sale-basket-properties-get.html
    */
   public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSaleBasketPropertiesGetResult,
+      iBXRestSaleBasketPropertiesGetResult,
       iBXRestParamSaleGet
     >([$sale, $basketProperties, $get], param)
   }
   /**
    * Возвращает описание полей свойства корзины
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/basket-properties/sale-basket-properties-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$sale, $basketProperties, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestSaleBasketPropertiesGetFieldsResult>([$sale, $basketProperties, $getFieldsExact])
   }
   /**
    * Возвращает список свойств элементов корзины
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/basket-properties/sale-basket-properties-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSaleBasketPropertiesList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleBasketPropertiesListResult,
+      iBXRestSaleBasketPropertiesListResult,
+      iBXRestParamSaleBasketPropertiesList
     >([$sale, $basketProperties, $list], param, 'basketProperties')
   }
   /**
    * Обновляет свойство элемента корзины
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/basket-properties/sale-basket-properties-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSaleBasketPropertiesUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleBasketPropertiesGetResult,
+      iBXRestSaleBasketPropertiesGetResult,
+      iBXRestParamSaleBasketPropertiesUpdate
     >([$sale, $basketProperties, $update], param)
   }
 }

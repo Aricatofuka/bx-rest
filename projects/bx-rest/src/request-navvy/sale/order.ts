@@ -1,5 +1,14 @@
 import { Navvy } from '../../services/navvy'
-import { iBXRestGenericObject, iBXRestGenericParams } from '../../typification/rest/common'
+import type {
+  iBXRestParamSaleOrderAdd,
+  iBXRestParamSaleOrderList,
+  iBXRestParamSaleOrderUpdate,
+  iBXRestSaleOrderAddResult,
+  iBXRestSaleOrderGetFieldsResult,
+  iBXRestSaleOrderGetResult,
+  iBXRestSaleOrderListResult,
+  iBXRestSaleOrderUpdateResult
+} from '../../typification/rest/sale/order'
 import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $order, $sale, $update } from '../../consts/part-name-methods'
 
@@ -8,62 +17,64 @@ export class BXRestNavvySaleOrder  {
 
   /**
    * Добавляет заказ
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/order/sale-order-add.html
    */
-  public add(param: iBXRestGenericParams = {}) {
+  public add(param: iBXRestParamSaleOrderAdd) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleOrderAddResult,
+      iBXRestSaleOrderAddResult,
+      iBXRestParamSaleOrderAdd
     >([$sale, $order, $add], param)
   }
   /**
    * Удаляет заказ
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/order/sale-order-delete.html
    */
-  public delete(param: iBXRestGenericParams = {}) {
+  public delete(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      boolean,
+      boolean,
+      iBXRestParamSaleGet
     >([$sale, $order, $delete], param)
   }
   /**
    * Возвращает заказ по идентификатору
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/order/sale-order-get.html
    */
   public get(param: iBXRestParamSaleGet) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
+      iBXRestSaleOrderGetResult,
+      iBXRestSaleOrderGetResult,
       iBXRestParamSaleGet
     >([$sale, $order, $get], param)
   }
   /**
    * Возвращает описание полей заказа
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/order/sale-order-get-fields.html
    */
-  public getFields(param: iBXRestGenericParams = {}) {
-    return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
-    >([$sale, $order, $getFieldsExact], param)
+  public getFields() {
+    return this.Navvy.simple<iBXRestSaleOrderGetFieldsResult>([$sale, $order, $getFieldsExact])
   }
   /**
    * Возвращает список заказов
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/order/sale-order-list.html
    */
-  public list(param: iBXRestGenericParams = {}) {
+  public list(param: iBXRestParamSaleOrderList = {}) {
     return this.Navvy.pagNavKeyed<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleOrderListResult,
+      iBXRestSaleOrderListResult,
+      iBXRestParamSaleOrderList
     >([$sale, $order, $list], param, 'orders')
   }
   /**
    * Обновляет заказ
+   * @see https://apidocs.bitrix24.ru/api-reference/sale/order/sale-order-update.html
    */
-  public update(param: iBXRestGenericParams = {}) {
+  public update(param: iBXRestParamSaleOrderUpdate) {
     return this.Navvy.simple<
-      iBXRestGenericObject,
-      iBXRestGenericObject,
-      iBXRestGenericParams
+      iBXRestSaleOrderUpdateResult,
+      iBXRestSaleOrderUpdateResult,
+      iBXRestParamSaleOrderUpdate
     >([$sale, $order, $update], param)
   }
 }
