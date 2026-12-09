@@ -5,7 +5,7 @@ import { $add, $company, $contact, $crm, $delete, $fields } from '../../../const
 import { BXRestNavvyCrmCompanyContactItems } from './contact/items'
 
 export class BXRestNavvyCrmCompanyContact {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /**
    * Набор контактов компании (`crm.company.contact.items.*`).
    */

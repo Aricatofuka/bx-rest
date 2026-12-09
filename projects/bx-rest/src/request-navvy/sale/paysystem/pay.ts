@@ -3,7 +3,7 @@ import type { iBXRestParamSalePaysystemPayPayment } from '../../../typification/
 import { $pay, $payment, $paysystem, $sale } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySalePaySystemPay  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Выполняет оплату через платёжную систему

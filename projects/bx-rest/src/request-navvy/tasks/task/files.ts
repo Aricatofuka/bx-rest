@@ -3,7 +3,7 @@ import { iBXRestTasksObject, iBXRestTasksParams } from '../../../typification/re
 import { $attach, $files, $task, $tasks } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTaskFiles  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Прикрепляет файлы к задаче

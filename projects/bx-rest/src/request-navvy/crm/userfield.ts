@@ -5,7 +5,7 @@ import { BXRestNavvyCrmUserFieldEnumeration } from './userfield/enumeration'
 import { BXRestNavvyCrmUserFieldSettings } from './userfield/settings'
 
 export class BXRestNavvyCrmUserField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /**
    * Поля пользовательского поля типа enumeration (`crm.userfield.enumeration.*`).
    */

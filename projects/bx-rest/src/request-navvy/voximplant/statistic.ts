@@ -6,7 +6,7 @@ import type {
 import { $get, $statistic, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantStatistic  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список звонков

@@ -9,7 +9,7 @@ import type {
 import { $debug, $getlist, $landing, $register, $repowidget, $unregister } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingRepoWidget  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Включает режим отладки виджета

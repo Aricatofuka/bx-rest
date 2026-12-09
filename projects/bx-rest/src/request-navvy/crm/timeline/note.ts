@@ -15,7 +15,7 @@ import {
 
 /** Заметки к записям таймлайна и делам (`crm.timeline.note.*`). */
 export class BXRestNavvyCrmTimelineNote {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Возвращает заметку к записи таймлайна или делу. */

@@ -11,7 +11,7 @@ export class BXRestNavvyPullConfig {
     get: [$pull, $config, $get]
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает настройки подключения к серверам Push & Pull для пользователя.

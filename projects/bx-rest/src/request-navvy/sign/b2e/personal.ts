@@ -6,7 +6,7 @@ import type {
 import { $b2e, $personal, $sign, $tail } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySignB2EPersonal  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список подписанных документов пользователя

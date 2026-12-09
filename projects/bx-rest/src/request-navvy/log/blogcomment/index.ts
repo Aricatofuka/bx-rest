@@ -4,7 +4,7 @@ import { iBXRestParamLogBlogCommentAdd, iBXRestParamLogBlogCommentDelete } from 
 import { BXRestNavvyLogBlogCommentUser } from './user'
 
 export class BXRestNavvyLogBlogComment {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$log, $blogcomment, $add],
     delete: [$log, $blogcomment, $delete]

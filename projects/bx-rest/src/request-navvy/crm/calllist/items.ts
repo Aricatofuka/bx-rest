@@ -7,7 +7,7 @@ import {
 
 /** Участники списка обзвона (`crm.calllist.items.*`). */
 export class BXRestNavvyCrmCallListItems {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$crm, $calllist, $items, $get]
   }

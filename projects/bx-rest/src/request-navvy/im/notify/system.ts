@@ -3,7 +3,7 @@ import { iBXRestParamImNotifySystemAdd } from '../../../typification/rest/im'
 import { $add, $im, $notify, $system } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImNotifySystem {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отправляет системное уведомление

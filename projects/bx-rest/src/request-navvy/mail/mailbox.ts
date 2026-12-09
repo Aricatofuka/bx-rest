@@ -16,7 +16,7 @@ import { MAIL_MAILBOX_MAX_PAGE_SIZE, MAIL_PAGE_SIZE } from '../../consts/page-si
 import { BXRestNavvyMailMailboxField } from './mailbox/field'
 
 export class BXRestNavvyMailMailbox  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля почтового ящика (`mail.mailbox.field.*`).

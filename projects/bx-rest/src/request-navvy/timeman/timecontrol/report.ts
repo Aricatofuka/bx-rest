@@ -3,7 +3,7 @@ import { iBXRestParamTimemanTimeControlReportAdd } from '../../../typification/r
 import { $add, $report, $timeMan, $timecontrol } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTimemanTimeControlReport {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отправляет отчёт о выявленном отсутствии

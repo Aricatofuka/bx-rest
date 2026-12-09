@@ -3,7 +3,7 @@ import type { iBXRestParamVoximplantLineOutgoingSipSet } from '../../../../typif
 import { $line, $outgoing, $set, $sip, $voximplant } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantLineOutgoingSip  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Устанавливает исходящую SIP-линию по умолчанию

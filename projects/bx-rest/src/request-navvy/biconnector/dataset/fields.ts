@@ -6,7 +6,7 @@ import type {
 import { $biconnector, $dataset, $fields, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyBiConnectorDatasetFields {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-fields-update.html

@@ -7,7 +7,7 @@ import type {
 import { $delivery, $imconnector, $reading, $send, $status } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImConnectorSendStatus  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Обновляет статус сообщения на «доставлено»

@@ -12,7 +12,7 @@ import type {
 import { $checkContent, $getList, $landing, $register, $repo, $unbind, $unregister } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingRepo  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Проверяет содержимое пользовательского блока перед регистрацией

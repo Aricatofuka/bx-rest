@@ -21,7 +21,7 @@ import {
 
 /** Комментарии таймлайна (`crm.timeline.comment.*`). */
 export class BXRestNavvyCrmTimelineComment {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Добавляет новый комментарий в таймлайн. */

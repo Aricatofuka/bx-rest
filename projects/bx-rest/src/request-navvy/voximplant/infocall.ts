@@ -7,7 +7,7 @@ import type {
 import { $infocall, $startwithsound, $startwithtext, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantInfoCall  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Запускает автозвонок и воспроизводит MP3-файл по URL

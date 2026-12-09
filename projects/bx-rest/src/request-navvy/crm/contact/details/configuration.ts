@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../../typification/res
 import { $configuration, $contact, $crm, $details, $forceCommonScopeForAll, $get, $reset, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmContactDetailsConfiguration {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Принудительно устанавливает общую карточку контакта для всех пользователей

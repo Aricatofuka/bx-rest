@@ -21,7 +21,7 @@ import {
 
 /** Банковские реквизиты (`crm.requisite.bankdetail.*`). */
 export class BXRestNavvyCrmRequisiteBankDetail {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $requisite, $bankdetail, $add],
     update: [$crm, $requisite, $bankdetail, $update],

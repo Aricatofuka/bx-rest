@@ -3,7 +3,7 @@ import { iBXRestImObject, iBXRestParamImDepartmentEmployeesGet } from '../../../
 import { $department, $employees, $get, $im } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImDepartmentEmployees {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список сотрудников подразделения

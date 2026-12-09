@@ -28,7 +28,7 @@ export class BXRestNavvyUserUserfield {
     }
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список пользовательских полей

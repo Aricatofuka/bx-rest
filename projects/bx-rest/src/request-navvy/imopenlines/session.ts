@@ -10,7 +10,7 @@ import { BXRestNavvyImOpenLinesSessionHistory } from './session/history'
 import { BXRestNavvyImOpenLinesSessionMode } from './session/mode'
 
 export class BXRestNavvyImOpenLinesSession  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Оценка сессии руководителем (`imopenlines.session.head.*`).

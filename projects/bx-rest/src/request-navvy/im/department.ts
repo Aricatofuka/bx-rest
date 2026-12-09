@@ -6,7 +6,7 @@ import { BXRestNavvyImDepartmentEmployees } from './department/employees'
 import { BXRestNavvyImDepartmentManagers } from './department/managers'
 
 export class BXRestNavvyImDepartment {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /**
    * Коллеги пользователя (`im.department.colleagues.*`).
    */

@@ -9,7 +9,7 @@ import type {
 import { $add, $deleteByFilter, $getFieldsExact, $list, $propertyRelation, $sale } from '../../consts/part-name-methods'
 
 export class BXRestNavvySalePropertyRelation  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет привязку свойства заказа

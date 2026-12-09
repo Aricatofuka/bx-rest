@@ -11,7 +11,7 @@ import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $paymentItemShipment, $sale, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySalePaymentItemShipment  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Привязывает оплату к отгрузке

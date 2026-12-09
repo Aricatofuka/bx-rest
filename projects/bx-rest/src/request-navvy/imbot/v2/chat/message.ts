@@ -16,7 +16,7 @@ import { $Chat, $delete, $get, $getContext, $imbot, $message, $read, $send, $upd
 import { BXRestNavvyImBotV2ChatMessageReaction } from './message/reaction'
 
 export class BXRestNavvyImBotV2ChatMessage  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Реакции на сообщения (`imbot.v2.Chat.message.reaction.*`).

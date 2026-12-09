@@ -8,7 +8,7 @@ import { iBXRestParamNoteFieldGet } from '../../../typification/rest/note'
 import { $document, $field, $get, $list, $note } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyNoteDocumentField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля документа

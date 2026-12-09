@@ -3,7 +3,7 @@ import { iBXRestParamTimemanScheduleGet, iBXRestTimemanObject } from '../../typi
 import { $get, $schedule, $timeMan } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTimemanSchedule {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает рабочий график по идентификатору

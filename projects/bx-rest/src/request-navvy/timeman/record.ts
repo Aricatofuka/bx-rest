@@ -6,7 +6,7 @@ import { EVENTLOG_TIMEMAN_MAX_PAGE_SIZE, PAGE_SIZE } from '../../consts/page-siz
 import { BXRestNavvyTimemanRecordField } from './record/field'
 
 export class BXRestNavvyTimemanRecord {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /**
    * Поля записи о рабочем времени (`timeman.record.field.*`).
    */

@@ -29,7 +29,7 @@ export * from './userfield'
 
 /** Реквизиты компаний и контактов (`crm.requisite.*`). */
 export class BXRestNavvyCrmRequisite {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $requisite, $add],
     update: [$crm, $requisite, $update],

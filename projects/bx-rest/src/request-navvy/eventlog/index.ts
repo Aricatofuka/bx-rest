@@ -13,7 +13,7 @@ import { EVENTLOG_TIMEMAN_MAX_PAGE_SIZE, PAGE_SIZE } from '../../consts/page-siz
 import { BXRestNavvyEventLogField } from './field'
 
 export class BXRestNavvyEventLog  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля записи журнала событий (`main.eventlog.field.*`).

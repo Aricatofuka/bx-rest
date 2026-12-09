@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../../typification/res
 import { $configuration, $crm, $details, $forceCommonScopeForAll, $get, $lead, $reset, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmLeadDetailsConfiguration {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Принудительно устанавливает общую карточку лидов для всех пользователей

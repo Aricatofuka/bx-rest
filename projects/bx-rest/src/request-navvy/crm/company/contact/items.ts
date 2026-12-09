@@ -6,7 +6,7 @@ import {
 import { $company, $contact, $crm, $delete, $get, $items, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmCompanyContactItems {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Очищает набор контактов компании

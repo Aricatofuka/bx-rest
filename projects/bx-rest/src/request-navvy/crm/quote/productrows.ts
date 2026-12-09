@@ -10,7 +10,7 @@ import { BXRestMapCrmQuoteProductRow } from '../../../map/crm'
 
 /** Методы товарных позиций коммерческого предложения. */
 export class BXRestNavvyCrmQuoteProductRows {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$crm, $quote, $productrows, $get],
     set: [$crm, $quote, $productrows, $set]

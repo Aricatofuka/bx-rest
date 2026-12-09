@@ -11,7 +11,7 @@ import { iBXRestParamLandingSysPageGet } from '../../typification/rest/landing'
 import { $deleteForLanding, $deleteForSite, $get, $getSpecialPage, $landing, $set, $syspage } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingSysPage  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Снимает признак специальной страницы со страницы

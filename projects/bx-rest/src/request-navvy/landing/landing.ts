@@ -27,7 +27,7 @@ import type {
 import { $add, $addBlock, $addByTemplate, $copy, $copyBlock, $delete, $deleteBlock, $downBlock, $favoriteBlock, $getAdditionalFields, $getList, $getPreview, $getPublicUrl, $hideBlock, $landing, $markDelete, $markDeletedBlock, $markUndelete, $markUndeletedBlock, $move, $moveBlock, $publication, $removeEntities, $resolveIdByPublicUrl, $showBlock, $unfavoriteBlock, $unpublic, $upBlock, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingLanding  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет страницу

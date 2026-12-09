@@ -11,7 +11,7 @@ import { BXRestNavvySaleCashboxCheck } from './cashbox/check'
 import { BXRestNavvySaleCashboxHandler } from './cashbox/handler'
 
 export class BXRestNavvySaleCashbox  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Чеки касс (`sale.cashbox.check.*`).

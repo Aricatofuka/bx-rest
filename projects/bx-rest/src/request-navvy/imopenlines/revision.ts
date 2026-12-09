@@ -3,7 +3,7 @@ import type { iBXRestImopenlinesRevisionGetResult } from '../../typification/res
 import { $get, $imopenlines, $revision } from '../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesRevision  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает информацию о ревизиях API

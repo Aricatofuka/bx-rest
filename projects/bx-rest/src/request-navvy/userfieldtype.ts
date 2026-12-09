@@ -9,7 +9,7 @@ import type { iBXRestPagination } from '../typification/rest/base/api-pagination
 import { $add, $delete, $list, $update, $userfieldtype } from '../consts/part-name-methods'
 
 export class BXRestNavvyUserFieldType {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Регистрирует новый тип пользовательских полей

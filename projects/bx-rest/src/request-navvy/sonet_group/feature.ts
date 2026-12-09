@@ -7,7 +7,7 @@ import { Navvy } from '../../services/navvy'
 import { iBXRestParamSonetGroupFeatureAccess } from '../../typification/rest/sonet_group'
 
 export class BXRestNavvySonetGroupFeature {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     access: [$sonet_group, $feature, $access]
   }

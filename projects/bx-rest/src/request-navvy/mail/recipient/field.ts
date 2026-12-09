@@ -12,7 +12,7 @@ import {
 import { $field, $get, $list, $mail, $recipient } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyMailRecipientField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля получателя

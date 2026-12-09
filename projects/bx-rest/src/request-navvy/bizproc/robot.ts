@@ -15,7 +15,7 @@ import {
 
 /** Роботы приложения (`bizproc.robot.*`). */
 export class BXRestNavvyBizProcRobot {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Регистрирует нового робота. */

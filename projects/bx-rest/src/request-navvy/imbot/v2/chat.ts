@@ -16,7 +16,7 @@ import { BXRestNavvyImBotV2ChatTextField } from './chat/textfield'
 import { BXRestNavvyImBotV2ChatUser } from './chat/user'
 
 export class BXRestNavvyImBotV2Chat  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Индикатор действия бота (`imbot.v2.Chat.inputAction.*`).

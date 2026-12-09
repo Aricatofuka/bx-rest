@@ -10,7 +10,7 @@ import {
 import { $add, $category, $crm, $delete, $fields, $get, $list, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCrmCategory {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт новую воронку

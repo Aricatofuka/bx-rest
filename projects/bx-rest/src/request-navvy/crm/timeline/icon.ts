@@ -17,7 +17,7 @@ import {
 
 /** Иконки лог-записей (`crm.timeline.icon.*`). */
 export class BXRestNavvyCrmTimelineIcon {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Добавляет пользовательскую иконку. */

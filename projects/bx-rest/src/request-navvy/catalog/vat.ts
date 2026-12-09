@@ -13,7 +13,7 @@ import type { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $get, $getFieldsExact, $list, $update, $vat } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogVat  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет ставку НДС

@@ -6,7 +6,7 @@ import {
 
 /** Проверка доступности возможностей портала (`feature.*`). */
 export class BXRestNavvyFeature {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Проверяет доступность указанной возможности на текущем портале.

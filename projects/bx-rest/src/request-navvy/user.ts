@@ -39,7 +39,7 @@ export class BXRestNavvyUser {
   public readonly userField = new BXRestNavvyUserUserfield()
   /** Персональные настройки текущего пользователя для приложения. */
   public readonly option = new BXRestNavvyUserOption()
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /** Invites an intranet or extranet user. Requires user invitation rights */
   add(param: iBXRestParamUserAdd) {

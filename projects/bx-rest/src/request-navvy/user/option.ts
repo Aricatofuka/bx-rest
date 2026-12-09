@@ -7,7 +7,7 @@ import {
 
 /** Персональные настройки текущего пользователя (`user.option.*`). */
 export class BXRestNavvyUserOption {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Сохраняет или обновляет настройки текущего пользователя для приложения.

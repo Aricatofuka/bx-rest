@@ -14,7 +14,7 @@ import { BXRestNavvyImDialogRead } from './dialog/read'
 
 export class BXRestNavvyImDialog {
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Участники диалога (`im.dialog.users.*`).

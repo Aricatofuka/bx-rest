@@ -15,7 +15,7 @@ import { BXRestNavvyCatalogDocumentElement } from './document/element'
 import { BXRestNavvyCatalogDocumentMode } from './document/mode'
 
 export class BXRestNavvyCatalogDocument  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Товарные позиции документа учёта (`catalog.document.element.*`).

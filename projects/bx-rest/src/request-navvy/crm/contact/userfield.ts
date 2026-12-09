@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $add, $contact, $crm, $delete, $get, $list, $update, $userfield } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmContactUserField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт пользовательское поле для контактов

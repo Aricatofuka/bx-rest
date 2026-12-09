@@ -6,7 +6,7 @@ import type {
 import { $delete, $imconnector, $messages } from '../../consts/part-name-methods'
 
 export class BXRestNavvyImConnectorDelete  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Удаляет отправленные сообщения

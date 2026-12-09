@@ -4,7 +4,7 @@ import { $access, $get, $task, $tasks } from '../../../consts/part-name-methods'
 import { BXRestNavvyTasksTaskAccessField } from './access/field'
 
 export class BXRestNavvyTasksTaskAccess  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля прав доступа к задаче (`tasks.task.access.field.*`).

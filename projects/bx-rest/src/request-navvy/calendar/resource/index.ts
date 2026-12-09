@@ -5,7 +5,7 @@ import { BXRestNavvyCalendarResourceBooking } from './booking'
 
 /** Calendar resources (`calendar.resource.*`). */
 export class BXRestNavvyCalendarResource {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$calendar, $resource, $add],
     update: [$calendar, $resource, $update],

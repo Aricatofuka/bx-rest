@@ -3,7 +3,7 @@ import { iBXRestParamTasksTaskId, iBXRestTasksObject } from '../../../typificati
 import { $history, $list, $task, $tasks } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTaskHistory  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает историю задачи

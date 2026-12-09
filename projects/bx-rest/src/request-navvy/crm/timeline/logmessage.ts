@@ -19,7 +19,7 @@ import {
 
 /** Лог-записи приложения в таймлайне (`crm.timeline.logmessage.*`). */
 export class BXRestNavvyCrmTimelineLogMessage {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Добавляет лог-запись приложения. */

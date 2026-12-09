@@ -8,7 +8,7 @@ import type {
 import { $ai, $engine, $list, $register, $unregister } from '../../consts/part-name-methods'
 
 export class BXRestNavvyAiEngine {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список зарегистрированных AI-сервисов

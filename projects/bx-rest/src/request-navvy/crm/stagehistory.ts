@@ -6,7 +6,7 @@ import {
 import { $crm, $list, $stagehistory } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCrmStageHistory {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает историю движения элемента по стадиям

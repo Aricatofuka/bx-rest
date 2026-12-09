@@ -103,15 +103,16 @@ afterEach(() => {
 })
 
 describe('new BXRestNavvy(settings)', () => {
-  it('every method and every HTTP object of a client is bound to its settings (full sweep)', () => {
+  it('all sections share one Navvy and all requests use the client settings (full sweep)', () => {
     const own = settingsFor('https://portal-a.test', () => 'A')
     const client = new BXRestNavvy(own)
     new BXRestNavvy() // соседний глобальный клиент ничего не должен перепутать
 
     const SKIP = new Set(['constructor', 'url'])
     const seen = new Set<object>()
+    const navvies = new Set<Navvy>()
     const wrong: string[] = []
-    let queries = 0, httpObjects = 0, navvies = 0
+    let queries = 0, httpObjects = 0, navvyFields = 0
 
     const walk = (obj: any, path: string) => {
       if (seen.has(obj)) return
@@ -131,7 +132,8 @@ describe('new BXRestNavvy(settings)', () => {
           continue
         }
         if (val instanceof Navvy) {
-          navvies++
+          navvyFields++
+          navvies.add(val)
           if (navvySettingsOf(val) !== own) wrong.push(`${where} (Navvy)`)
           continue
         }
@@ -151,7 +153,8 @@ describe('new BXRestNavvy(settings)', () => {
     walk(client, 'client')
 
     expect(queries).toBeGreaterThan(1400)
-    expect(navvies).toBeGreaterThan(100)
+    expect(navvyFields).toBeGreaterThan(100)
+    expect(navvies.size).toBe(1)
     expect(httpObjects).toBeGreaterThan(0)
     expect(wrong).toEqual([])
     expect(currentContext()).toBe(globalContext)

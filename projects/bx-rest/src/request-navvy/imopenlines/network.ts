@@ -4,7 +4,7 @@ import { $imopenlines, $join, $network } from '../../consts/part-name-methods'
 import { BXRestNavvyImOpenLinesNetworkMessage } from './network/message'
 
 export class BXRestNavvyImOpenLinesNetwork  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Сообщения сети открытых линий (`imopenlines.network.message.*`).

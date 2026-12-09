@@ -13,7 +13,7 @@ import type { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $get, $getFieldsExact, $isOffers, $list, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogCatalog  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Регистрирует инфоблок как торговый каталог

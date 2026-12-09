@@ -10,7 +10,7 @@ import { BXRestMapImDialogMessages } from '../../../map/im/gialog/messages'
 
 export class BXRestNavvyImDialogMessages {
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список последних сообщений чата

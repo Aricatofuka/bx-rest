@@ -8,7 +8,7 @@ import { $chat, $crm, $get, $getLastId, $imopenlines } from '../../../consts/par
 import { BXRestNavvyImOpenLinesCrmChatUser } from './chat/user'
 
 export class BXRestNavvyImOpenLinesCrmChat  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Участники CRM-чата (`imopenlines.crm.chat.user.*`).

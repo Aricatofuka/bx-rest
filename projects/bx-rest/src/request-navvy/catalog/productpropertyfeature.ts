@@ -13,7 +13,7 @@ import type { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $get, $getAvailableFeaturesByProperty, $getFieldsExact, $list, $productPropertyFeature, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogProductPropertyFeature  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет параметр свойства товара

@@ -10,7 +10,7 @@ import type {
 import { $add, $delete, $documentgenerator, $get, $list, $region, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyDocumentGeneratorRegion  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет пользовательский регион

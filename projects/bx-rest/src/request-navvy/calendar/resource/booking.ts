@@ -4,7 +4,7 @@ import { iBXRestCalendarResourceBooking, iBXRestParamCalendarResourceBookingList
 
 /** Resource bookings (`calendar.resource.booking.*`). */
 export class BXRestNavvyCalendarResourceBooking {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     list: [$calendar, $resource, $booking, $list]
   }

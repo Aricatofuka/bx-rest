@@ -11,7 +11,7 @@ import type {
 import { $enable, $getList, $getRights, $isEnabled, $landing, $role, $setAccessCodes, $setRights } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingRole  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Включает модель прав доступа для приложения

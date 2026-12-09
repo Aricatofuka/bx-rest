@@ -3,7 +3,7 @@ import { Navvy } from '../../../services/navvy'
 import { iBXRestParamListsFieldTypeGet } from '../../../typification/rest/lists'
 
 export class BXRestNavvyListsFieldType {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$lists, $field, $type, $get]
   }

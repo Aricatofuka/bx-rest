@@ -12,7 +12,7 @@ import { iBXRestParamImBotCommandList } from '../../../typification/rest/imbot'
 import { $Command, $answer, $imbot, $list, $register, $unregister, $update, $v2 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2Command  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отвечает на вызов слэш-команды

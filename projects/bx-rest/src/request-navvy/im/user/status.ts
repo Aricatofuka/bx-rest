@@ -4,7 +4,7 @@ import { $get, $im, $set, $status, $user } from '../../../consts/part-name-metho
 import { BXRestNavvyImUserStatusIdle } from './status/idle'
 
 export class BXRestNavvyImUserStatus {
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Автоматический статус «Отошёл» (`im.user.status.idle.*`).

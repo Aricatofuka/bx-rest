@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesOperatorAnotherFinish } from '../../../typi
 import { $another, $finish, $imopenlines, $operator } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesOperatorAnother  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Завершает диалог другого оператора

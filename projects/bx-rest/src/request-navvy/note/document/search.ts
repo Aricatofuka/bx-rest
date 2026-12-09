@@ -5,7 +5,7 @@ import { $document, $list, $note, $search } from '../../../consts/part-name-meth
 import { BXRestNavvyNoteDocumentSearchField } from './search/field'
 
 export class BXRestNavvyNoteDocumentSearch  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля результата поиска документов (`note.document.search.field.*`).

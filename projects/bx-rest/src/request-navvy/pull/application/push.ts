@@ -7,7 +7,7 @@ export class BXRestNavvyPullApplicationPush {
     add: [$pull, $application, $push, $add]
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Отправляет push-уведомление пользователям в мобильное приложение Bitrix24 от имени приложения.

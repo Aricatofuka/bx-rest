@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $activity, $add, $crm, $delete, $list, $type } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityType  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Регистрирует пользовательский тип дела с названием и иконкой

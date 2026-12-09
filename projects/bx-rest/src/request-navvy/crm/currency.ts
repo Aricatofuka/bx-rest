@@ -18,7 +18,7 @@ export * from './currency/base'
 
 /** Навигатор REST-методов валют CRM (`crm.currency.*`). */
 export class BXRestNavvyCrmCurrency {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $currency, $add],
     update: [$crm, $currency, $update],

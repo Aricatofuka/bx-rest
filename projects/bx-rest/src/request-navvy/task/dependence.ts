@@ -3,7 +3,7 @@ import { iBXRestParamTaskDependence } from '../../typification/rest/task'
 import { $add, $delete, $dependence, $task } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTaskDependence {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт зависимость одной задачи от другой

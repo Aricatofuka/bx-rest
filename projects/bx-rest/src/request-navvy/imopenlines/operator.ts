@@ -7,7 +7,7 @@ import { $answer, $finish, $imopenlines, $operator, $skip, $spam, $transfer } fr
 import { BXRestNavvyImOpenLinesOperatorAnother } from './operator/another'
 
 export class BXRestNavvyImOpenLinesOperator  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Завершение диалога другого оператора (`imopenlines.operator.another.*`).

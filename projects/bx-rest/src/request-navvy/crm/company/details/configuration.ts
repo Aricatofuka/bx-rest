@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../../typification/res
 import { $company, $configuration, $crm, $details, $forceCommonScopeForAll, $get, $reset, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmCompanyDetailsConfiguration {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Принудительно устанавливает общую карточку компаний для всех пользователей

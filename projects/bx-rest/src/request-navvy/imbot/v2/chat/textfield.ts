@@ -6,7 +6,7 @@ import type {
 import { $Chat, $enabled, $imbot, $textField, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2ChatTextField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Включает или отключает поле ввода текста в чате

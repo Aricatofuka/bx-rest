@@ -13,7 +13,7 @@ import { IM_LIST_NAV, offsetNav } from '../../services/navvy/sequential-navs'
 
 export class BXRestNavvyImRecent {
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   url = {
     get: [$im, $recent, $get],

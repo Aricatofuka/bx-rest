@@ -25,7 +25,7 @@ export class BXRestNavvyTasksTaskResult {
     deleteFromComment: [$tasks, $task, $result, $deleteFromComment],
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Удаляет комментарий из результата задачи

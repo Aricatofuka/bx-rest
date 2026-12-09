@@ -19,7 +19,7 @@ import { BXRestNavvyCrmItemPayment } from './item/payment'
 import { BXRestNavvyCrmItemProductRow } from './item/product/row'
 
 export class BXRestNavvyCrmItem {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /**
    * Доставки элемента CRM (`crm.item.delivery.*`).
    */

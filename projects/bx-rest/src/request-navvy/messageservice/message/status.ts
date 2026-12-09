@@ -3,7 +3,7 @@ import type { iBXRestParamMessageserviceMessageStatusUpdate } from '../../../typ
 import { $message, $messageservice, $status, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyMessageServiceMessageStatus {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Обновляет статус доставки сообщения

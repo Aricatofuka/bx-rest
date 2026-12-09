@@ -29,7 +29,7 @@ import type {
 import { $add, $addFolder, $bindingToGroup, $bindingToMenu, $delete, $fullExport, $getAdditionalFields, $getFolders, $getGroupBindings, $getList, $getMenuBindings, $getPreview, $getPublicUrl, $getRights, $landing, $markDelete, $markFolderDelete, $markFolderUndelete, $markUndelete, $publication, $publicationFolder, $setRights, $site, $unbindingFromGroup, $unbindingFromMenu, $unpublic, $unpublicFolder, $update, $updateFolder } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingSite  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет сайт

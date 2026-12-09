@@ -4,7 +4,7 @@ import { $add, $delete, $fields, $get, $tasks, $template, $update } from '../../
 import { BXRestNavvyTasksTemplateChecklist } from './template/checklist'
 
 export class BXRestNavvyTasksTemplate {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /**
    * Чек-листы шаблона задачи (`tasks.template.checklist.*`).
    */

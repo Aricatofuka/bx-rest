@@ -12,7 +12,7 @@ import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $basketProperties, $delete, $get, $getFieldsExact, $list, $sale, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleBasketProperties  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет свойство элемента корзины

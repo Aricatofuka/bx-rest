@@ -3,7 +3,7 @@ import { iBXRestCrmParams } from '../../../typification/rest/crm'
 import { $add, $crm, $delete, $trace, $tracking } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmTrackingTrace {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт трассировку сквозной аналитики (Sales Intelligence)

@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesMessageQuickSave } from '../../../typificat
 import { $imopenlines, $message, $quick, $save } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesMessageQuick  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Сохраняет сообщение как быстрый ответ

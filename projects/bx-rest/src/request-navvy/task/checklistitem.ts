@@ -10,7 +10,7 @@ import {
 import { $add, $checklistitem, $complete, $delete, $get, $getlist, $getmanifest, $isactionallowed, $moveafteritem, $renew, $task, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTaskChecklistItem {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет элемент чек-листа к задаче

@@ -12,7 +12,7 @@ import type { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $personType, $sale, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySalePersonType  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет тип плательщика

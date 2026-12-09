@@ -6,7 +6,7 @@ import type {
 import { $config, $get, $imopenlines, $list } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesConfigList  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список открытых линий

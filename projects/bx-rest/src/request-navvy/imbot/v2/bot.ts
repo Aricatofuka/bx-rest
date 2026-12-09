@@ -16,7 +16,7 @@ import { offsetNav } from '../../../services/navvy/sequential-navs'
 import { PAGE_SIZE } from '../../../consts/page-size'
 
 export class BXRestNavvyImBotV2Bot  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает информацию о боте

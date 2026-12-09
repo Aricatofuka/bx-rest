@@ -8,7 +8,7 @@ export class BXRestNavvyTaskPlanner {
     getList: [$task, $planner, $getlist]
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   
   /**
    * Возвращает список задач из «Плана на день»

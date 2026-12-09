@@ -10,7 +10,7 @@ import {
 
 /** Навигатор методов описания типов справочников CRM (`crm.status.entity.*`). */
 export class BXRestNavvyCrmStatusEntity {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     items: [$crm, $status, 'entity', 'items'],
     types: [$crm, $status, 'entity', 'types']

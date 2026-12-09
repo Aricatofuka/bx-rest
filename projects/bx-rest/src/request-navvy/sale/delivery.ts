@@ -14,7 +14,7 @@ import { BXRestNavvySaleDeliveryHandler } from './delivery/handler'
 import { BXRestNavvySaleDeliveryRequest } from './delivery/request'
 
 export class BXRestNavvySaleDelivery  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Настройки службы доставки (`sale.delivery.config.*`).

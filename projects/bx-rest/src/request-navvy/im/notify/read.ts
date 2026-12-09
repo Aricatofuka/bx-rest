@@ -3,7 +3,7 @@ import { iBXRestImObject, iBXRestParamImNotifyRead, iBXRestParamImNotifyReadList
 import { $all, $im, $list, $notify, $read } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImNotifyRead {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отмечает прочитанным уведомление

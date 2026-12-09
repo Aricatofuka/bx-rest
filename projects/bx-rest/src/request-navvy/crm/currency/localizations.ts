@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $crm, $currency, $delete, $fields, $get, $localizations, $set } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmCurrencyLocalizations {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Удаляет локализации валюты для указанных языков

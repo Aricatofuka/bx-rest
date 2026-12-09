@@ -160,7 +160,7 @@ export class BXRestNavvy {
       this.method = new BXRestNavvyMethod()
       this.access = new BXRestNavvyAccess()
       this.feature = new BXRestNavvyFeature()
-      this.Navvy = new Navvy()
+      this.Navvy = Navvy.forCurrentContext()
     } finally {
       restoreContext(previous)
     }

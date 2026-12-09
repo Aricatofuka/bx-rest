@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams, iBXRestParamCrmActivityCode } from 
 import { $activity, $add, $badge, $crm, $delete, $get, $list } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityBadge  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет значок дела

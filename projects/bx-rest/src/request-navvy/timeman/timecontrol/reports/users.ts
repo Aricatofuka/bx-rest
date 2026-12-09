@@ -3,7 +3,7 @@ import { iBXRestParamTimemanTimeControlReportsUsersGet, iBXRestTimemanObject } f
 import { $get, $reports, $timeMan, $timecontrol, $users } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyTimemanTimeControlReportsUsers {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список пользователей указанного подразделения

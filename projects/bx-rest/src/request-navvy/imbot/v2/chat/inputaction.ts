@@ -6,7 +6,7 @@ import type {
 import { $Chat, $imbot, $inputAction, $notify, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2ChatInputAction  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Показывает индикатор действия бота в чате

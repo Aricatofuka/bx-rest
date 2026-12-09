@@ -3,7 +3,7 @@ import { iBXRestTasksObject, iBXRestTasksParams } from '../../../typification/re
 import { $add, $addAttachmentByContent, $addAttachmentsFromDisk, $checklist, $complete, $delete, $get, $list, $moveAfter, $moveBefore, $removeAttachments, $renew, $tasks, $template, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTemplateChecklist {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет пункт чек-листа шаблона задачи

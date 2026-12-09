@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesCrmLeadCreate } from '../../../typification
 import { $create, $crm, $imopenlines, $lead } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesCrmLead  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт лид CRM по диалогу

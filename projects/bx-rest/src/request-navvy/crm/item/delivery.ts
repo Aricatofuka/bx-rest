@@ -7,7 +7,7 @@ import {
 import { $crm, $delivery, $get, $item, $list } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmItemDelivery {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает информацию о доставке по идентификатору

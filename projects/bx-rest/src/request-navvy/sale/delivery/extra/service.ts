@@ -9,7 +9,7 @@ import { iBXRestParamSaleDeliveryExtraServiceGet } from '../../../../typificatio
 import { $add, $delete, $delivery, $extra, $get, $sale, $service, $update } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvySaleDeliveryExtraService  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет дополнительную услугу службы доставки

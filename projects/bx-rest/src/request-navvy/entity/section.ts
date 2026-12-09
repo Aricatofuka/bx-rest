@@ -9,7 +9,7 @@ import { iBXRestParamEntitySectionGet } from '../../typification/rest/entity'
 import { $add, $delete, $entity, $get, $section, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyEntitySection  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет раздел хранилища

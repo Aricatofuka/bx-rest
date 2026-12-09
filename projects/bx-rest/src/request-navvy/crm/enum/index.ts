@@ -11,7 +11,7 @@ export * from './settings'
 
 /** Методы перечислений CRM (`crm.enum.*`). */
 export class BXRestNavvyCrmEnum {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     fields: [$crm, $enum, 'fields'],
     ownertype: [$crm, $enum, 'ownertype'],

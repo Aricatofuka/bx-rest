@@ -10,7 +10,7 @@ import type {
 import { $add, $delete, $externalLine, $get, $telephony, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTelephonyExternalLine  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Регистрирует внешнюю линию

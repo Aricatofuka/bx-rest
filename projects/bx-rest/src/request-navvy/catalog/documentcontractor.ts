@@ -10,7 +10,7 @@ import type { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $documentcontractor, $getFieldsExact, $list } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogDocumentContractor  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет поставщика в документ складского учёта

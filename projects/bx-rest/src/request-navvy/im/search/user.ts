@@ -4,7 +4,7 @@ import { $im, $list, $search, $user } from '../../../consts/part-name-methods'
 import { IM_SEARCH_NAV } from '../../../services/navvy/sequential-navs'
 
 export class BXRestNavvyImSearchUser {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Ищет пользователей. Результат — объект, где ключ — идентификатор пользователя.

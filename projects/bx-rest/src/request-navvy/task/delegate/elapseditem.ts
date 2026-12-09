@@ -6,7 +6,7 @@ import { PAGE_SIZE } from '../../../consts/page-size'
 
 export class BXRestNavvyDelegateElapsedItem {
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список записей о затраченном времени по задаче

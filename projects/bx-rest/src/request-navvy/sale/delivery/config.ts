@@ -7,7 +7,7 @@ import { iBXRestParamSaleDeliveryConfigGet } from '../../../typification/rest/sa
 import { $config, $delivery, $get, $sale, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySaleDeliveryConfig  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает настройки службы доставки

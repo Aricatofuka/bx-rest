@@ -10,7 +10,7 @@ import type {
 import { $add, $delete, $fields, $get, $list, $mailservice, $update } from '../consts/part-name-methods'
 
 export class BXRestNavvyMailService {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт почтовый сервис

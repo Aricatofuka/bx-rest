@@ -8,7 +8,7 @@ import { $api, $set, $socialnetwork } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySocialNetWorkApiContentView {
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отмечает переданные элементы контента (по XML ID) как просмотренные текущим пользователем

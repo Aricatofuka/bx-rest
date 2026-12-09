@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesNetworkMessageAdd } from '../../../typifica
 import { $add, $imopenlines, $message, $network } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesNetworkMessage  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отправляет сообщение пользователю от имени открытой линии

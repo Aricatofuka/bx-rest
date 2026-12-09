@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesMessageSessionStart } from '../../../typifi
 import { $imopenlines, $message, $session, $start } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesMessageSession  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Запускает новую сессию на основании сообщения

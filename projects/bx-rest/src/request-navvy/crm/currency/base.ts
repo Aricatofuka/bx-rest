@@ -4,7 +4,7 @@ import { iBXRestParamCrmCurrencyBaseSet } from '../../../typification/rest/crm'
 
 /** Методы управления базовой валютой (`crm.currency.base.*`). */
 export class BXRestNavvyCrmCurrencyBase {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$crm, $currency, 'base', $get],
     set: [$crm, $currency, 'base', $set]

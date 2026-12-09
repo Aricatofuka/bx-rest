@@ -9,7 +9,7 @@ import { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $catalog, $extra, $get, $getFieldsExact, $list } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogExtra  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает наценку по идентификатору

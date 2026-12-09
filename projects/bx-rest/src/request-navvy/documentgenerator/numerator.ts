@@ -12,7 +12,7 @@ import type { iBXRestPagination } from '../../typification/rest/base/api-paginat
 import { $add, $delete, $documentgenerator, $get, $list, $numerator, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyDocumentGeneratorNumerator  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет нумератор

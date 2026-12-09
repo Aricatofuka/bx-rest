@@ -44,7 +44,7 @@ export class BXRestNavvyTaskItemUserField {
     // delete: [$task, $item, $userfield, $delete]
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список пользовательских полей задачи

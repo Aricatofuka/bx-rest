@@ -12,7 +12,7 @@ import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $sale, $shipmentItem, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleShipmentItem  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет товарную позицию отгрузки

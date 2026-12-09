@@ -9,7 +9,7 @@ import { BXRestMapPullApplicationConfig } from '../../../map/pull/application/co
 
 export class BXRestNavvyPullApplicationConfig {
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает настройки подключения приложения к серверам Push & Pull: адреса сервера и каналы.

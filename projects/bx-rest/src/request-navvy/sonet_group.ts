@@ -12,7 +12,7 @@ import {
 } from '../typification/rest/sonet_group'
 
 export class BXRestNavvySonetGroup {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     create: [$sonet_group, $create],
     delete: [$sonet_group, $delete],

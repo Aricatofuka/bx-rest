@@ -5,7 +5,7 @@ import { iBXRestFieldItem, iBXRestParamListField, iBXRestParamListsFieldAdd, iBX
 import { BXRestNavvyListsFieldType } from './type'
 
 export default class BXRestNavvyListsField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$lists, $field, $add],
     delete: [$lists, $field, $delete],

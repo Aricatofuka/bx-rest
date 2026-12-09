@@ -34,7 +34,7 @@ export class BXRestNavvyDiskFolder {
     getExternalLink: [$disk, $folder, $getExternalLink],
     shareToUser: [$disk, $folder, $sharetouser]
   }
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает папку по идентификатору

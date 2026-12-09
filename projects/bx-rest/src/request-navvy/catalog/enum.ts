@@ -6,7 +6,7 @@ import type {
 import { $catalog, $enum, $getRoundTypes, $getStoreDocumentTypes } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogEnum  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает справочник типов округления цен

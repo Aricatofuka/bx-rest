@@ -3,7 +3,7 @@ import type { iBXRestVoximplantSipConnectorStatusResult } from '../../../typific
 import { $connector, $sip, $status, $voximplant } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantSipConnector  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает текущий статус SIP-коннектора

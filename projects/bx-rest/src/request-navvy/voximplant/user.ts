@@ -7,7 +7,7 @@ import type {
 import { $activatephone, $deactivatephone, $get, $user, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantUser  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Устанавливает сотруднику признак наличия SIP-аппарата

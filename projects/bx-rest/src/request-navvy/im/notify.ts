@@ -8,7 +8,7 @@ import { BXRestNavvyImNotifySchema } from './notify/schema'
 import { BXRestNavvyImNotifySystem } from './notify/system'
 
 export class BXRestNavvyImNotify {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /**
    * История уведомлений (`im.notify.history.*`).
    */

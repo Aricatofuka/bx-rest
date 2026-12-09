@@ -32,7 +32,7 @@ import { restV3PageNav } from '../../services/navvy/sequential-navs'
 import { MAIL_MESSAGE_MAX_PAGE_SIZE, MAIL_PAGE_SIZE } from '../../consts/page-size'
 
 export class BXRestNavvyMailMessage  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля письма (`mail.message.field.*`).

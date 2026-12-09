@@ -4,7 +4,7 @@ import { iBXRestImCounters } from '../../typification/rest/im'
 
 export class BXRestNavvyImCounters {
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает счётчики сообщений и уведомлений

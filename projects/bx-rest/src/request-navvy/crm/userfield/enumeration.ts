@@ -3,7 +3,7 @@ import { iBXRestCrmObject } from '../../../typification/rest/crm'
 import { $crm, $enumeration, $fields, $userfield } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmUserFieldEnumeration {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание полей для пользовательского поля типа enumeration

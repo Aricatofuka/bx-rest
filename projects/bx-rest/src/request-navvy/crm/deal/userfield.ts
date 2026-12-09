@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $add, $crm, $deal, $delete, $get, $list, $update, $userfield } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmDealUserField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт новое пользовательское поле для сделок

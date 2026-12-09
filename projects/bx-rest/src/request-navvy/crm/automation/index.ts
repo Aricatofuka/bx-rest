@@ -10,7 +10,7 @@ import {
 
 /** Методы автоматизации CRM (`crm.automation.*`). */
 export class BXRestNavvyCrmAutomation {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     trigger: [$crm, $automation, $trigger],
     triggerAdd: [$crm, $automation, $trigger, $add],

@@ -134,7 +134,7 @@ export class BXRestNavvyTasksTask {
    */
   public readonly history = new BXRestNavvyTasksTaskHistory()
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   add<CustomFields extends object = object>(param: iBXRestParamTaskAdd<CustomFields>) {
     return this.Navvy.simple<

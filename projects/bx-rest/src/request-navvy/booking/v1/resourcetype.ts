@@ -10,7 +10,7 @@ import type {
 import { $add, $booking, $delete, $get, $list, $resourcetype, $update, $v1 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyBookingV1ResourceType  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет новый тип ресурса

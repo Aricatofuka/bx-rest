@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $crm, $get, $lead, $productrows, $set } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmLeadProductRows {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает товары лида

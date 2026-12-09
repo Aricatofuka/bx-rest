@@ -8,7 +8,7 @@ import { iBXRestParamBookingV1ResourceSlotsList } from '../../../../typification
 import { $booking, $list, $resource, $set, $slots, $unset, $v1 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyBookingV1ResourceSlots  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает настройку слотов для ресурса

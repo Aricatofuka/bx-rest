@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $add, $crm, $deal, $delete, $expose, $fields, $get, $list, $recurring, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmDealRecurring {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт шаблон регулярной сделки

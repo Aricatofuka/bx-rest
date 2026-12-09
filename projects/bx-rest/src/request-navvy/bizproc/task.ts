@@ -15,7 +15,7 @@ import {
 
 /** Задания бизнес-процессов (`bizproc.task.*`). */
 export class BXRestNavvyBizProcTask {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Возвращает задания бизнес-процессов. */

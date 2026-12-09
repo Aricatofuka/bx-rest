@@ -3,7 +3,7 @@ import type { iBXRestImbotV2RevisionGetResult } from '../../../typification/rest
 import { $Revision, $get, $imbot, $v2 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2Revision  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает номера ревизий API и клиентских протоколов

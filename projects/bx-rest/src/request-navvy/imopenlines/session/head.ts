@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesSessionHeadVote } from '../../../typificati
 import { $head, $imopenlines, $session, $vote } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesSessionHead  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Сохраняет оценку руководителя по завершённой сессии

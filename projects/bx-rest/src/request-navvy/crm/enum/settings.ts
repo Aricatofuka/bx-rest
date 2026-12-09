@@ -4,7 +4,7 @@ import { iBXRestCrmEnumItem } from '../../../typification/rest/crm'
 
 /** Перечисления настроек CRM (`crm.enum.settings.*`). */
 export class BXRestNavvyCrmEnumSettings {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     mode: [$crm, 'enum', $settings, 'mode']
   }

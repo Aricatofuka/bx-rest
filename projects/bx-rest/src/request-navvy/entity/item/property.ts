@@ -9,7 +9,7 @@ import { iBXRestParamEntityItemPropertyGet } from '../../../typification/rest/en
 import { $add, $delete, $entity, $get, $item, $property, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyEntityItemProperty  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет дополнительное свойство элементов

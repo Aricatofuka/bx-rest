@@ -54,7 +54,7 @@ export class BXRestNavvyCrmCompany {
     fields: [$crm, $company, $fields]
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Создает новую компанию

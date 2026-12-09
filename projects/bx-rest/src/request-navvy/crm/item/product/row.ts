@@ -8,7 +8,7 @@ import {
 import { $add, $crm, $delete, $fields, $get, $getAvailableForPayment, $item, $list, $productrow, $set, $update } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmItemProductRow {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет товарную позицию

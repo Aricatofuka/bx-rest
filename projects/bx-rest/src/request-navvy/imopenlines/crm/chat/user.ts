@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesCrmChatUserAdd } from '../../../../typifica
 import { $add, $chat, $crm, $delete, $imopenlines, $user } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesCrmChatUser  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет пользователя в существующий CRM-чат

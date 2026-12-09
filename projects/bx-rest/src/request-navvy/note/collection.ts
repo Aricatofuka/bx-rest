@@ -14,7 +14,7 @@ import { restV3CursorNav } from '../../services/navvy/sequential-navs'
 import { NOTE_COLLECTION_MAX_PAGE_SIZE, PAGE_SIZE } from '../../consts/page-size'
 
 export class BXRestNavvyNoteCollection  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля базы знаний (`note.collection.field.*`).

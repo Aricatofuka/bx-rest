@@ -4,7 +4,7 @@ import { iBXRestCalendarSettings } from '../../typification/rest/calendar'
 
 /** Main calendar settings (`calendar.settings.*`). */
 export class BXRestNavvyCalendarSettings {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$calendar, $settings, $get]
   }

@@ -17,7 +17,7 @@ import {
 } from '../../typification/rest/disk'
 
 export class BXRestNavvyDiskFile {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     getFields: [$disk, $file, $getFields],
     get: [$disk, $file, $get],

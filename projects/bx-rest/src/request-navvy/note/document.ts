@@ -14,7 +14,7 @@ import { BXRestNavvyNoteDocumentSearch } from './document/search'
 import { BXRestNavvyNoteDocumentTree } from './document/tree'
 
 export class BXRestNavvyNoteDocument  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля документа базы знаний (`note.document.field.*`).

@@ -9,7 +9,7 @@ import { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $catalog, $get, $getFieldsExact, $list, $storeProduct } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogStoreProduct  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает остаток товара на складе

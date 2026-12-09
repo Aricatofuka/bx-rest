@@ -10,7 +10,7 @@ import type { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $getFieldsExact, $list, $priceTypeGroup } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogPriceTypeGroup  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Привязывает тип цены к группе покупателей

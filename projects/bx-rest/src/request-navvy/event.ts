@@ -17,7 +17,7 @@ import { BXRestNavvyEventOffline } from './event/offline'
 
 /** Регистрация обработчиков и работа с событиями Битрикс24. */
 export class BXRestNavvyEvent {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /** Очередь офлайн-событий. Для вызовов требуются права администратора. */
   public readonly offline = new BXRestNavvyEventOffline()

@@ -35,7 +35,7 @@ export class BXRestNavvyRestCalendarEvent {
     update: [$calendar, $event, $update],
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /** Добавляет событие в календарь */
   add(param: iBXRestCalendarEventAddParam) {

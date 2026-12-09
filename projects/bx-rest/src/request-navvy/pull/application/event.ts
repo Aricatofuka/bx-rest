@@ -7,7 +7,7 @@ export class BXRestNavvyPullApplicationEvent {
     add: [$pull, $application, $event, $add]
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Отправляет событие в канал приложения: в общий `shared` или, с `USER_ID`, в личные каналы

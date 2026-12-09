@@ -3,7 +3,7 @@ import { iBXRestTasksObject, iBXRestTasksParams } from '../../../../../typificat
 import { $chat, $field, $get, $list, $message, $task, $tasks } from '../../../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTaskChatMessageField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля сообщения чата задачи

@@ -8,7 +8,7 @@ import { iBXRestParamBookingV1BookingClientList } from '../../../../typification
 import { $booking, $client, $list, $set, $unset, $v1 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyBookingV1BookingClient  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список клиентов бронирования

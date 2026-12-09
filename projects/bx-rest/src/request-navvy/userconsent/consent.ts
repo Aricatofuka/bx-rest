@@ -3,7 +3,7 @@ import type { iBXRestParamUserconsentConsentAdd } from '../../typification/rest/
 import { $add, $consent, $userconsent } from '../../consts/part-name-methods'
 
 export class BXRestNavvyUserConsentConsent {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Сохраняет полученное согласие пользователя

@@ -11,7 +11,7 @@ import type { iBXRestParamCatalogProductImageList } from '../../typification/res
 import { $add, $catalog, $delete, $get, $getFieldsExact, $list, $productImage } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogProductImage  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет изображение товара

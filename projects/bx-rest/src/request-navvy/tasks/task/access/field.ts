@@ -3,7 +3,7 @@ import { iBXRestTasksObject, iBXRestTasksParams } from '../../../../typification
 import { $access, $field, $get, $list, $task, $tasks } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTaskAccessField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля прав доступа к задаче

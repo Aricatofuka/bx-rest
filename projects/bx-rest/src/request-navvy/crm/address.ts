@@ -18,7 +18,7 @@ import {
 
 /** Адреса CRM (`crm.address.*`). Адреса реквизитов отображаются в карточках компаний и контактов. */
 export class BXRestNavvyCrmAddress {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $address, $add],
     update: [$crm, $address, $update],

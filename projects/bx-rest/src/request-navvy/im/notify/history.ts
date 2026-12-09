@@ -3,7 +3,7 @@ import { iBXRestImObject, iBXRestParamImNotifyHistorySearch } from '../../../typ
 import { $history, $im, $notify, $search } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImNotifyHistory {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Выполняет поиск по истории уведомлений

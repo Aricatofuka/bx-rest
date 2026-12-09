@@ -9,7 +9,7 @@ import type {
 import { $getLandingRef, $getList, $getSiteRef, $landing, $setLandingRef, $setSiteRef, $template } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingTemplate  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает включаемые области для страницы

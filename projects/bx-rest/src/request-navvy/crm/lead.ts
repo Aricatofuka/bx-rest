@@ -59,7 +59,7 @@ export class BXRestNavvyCrmLead {
     fields: [$crm, $lead, $fields]
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Создает новый лид

@@ -14,7 +14,7 @@ import {
 import { $add, $catalog, $delete, $get, $getFieldsExact, $list, $section, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogSection  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет раздел каталога

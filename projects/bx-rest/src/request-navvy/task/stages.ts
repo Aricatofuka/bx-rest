@@ -39,7 +39,7 @@ export class BXRestNavvyTaskStages {
     update: [$task, $stages, $update]
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет стадии канбана или «Моего плана»

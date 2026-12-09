@@ -3,7 +3,7 @@ import type { iBXRestBookingV1ClienttypeListResult } from '../../../typification
 import { $booking, $clienttype, $list, $v1 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyBookingV1ClientType  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список типов клиентов

@@ -7,7 +7,7 @@ import {
 
 /** User availability (`calendar.accessibility.*`). */
 export class BXRestNavvyCalendarAccessibility {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$calendar, $accessibility, $get]
   }

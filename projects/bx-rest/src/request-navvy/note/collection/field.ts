@@ -12,7 +12,7 @@ import {
 import { $collection, $field, $get, $list, $note } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyNoteCollectionField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля базы знаний

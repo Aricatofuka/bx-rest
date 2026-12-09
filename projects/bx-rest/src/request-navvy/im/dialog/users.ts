@@ -10,7 +10,7 @@ import { IM_LIST_NAV } from '../../../services/navvy/sequential-navs'
 
 export class BXRestNavvyImDialogUsers {
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список участников чата

@@ -12,7 +12,7 @@ import type {
 import { $add, $delete, $get, $getFieldsExact, $list, $sale, $status, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleStatus  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет статус

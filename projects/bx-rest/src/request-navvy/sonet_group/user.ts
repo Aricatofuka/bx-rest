@@ -11,7 +11,7 @@ import {
 } from '../../typification/rest/sonet_group'
 
 export class BXRestNavvySonetGroupUser {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$sonet_group, $user, $add],
     delete: [$sonet_group, $user, $delete],

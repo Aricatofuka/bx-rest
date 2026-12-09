@@ -24,7 +24,7 @@ import {
 
 /** Настраиваемые поля шаблона реквизитов (`crm.requisite.preset.field.*`). */
 export class BXRestNavvyCrmRequisitePresetField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $requisite, $preset, $field, $add],
     update: [$crm, $requisite, $preset, $field, $update],

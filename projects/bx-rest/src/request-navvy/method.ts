@@ -6,7 +6,7 @@ import {
 
 /** Проверка существования и доступности REST-методов (`method.*`). */
 export class BXRestNavvyMethod {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Проверяет, существует ли метод на портале и доступен ли он приложению.

@@ -6,7 +6,7 @@ import {
 } from '../../../typification/rest/im'
 
 export class BXRestNavvyImChatUser {
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   url = {
     add: [$im, $chat, $user, $add],

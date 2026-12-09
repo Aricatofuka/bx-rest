@@ -4,7 +4,7 @@ import { $chat, $message, $send, $task, $tasks } from '../../../../consts/part-n
 import { BXRestNavvyTasksTaskChatMessageField } from './message/field'
 
 export class BXRestNavvyTasksTaskChatMessage  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля сообщения чата задачи (`tasks.task.chat.message.field.*`).

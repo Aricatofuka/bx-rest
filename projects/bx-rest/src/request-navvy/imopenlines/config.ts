@@ -11,7 +11,7 @@ import { BXRestNavvyImOpenLinesConfigList } from './config/list'
 import { BXRestNavvyImOpenLinesConfigPath } from './config/path'
 
 export class BXRestNavvyImOpenLinesConfig  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Список открытых линий (`imopenlines.config.list.*`).

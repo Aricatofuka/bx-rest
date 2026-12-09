@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams, iBXRestParamCrmEntityType } from '.
 import { $activity, $blocks, $crm, $delete, $get, $layout, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityLayoutBlocks  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Удаляет дополнительные блоки содержимого дела

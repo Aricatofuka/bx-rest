@@ -5,7 +5,7 @@ import { BXRestNavvyTimemanTimeControlReportsSettings } from './reports/settings
 import { BXRestNavvyTimemanTimeControlReportsUsers } from './reports/users'
 
 export class BXRestNavvyTimemanTimeControlReports {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /**
    * Настройки интерфейса отчётов контроля времени (`timeman.timecontrol.reports.settings.*`).
    */

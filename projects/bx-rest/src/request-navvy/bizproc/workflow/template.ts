@@ -18,7 +18,7 @@ import {
 
 /** Шаблоны бизнес-процессов (`bizproc.workflow.template.*`). */
 export class BXRestNavvyBizProcWorkflowTemplate {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Добавляет шаблон из файла `.bpt`. */

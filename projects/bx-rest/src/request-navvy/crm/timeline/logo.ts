@@ -17,7 +17,7 @@ import {
 
 /** Логотипы лог-записей (`crm.timeline.logo.*`). */
 export class BXRestNavvyCrmTimelineLogo {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Добавляет пользовательский логотип. */

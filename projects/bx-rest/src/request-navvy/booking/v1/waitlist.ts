@@ -14,7 +14,7 @@ import { BXRestNavvyBookingV1WaitlistClient } from './waitlist/client'
 import { BXRestNavvyBookingV1WaitlistExternalData } from './waitlist/externaldata'
 
 export class BXRestNavvyBookingV1Waitlist  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Клиенты записи в лист ожидания (`booking.v1.waitlist.client.*`).

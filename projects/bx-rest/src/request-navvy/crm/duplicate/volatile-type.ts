@@ -11,7 +11,7 @@ import {
 
 /** Настройка дополнительных полей поиска дубликатов (`crm.duplicate.volatileType.*`). */
 export class BXRestNavvyCrmDuplicateVolatileType {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     fields: [$crm, $duplicate, $volatileType, 'fields'],
     list: [$crm, $duplicate, $volatileType, $list],

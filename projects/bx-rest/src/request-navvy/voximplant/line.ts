@@ -4,7 +4,7 @@ import { $get, $line, $voximplant } from '../../consts/part-name-methods'
 import { BXRestNavvyVoxImplantLineOutgoing } from './line/outgoing'
 
 export class BXRestNavvyVoxImplantLine  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Исходящая линия по умолчанию (`voximplant.line.outgoing.*`).

@@ -17,7 +17,7 @@ import {
 
 /** Действия бизнес-процессов приложения (`bizproc.activity.*`). */
 export class BXRestNavvyBizProcActivity {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Регистрирует новое действие. */

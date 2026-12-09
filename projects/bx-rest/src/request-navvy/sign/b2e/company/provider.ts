@@ -6,7 +6,7 @@ import { isFullPage, offsetNav } from '../../../../services/navvy/sequential-nav
 import { SIGN_PROVIDER_MAX_PAGE_SIZE, SIGN_PROVIDER_PAGE_SIZE } from '../../../../consts/page-size'
 
 export class BXRestNavvySignB2ECompanyProvider  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список провайдеров подписи компании

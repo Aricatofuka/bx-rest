@@ -13,7 +13,7 @@ import { BXRestNavvyEntityItem } from './item'
 import { BXRestNavvyEntitySection } from './section'
 
 export class BXRestNavvyEntity  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Элементы хранилища данных (`entity.item.*`).

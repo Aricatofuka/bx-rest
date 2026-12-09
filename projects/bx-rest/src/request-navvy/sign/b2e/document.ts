@@ -7,7 +7,7 @@ import { iBXRestParamSignB2EDocumentGet } from '../../../typification/rest/sign'
 import { $b2e, $document, $get, $send, $sign } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySignB2EDocument  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает информацию о документе и участниках подписания

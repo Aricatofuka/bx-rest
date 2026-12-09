@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $add, $crm, $delete, $get, $lead, $list, $update, $userfield } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmLeadUserField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт новое поле для лидов

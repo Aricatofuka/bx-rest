@@ -16,7 +16,7 @@ import {
 
 /** Связи записей таймлайна с элементами CRM (`crm.timeline.bindings.*`). */
 export class BXRestNavvyCrmTimelineBindings {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Добавляет связь записи таймлайна с элементом CRM. */

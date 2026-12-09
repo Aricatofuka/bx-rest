@@ -6,7 +6,7 @@ import type {
 import { $imconnector, $messages, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyImConnectorUpdate  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Изменяет отправленные сообщения

@@ -3,7 +3,7 @@ import { iBXRestParamTimemanTimeControlSettingsSet, iBXRestTimemanTimeControlSet
 import { $get, $set, $settings, $timeMan, $timecontrol } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTimemanTimeControlSettings {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает настройки инструмента контроля времени

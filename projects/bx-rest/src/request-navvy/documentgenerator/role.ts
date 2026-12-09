@@ -11,7 +11,7 @@ import type { iBXRestPagination } from '../../typification/rest/base/api-paginat
 import { $add, $delete, $documentgenerator, $fillaccesses, $get, $list, $role, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyDocumentGeneratorRole  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет роль и возвращает её данные вместе с правами

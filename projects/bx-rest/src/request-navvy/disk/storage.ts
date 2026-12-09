@@ -39,7 +39,7 @@ export class BXRestNavvyDiskStorage {
   }
 
   public operation = new BXRestNavvyOperationDiskStorage()
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание хранилища приложения

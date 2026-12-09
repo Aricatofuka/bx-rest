@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams, iBXRestParamCrmId } from '../../../
 import { $activity, $add, $configurable, $crm, $get, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityConfigurable  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет настраиваемое дело

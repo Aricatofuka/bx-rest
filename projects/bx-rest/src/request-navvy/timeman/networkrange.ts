@@ -3,7 +3,7 @@ import { iBXRestParamTimemanNetworkRangeCheck, iBXRestParamTimemanNetworkRangeSe
 import { $check, $get, $networkrange, $set, $timeMan } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTimemanNetworkRange {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     check: [$timeMan, $networkrange, $check],
     get: [$timeMan, $networkrange, $get],

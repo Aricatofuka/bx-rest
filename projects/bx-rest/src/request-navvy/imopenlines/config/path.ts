@@ -3,7 +3,7 @@ import type { iBXRestImopenlinesConfigPathGetResult } from '../../../typificatio
 import { $config, $get, $imopenlines, $path } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesConfigPath  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает ссылку на публичную страницу открытых линий портала

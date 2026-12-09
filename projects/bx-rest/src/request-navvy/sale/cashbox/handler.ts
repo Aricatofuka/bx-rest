@@ -9,7 +9,7 @@ import type { iBXRestPagination } from '../../../typification/rest/base/api-pagi
 import { $add, $cashbox, $delete, $handler, $list, $sale, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySaleCashboxHandler  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Регистрирует обработчик кассы

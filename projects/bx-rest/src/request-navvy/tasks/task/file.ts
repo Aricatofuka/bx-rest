@@ -4,7 +4,7 @@ import { $attach, $file, $task, $tasks } from '../../../consts/part-name-methods
 import { BXRestNavvyTasksTaskFileField } from './file/field'
 
 export class BXRestNavvyTasksTaskFile  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля файлов задачи (`tasks.task.file.field.*`).

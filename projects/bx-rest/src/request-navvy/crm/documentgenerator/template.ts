@@ -17,7 +17,7 @@ interface TemplateFieldsResult { templateFields?: Record<string, iBXRestCrmDocum
 
 /** Методы шаблонов генератора документов (`crm.documentgenerator.template.*`). */
 export class BXRestNavvyCrmDocumentGeneratorTemplate {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Добавляет новый шаблон документа. */

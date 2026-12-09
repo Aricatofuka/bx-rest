@@ -3,7 +3,7 @@ import { iBXRestParamTasksFlowCreate, iBXRestParamTasksFlowId, iBXRestParamTasks
 import { $Flow, $activate, $create, $delete, $flow, $get, $isExists, $pin, $tasks, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksFlowFlow {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Включает или выключает поток

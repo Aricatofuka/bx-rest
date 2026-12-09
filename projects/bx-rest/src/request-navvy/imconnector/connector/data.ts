@@ -3,7 +3,7 @@ import type { iBXRestParamImconnectorConnectorDataSet } from '../../../typificat
 import { $connector, $data, $imconnector, $set } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImConnectorConnectorData  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Изменяет настройки коннектора

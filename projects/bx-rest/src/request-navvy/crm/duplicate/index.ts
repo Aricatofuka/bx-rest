@@ -10,7 +10,7 @@ export * from './volatile-type'
 
 /** Поиск дубликатов и настройка полей поиска (`crm.duplicate.*`). */
 export class BXRestNavvyCrmDuplicate {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     findByComm: [$crm, $duplicate, $findbycomm]
   }

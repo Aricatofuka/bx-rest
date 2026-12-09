@@ -14,7 +14,7 @@ import {
 
 /** Participation status of the current user in a calendar event. */
 export class BXRestNavvyCalendarMeetingStatus {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$calendar, $meeting, $status, $get],
     set: [$calendar, $meeting, $status, $set]

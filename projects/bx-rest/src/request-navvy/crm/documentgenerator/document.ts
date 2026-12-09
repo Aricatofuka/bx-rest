@@ -19,7 +19,7 @@ interface DocumentFieldsResult { documentFields?: Record<string, iBXRestCrmDocum
 
 /** Методы документов генератора документов (`crm.documentgenerator.document.*`). */
 export class BXRestNavvyCrmDocumentGeneratorDocument {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Создаёт документ по шаблону. */

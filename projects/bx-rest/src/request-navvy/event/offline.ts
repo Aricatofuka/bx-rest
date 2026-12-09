@@ -18,7 +18,7 @@ import {
 
 /** Очередь офлайн-событий (`event.offline.*`). Доступна администраторам. */
 export class BXRestNavvyEventOffline {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Возвращает и удаляет либо резервирует первые записи очереди. */

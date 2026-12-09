@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $activity, $add, $crm, $todo, $update, $updateColor, $updateDeadline, $updateDescription, $updateResponsibleUser } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityTodo  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт универсальное дело с расширенными настройками

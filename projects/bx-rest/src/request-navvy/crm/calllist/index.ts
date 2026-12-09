@@ -26,7 +26,7 @@ export * from './items'
 
 /** Навигатор REST-методов списков обзвона (`crm.calllist.*`). */
 export class BXRestNavvyCrmCallList {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $calllist, $add],
     get: [$crm, $calllist, $get],

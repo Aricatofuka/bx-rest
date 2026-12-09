@@ -64,7 +64,7 @@ export class BXRestNavvyCrmDeal {
     fields: [$crm, $deal, $fields]
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Создает новую сделку

@@ -23,7 +23,7 @@ interface NumeratorListResult { numerators?: iBXRestCrmDocumentGeneratorNumerato
 
 /** Методы нумераторов генератора документов (`crm.documentgenerator.numerator.*`). */
 export class BXRestNavvyCrmDocumentGeneratorNumerator {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Добавляет новый нумератор. */

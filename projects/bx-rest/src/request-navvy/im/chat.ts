@@ -34,7 +34,7 @@ export class BXRestNavvyImChat {
     mute: [$im, $chat, $mute],
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
   /**
    * Участники чата (`im.chat.user.*`).
    */

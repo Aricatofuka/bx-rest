@@ -9,7 +9,7 @@ import { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $catalog, $get, $getFieldsExact, $list, $ratio } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogRatio  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает коэффициент единицы измерения по идентификатору

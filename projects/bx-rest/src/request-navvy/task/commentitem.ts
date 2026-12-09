@@ -23,7 +23,7 @@ export class BXRestNavvyTaskCommentItem {
     delete: [$task, $commentitem, $delete],
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт новый комментарий к задаче

@@ -3,7 +3,7 @@ import { iBXRestParamTimemanRecordFieldGet, iBXRestParamTimemanRecordFieldList, 
 import { $field, $get, $list, $record, $timeMan } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTimemanRecordField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля записи о рабочем времени

@@ -27,6 +27,15 @@ export * from './navvy/res-all-event'
 
 export class Navvy {
 
+  /**
+   * Общая фабрика запросов для разделов, создаваемых в текущем контексте.
+   * @internal
+   */
+  static forCurrentContext(): Navvy {
+    const ctx = currentContext()
+    return ctx.navvy ??= new Navvy()
+  }
+
   // Контекст, в котором создан Navvy. Запросы создаются позже, при вызове
   // метода, поэтому их HTTP-объекты получают этот контекст явно, а не текущий.
   private readonly ctx: BXRestContext

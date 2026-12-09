@@ -13,7 +13,7 @@ import { $add, $delete, $get, $sip, $status, $update, $voximplant } from '../../
 import { BXRestNavvyVoxImplantSipConnector } from './sip/connector'
 
 export class BXRestNavvyVoxImplantSip  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Статус SIP-коннектора (`voximplant.sip.connector.*`).

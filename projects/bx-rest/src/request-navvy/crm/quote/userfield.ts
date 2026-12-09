@@ -13,7 +13,7 @@ import { BXRestMapCrmQuoteUserField } from '../../../map/crm'
 
 /** Методы пользовательских полей коммерческих предложений. */
 export class BXRestNavvyCrmQuoteUserField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $quote, $userfield, $add],
     update: [$crm, $quote, $userfield, $update],

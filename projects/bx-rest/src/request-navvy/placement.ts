@@ -10,7 +10,7 @@ import type {
 import { $bind, $get, $list, $placement, $unbind } from '../consts/part-name-methods'
 
 export class BXRestNavvyPlacement {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Регистрирует обработчик виджета в указанной точке встраивания

@@ -5,7 +5,7 @@ import { iBXRestParamBlogPostGet, iBXRestParamLogBlogPostAdd, iBXRestParamLogBlo
 import { BXRestNavvyLogBlogPostGetUsers } from './getusers'
 
 export class BXRestNavvyLogBlogPost {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$log, $blogpost, $add],
     get: [$log, $blogpost, $get],

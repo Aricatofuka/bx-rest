@@ -12,7 +12,7 @@ import {
 import { $document, $field, $get, $list, $note, $tree } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyNoteDocumentTreeField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля дерева документов

@@ -17,7 +17,7 @@ import { BXRestNavvyImConnectorSend } from './send'
 import { BXRestNavvyImConnectorUpdate } from './update'
 
 export class BXRestNavvyImConnector  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Название чата коннектора (`imconnector.chat.*`).

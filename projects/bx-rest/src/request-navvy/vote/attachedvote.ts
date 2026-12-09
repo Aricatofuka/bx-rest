@@ -18,7 +18,7 @@ import { iBXRestParamVoteAttachedVoteGet } from '../../typification/rest/vote/at
 import { $AttachedVote, $download, $get, $getAnswerVoted, $getMany, $getWithVoted, $recall, $resume, $stop, $vote } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoteAttachedVote {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Скачивает отчёт по голосованию

@@ -13,7 +13,7 @@ import {
 } from '../../../typification/rest/socialnetwork'
 
 export class BXRestNavvySocialNetworkApiWorkgroup {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$socialnetwork, $api, $workgroup, $get],
     list: [$socialnetwork, $api, $workgroup, $list]

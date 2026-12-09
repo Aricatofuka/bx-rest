@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesBotSessionMessageSend } from '../../../../t
 import { $bot, $imopenlines, $message, $send, $session } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesBotSessionMessage  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отправляет автоматическое сообщение в диалог

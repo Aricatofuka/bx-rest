@@ -6,7 +6,7 @@ import type {
 import { $chat, $imconnector, $name, $set } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImConnectorChatName  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Устанавливает новое имя чата коннектора

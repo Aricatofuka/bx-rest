@@ -6,7 +6,7 @@ import type {
 import { $Chat, $add, $delete, $imbot, $manager, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2ChatManager  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет менеджеров чата

@@ -11,7 +11,7 @@ import type {
 import { $add, $deleteByFilter, $getFieldsExact, $getListLangs, $list, $sale, $statusLang } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleStatusLang  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет локализацию статуса

@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../../typification/res
 import { $contact, $crm, $deal, $delete, $get, $items, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmDealContactItems {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Убирает из сделки все контакты

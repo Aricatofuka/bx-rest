@@ -4,7 +4,7 @@ import { $get, $im, $list, $user } from '../../../consts/part-name-methods'
 import { BXRestMapImUserList } from '../../../map/im/user/list'
 
 export class BXRestNavvyImUserList {
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /** Получить данные о пользователях */
   get(param: iBXRestImUserListGetParam) {

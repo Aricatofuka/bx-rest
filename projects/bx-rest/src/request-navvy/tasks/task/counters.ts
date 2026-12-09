@@ -3,7 +3,7 @@ import { iBXRestTasksObject, iBXRestTasksParams } from '../../../typification/re
 import { $counters, $get, $task, $tasks } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTaskCounters  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает счётчики задач пользователя

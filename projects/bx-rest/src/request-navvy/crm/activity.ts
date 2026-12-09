@@ -11,7 +11,7 @@ import { BXRestNavvyCrmActivityTodo } from './activity/todo'
 import { BXRestNavvyCrmActivityType } from './activity/type'
 
 export class BXRestNavvyCrmActivity  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Значки дел (`crm.activity.badge.*`).

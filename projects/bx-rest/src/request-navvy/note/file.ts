@@ -8,7 +8,7 @@ import { $add, $file, $get, $note } from '../../consts/part-name-methods'
 import { BXRestNavvyNoteFileField } from './file/field'
 
 export class BXRestNavvyNoteFile  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля файла документа (`note.file.field.*`).

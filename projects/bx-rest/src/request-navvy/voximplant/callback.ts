@@ -6,7 +6,7 @@ import type {
 import { $callback, $start, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantCallback  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Запускает обратный звонок

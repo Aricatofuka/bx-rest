@@ -1,3 +1,4 @@
+import type { Navvy } from './navvy'
 import { BXRestSettings } from '../settings'
 import { iBXRestSettings } from '../typification/settings'
 import type { AxiosInstance } from 'axios'
@@ -11,6 +12,9 @@ import type { AxiosInstance } from 'axios'
  * идут с его настройками, а не с глобальными. Внутренняя деталь библиотеки.
  */
 export class BXRestContext {
+  /** Фабрика запросов, общая для всех разделов в этом контексте. */
+  navvy: Navvy | undefined
+
   /** Идущее сейчас продление авторизации, его ждут все упавшие запросы клиента. */
   pendingRefresh: Promise<void> | undefined
   /** Сколько продлений уже завершилось успешно. */

@@ -7,7 +7,7 @@ import type {
 import { $delete, $delivery, $request, $sale, $sendMessage, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySaleDeliveryRequest  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Удаляет запрос на расчёт доставки

@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../typification/rest/crm'
 import { $add, $crm, $deletebyfilter, $getFieldsExact, $list, $orderentity } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCrmOrderEntity {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт привязку заказа к объекту CRM

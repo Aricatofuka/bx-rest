@@ -17,7 +17,7 @@ export * from './status/entity'
 
 /** Навигатор REST-методов справочников CRM (`crm.status.*`). */
 export class BXRestNavvyCrmStatus {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $status, $add],
     update: [$crm, $status, $update],

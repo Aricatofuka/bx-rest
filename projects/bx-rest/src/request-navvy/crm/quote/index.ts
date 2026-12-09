@@ -17,7 +17,7 @@ export * from './userfield'
 
 /** Навигатор REST-методов коммерческих предложений Bitrix24. */
 export class BXRestNavvyCrmQuote {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $quote, $add],
     update: [$crm, $quote, $update],

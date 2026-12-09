@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../../typification/res
 import { $contact, $crm, $delete, $get, $items, $lead, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmLeadContactItems {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Удаляет список контактов у лида

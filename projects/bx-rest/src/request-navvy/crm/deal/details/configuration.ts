@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../../typification/res
 import { $configuration, $crm, $deal, $details, $forceCommonScopeForAll, $get, $reset, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmDealDetailsConfiguration {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Принудительно устанавливает общую карточку сделки для всех пользователей

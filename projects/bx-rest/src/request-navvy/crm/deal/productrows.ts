@@ -7,7 +7,7 @@ import {
 import { $crm, $deal, $get, $productrows, $set } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmDealProductRows {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает товарные позиции сделки

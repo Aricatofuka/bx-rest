@@ -6,7 +6,7 @@ import type {
 import { $imopenlines, $mode, $pin, $pinAll, $session, $silent, $unpinAll } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesSessionMode  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Закрепляет или открепляет выбранный диалог

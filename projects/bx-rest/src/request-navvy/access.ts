@@ -6,7 +6,7 @@ import {
 
 /** Получение сведений о кодах доступа (`access.*`). */
 export class BXRestNavvyAccess {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает человекочитаемые названия переданных кодов доступа.

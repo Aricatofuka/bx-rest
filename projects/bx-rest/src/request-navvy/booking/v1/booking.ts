@@ -13,7 +13,7 @@ import { BXRestNavvyBookingV1BookingClient } from './booking/client'
 import { BXRestNavvyBookingV1BookingExternalData } from './booking/externaldata'
 
 export class BXRestNavvyBookingV1Booking  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Клиенты бронирования (`booking.v1.booking.client.*`).

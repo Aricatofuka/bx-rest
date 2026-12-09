@@ -6,7 +6,7 @@ import type {
 import { $Event, $get, $im, $subscribe, $unsubscribe, $v2 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImV2Event  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает накопленные события в режиме polling

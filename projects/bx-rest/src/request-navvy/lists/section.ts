@@ -16,7 +16,7 @@ import {
 } from '../../typification/rest/lists'
 
 export class BXRestNavvyListsSection {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$lists, $section, $add],
     delete: [$lists, $section, $delete],

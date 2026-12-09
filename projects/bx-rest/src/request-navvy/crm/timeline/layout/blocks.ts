@@ -17,7 +17,7 @@ import {
 
 /** Дополнительные контентные блоки записи таймлайна (`crm.timeline.layout.blocks.*`). */
 export class BXRestNavvyCrmTimelineLayoutBlocks {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Устанавливает полный набор блоков текущего приложения. */

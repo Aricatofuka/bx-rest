@@ -6,7 +6,7 @@ import type {
 import { $get, $history, $imopenlines, $session } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesSessionHistory  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает историю сообщений и данные сессии

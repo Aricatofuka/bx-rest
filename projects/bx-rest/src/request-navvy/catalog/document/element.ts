@@ -11,7 +11,7 @@ import type { iBXRestParamCatalogGet } from '../../../typification/rest/catalog'
 import { $add, $catalog, $delete, $document, $element, $getFieldsExact, $list, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogDocumentElement  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет товарную позицию в документ складского учёта

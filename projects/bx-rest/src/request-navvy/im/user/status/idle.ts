@@ -3,7 +3,7 @@ import { $end, $idle, $im, $start, $status, $user } from '../../../../consts/par
 import { iBXRestImUserStatusIdleStartParam } from '../../../../typification/rest/im'
 
 export class BXRestNavvyImUserStatusIdle {
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Устанавливает автоматический статус «Отошёл»

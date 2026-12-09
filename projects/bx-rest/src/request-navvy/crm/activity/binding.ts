@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams, iBXRestParamCrmActivityId } from '.
 import { $activity, $add, $binding, $crm, $delete, $list, $move } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityBinding  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Привязывает дело к элементу CRM

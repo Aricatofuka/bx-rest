@@ -20,7 +20,7 @@ import {
 
 /** Пользовательские поля реквизитов (`crm.requisite.userfield.*`). */
 export class BXRestNavvyCrmRequisiteUserField {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $requisite, $userfield, $add],
     update: [$crm, $requisite, $userfield, $update],

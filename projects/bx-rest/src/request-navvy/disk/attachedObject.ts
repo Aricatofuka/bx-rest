@@ -5,7 +5,7 @@ import { $disk, $get } from '../../consts/part-name-methods'
 
 export class BXRestNavvyDiskAttachedObject {
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает информацию о прикреплённом файле

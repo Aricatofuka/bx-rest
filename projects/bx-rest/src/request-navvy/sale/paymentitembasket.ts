@@ -11,7 +11,7 @@ import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $paymentItemBasket, $sale, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySalePaymentItemBasket  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Привязывает элемент корзины к оплате

@@ -6,7 +6,7 @@ import {
 import { $crm, $fields, $settings, $userfield } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmUserFieldSettings {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание полей настроек для указанного типа пользовательского поля

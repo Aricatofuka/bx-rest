@@ -8,7 +8,7 @@ import { iBXRestParamEventLogFieldGet } from '../../typification/rest/eventlog'
 import { $eventlog, $field, $get, $list, $main } from '../../consts/part-name-methods'
 
 export class BXRestNavvyEventLogField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля записи журнала событий по имени

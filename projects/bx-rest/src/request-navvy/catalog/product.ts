@@ -19,7 +19,7 @@ import { BXRestNavvyCatalogProductService } from './product/service'
 import { BXRestNavvyCatalogProductSku } from './product/sku'
 
 export class BXRestNavvyCatalogProduct  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Товары-вариации, торговые предложения (`catalog.product.offer.*`).

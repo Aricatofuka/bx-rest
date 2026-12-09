@@ -10,7 +10,7 @@ import { $add, $delete, $entity, $get, $item, $update } from '../../consts/part-
 import { BXRestNavvyEntityItemProperty } from './item/property'
 
 export class BXRestNavvyEntityItem  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Дополнительные свойства элементов хранилища (`entity.item.property.*`).

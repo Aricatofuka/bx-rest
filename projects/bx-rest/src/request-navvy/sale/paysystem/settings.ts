@@ -8,7 +8,7 @@ import { $get, $paysystem, $sale, $settings, $update } from '../../../consts/par
 import { BXRestNavvySalePaySystemSettingsPayment } from './settings/payment'
 
 export class BXRestNavvySalePaySystemSettings  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Настройки оплаты платёжной системы (`sale.paysystem.settings.payment.*`).

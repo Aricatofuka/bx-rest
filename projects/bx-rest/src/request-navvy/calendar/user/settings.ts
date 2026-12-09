@@ -5,7 +5,7 @@ import { iBXRestCalendarUserSettingsSetParam } from '../../../typification/rest/
 
 export class BXRestNavvyRestCalendarUserSettings {
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   private url = {
     /** получает пользовательские настройки календаря */

@@ -3,7 +3,7 @@ import type { iBXRestParamSaleCashboxCheckApply } from '../../../typification/re
 import { $apply, $cashbox, $check, $sale } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySaleCashboxCheck  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Формирует чек для кассы

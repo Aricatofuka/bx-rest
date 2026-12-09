@@ -7,7 +7,7 @@ import type {
 import { $getFieldsExact, $list, $sale, $tradeBinding } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleTradeBinding  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание полей привязки источника заказов

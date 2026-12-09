@@ -6,7 +6,7 @@ import { BXRestNavvyAppOption } from './app/option'
 /** Информация и общие настройки текущего приложения (`app.*`). */
 export class BXRestNavvyApp {
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   /** Общие настройки приложения. */
   public readonly option = new BXRestNavvyAppOption()
 

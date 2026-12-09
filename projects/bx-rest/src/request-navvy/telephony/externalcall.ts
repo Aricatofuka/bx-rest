@@ -13,7 +13,7 @@ import type {
 import { $attachRecord, $externalCall, $finish, $hide, $register, $searchCrmEntities, $show, $telephony } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTelephonyExternalCall  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Прикрепляет запись звонка

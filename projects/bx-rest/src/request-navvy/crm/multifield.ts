@@ -4,7 +4,7 @@ import { iBXRestCrmMultifieldFields } from '../../typification/rest/crm'
 
 /** Методы описания множественных полей CRM (`crm.multifield.*`). */
 export class BXRestNavvyCrmMultifield {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     fields: [$crm, $multifield, 'fields']
   }

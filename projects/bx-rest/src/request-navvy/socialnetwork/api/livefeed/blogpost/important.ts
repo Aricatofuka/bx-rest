@@ -12,7 +12,7 @@ export class BXRestNavvySocialNetWorkApiLiveFeedBlogPostImportant {
     vote: [$socialnetwork, $api, 'liveFeed', 'blogPost', 'important', 'vote']
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отмечает важное сообщение Ленты новостей как прочитанное текущим пользователем

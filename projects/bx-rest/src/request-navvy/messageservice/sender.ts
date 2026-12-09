@@ -8,7 +8,7 @@ import type {
 import { $add, $delete, $list, $messageservice, $sender, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyMessageServiceSender {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Регистрирует СМС-провайдер или провайдер сообщений

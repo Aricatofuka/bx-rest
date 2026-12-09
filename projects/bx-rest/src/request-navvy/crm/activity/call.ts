@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $activity, $call, $crm, $getTranscript } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityCall  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает готовую расшифровку звонка

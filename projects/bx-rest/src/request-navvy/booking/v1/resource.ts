@@ -12,7 +12,7 @@ import { $add, $booking, $delete, $get, $list, $resource, $update, $v1 } from '.
 import { BXRestNavvyBookingV1ResourceSlots } from './resource/slots'
 
 export class BXRestNavvyBookingV1Resource  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Слоты ресурса (`booking.v1.resource.slots.*`).

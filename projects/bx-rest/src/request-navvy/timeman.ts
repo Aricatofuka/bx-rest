@@ -57,7 +57,7 @@ export class BXRestNavvyTimeMan {
     pause: [$timeMan, $pause],
   }
 
-  protected Navvy = new Navvy()
+  protected Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает информацию о текущем рабочем дне пользователя

@@ -2,7 +2,7 @@ import { Navvy } from '../../../services/navvy'
 import { $catalog, $document, $mode, $status } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogDocumentMode  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает или устанавливает режим работы с документами складского учёта

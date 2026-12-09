@@ -6,7 +6,7 @@ import type {
 import { $Im, $Integration, $send, $vote } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyVoteIntegrationIm {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт и отправляет голосование в чат

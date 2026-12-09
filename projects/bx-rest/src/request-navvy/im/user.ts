@@ -6,7 +6,7 @@ import { BXRestNavvyImUserStatus } from './user/status'
 import { BXRestNavvyImUserList } from './user/list'
 
 export class BXRestNavvyImUser {
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Данные о списке пользователей (`im.user.list.*`).

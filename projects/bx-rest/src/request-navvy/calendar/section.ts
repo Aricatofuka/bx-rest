@@ -24,7 +24,7 @@ export class BXRestNavvyRestCalendarSection {
     update: [$calendar, $section, $update],
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание разделов, всегда весь список, паганации в методе нет да и не нужна

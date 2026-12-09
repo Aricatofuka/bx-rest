@@ -6,7 +6,7 @@ import type {
 import { $dialog, $get, $imopenlines } from '../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesDialog  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает данные диалога оператора

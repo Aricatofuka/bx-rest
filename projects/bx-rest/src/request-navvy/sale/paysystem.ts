@@ -12,7 +12,7 @@ import { BXRestNavvySalePaySystemPay } from './paysystem/pay'
 import { BXRestNavvySalePaySystemSettings } from './paysystem/settings'
 
 export class BXRestNavvySalePaySystem  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Обработчики платёжных систем (`sale.paysystem.handler.*`).

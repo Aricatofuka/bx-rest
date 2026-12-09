@@ -3,7 +3,7 @@ import { iBXRestImObject, iBXRestParamImDiskFileCommit, iBXRestParamImDiskFileDe
 import { $commit, $delete, $disk, $file, $im, $save } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImDiskFile {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет файл в чат (устаревший метод)

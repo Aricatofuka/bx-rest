@@ -3,7 +3,7 @@ import { Navvy } from '../../../services/navvy'
 import { iBXRestLogBlogCommentUserGetResult, iBXRestParamLogBlogCommentUserGet } from '../../../typification/rest/log'
 
 export class BXRestNavvyLogBlogCommentUser {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     get: [$log, $blogcomment, $user, $get]
   }

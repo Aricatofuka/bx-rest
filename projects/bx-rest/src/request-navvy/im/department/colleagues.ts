@@ -4,7 +4,7 @@ import { $colleagues, $department, $im, $list } from '../../../consts/part-name-
 import { IM_SEARCH_NAV } from '../../../services/navvy/sequential-navs'
 
 export class BXRestNavvyImDepartmentColleagues {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список коллег текущего пользователя

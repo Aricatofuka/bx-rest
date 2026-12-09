@@ -8,7 +8,7 @@ export class BXRestNavvyServer {
     time: [$server, $time]
   }
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает текущее время сервера как объект `Date`.

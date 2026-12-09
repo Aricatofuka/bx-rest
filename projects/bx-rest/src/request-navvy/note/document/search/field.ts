@@ -12,7 +12,7 @@ import {
 import { $document, $field, $get, $list, $note, $search } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyNoteDocumentSearchField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля результата поиска документов

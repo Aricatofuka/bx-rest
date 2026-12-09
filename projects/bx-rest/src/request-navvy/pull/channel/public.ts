@@ -11,7 +11,7 @@ export class BXRestNavvyPullChannelPublic {
     get: [$pull, $channel, $public, $get]
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает публичный канал Push & Pull (public_id и подпись) с ограниченным сроком действия для приёма событий без авторизации пользователя

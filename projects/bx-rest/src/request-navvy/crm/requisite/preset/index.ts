@@ -26,7 +26,7 @@ export * from './field'
 
 /** Шаблоны реквизитов (`crm.requisite.preset.*`). */
 export class BXRestNavvyCrmRequisitePreset {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     add: [$crm, $requisite, $preset, $add],
     update: [$crm, $requisite, $preset, $update],

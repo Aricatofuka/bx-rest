@@ -8,7 +8,7 @@ import { $listcontacts, $listemployees, $mail, $recipient } from '../../consts/p
 import { BXRestNavvyMailRecipientField } from './recipient/field'
 
 export class BXRestNavvyMailRecipient  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля получателя (`mail.recipient.field.*`).

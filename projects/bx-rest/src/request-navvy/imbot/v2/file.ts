@@ -8,7 +8,7 @@ import type {
 import { $File, $download, $imbot, $upload, $v2 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2File  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает ссылку для скачивания файла

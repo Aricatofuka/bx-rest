@@ -4,7 +4,7 @@ import { iBXRestParamImBotEventGet } from '../../../typification/rest/imbot'
 import { $Event, $get, $imbot, $v2 } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2Event  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает события бота в режиме polling

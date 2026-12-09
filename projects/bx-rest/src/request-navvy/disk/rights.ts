@@ -3,7 +3,7 @@ import { Navvy } from '../../services/navvy'
 import { iBXRestDiskAccessTask } from '../../typification/rest/disk'
 
 export class BXRestNavvyDiskRights {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     getTasks: [$disk, $rights, $getTasks]
   }

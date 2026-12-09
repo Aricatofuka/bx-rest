@@ -8,7 +8,7 @@ import { iBXRestParamBookingV1WaitlistClientList } from '../../../../typificatio
 import { $booking, $client, $list, $set, $unset, $v1, $waitlist } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyBookingV1WaitlistClient  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список клиентов записи в лист ожидания

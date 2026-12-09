@@ -3,7 +3,7 @@ import { iBXRestTasksObject, iBXRestTasksParams } from '../../../typification/re
 import { $add, $favorite, $remove, $task, $tasks } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTaskFavorite  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет задачу в избранное

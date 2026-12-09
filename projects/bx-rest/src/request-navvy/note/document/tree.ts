@@ -5,7 +5,7 @@ import { $document, $list, $note, $tree } from '../../../consts/part-name-method
 import { BXRestNavvyNoteDocumentTreeField } from './tree/field'
 
 export class BXRestNavvyNoteDocumentTree  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Поля дерева документов (`note.document.tree.field.*`).

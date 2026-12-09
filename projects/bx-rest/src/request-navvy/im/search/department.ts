@@ -4,7 +4,7 @@ import { $department, $im, $list, $search } from '../../../consts/part-name-meth
 import { IM_SEARCH_NAV } from '../../../services/navvy/sequential-navs'
 
 export class BXRestNavvyImSearchDepartment {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Ищет подразделения

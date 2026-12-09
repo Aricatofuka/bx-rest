@@ -12,7 +12,7 @@ import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $payment, $sale, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySalePayment  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет оплату

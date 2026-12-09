@@ -9,7 +9,7 @@ import type {
 import { $add, $delete, $delivery, $handler, $list, $sale, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvySaleDeliveryHandler  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Регистрирует обработчик службы доставки

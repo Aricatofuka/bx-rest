@@ -8,7 +8,7 @@ import { iBXRestParamMailFieldGet } from '../../../typification/rest/mail'
 import { $field, $get, $list, $mail, $message } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyMailMessageField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля письма

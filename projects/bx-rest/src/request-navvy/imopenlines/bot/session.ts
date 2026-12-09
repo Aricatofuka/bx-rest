@@ -8,7 +8,7 @@ import { $bot, $finish, $imopenlines, $operator, $session, $transfer } from '../
 import { BXRestNavvyImOpenLinesBotSessionMessage } from './session/message'
 
 export class BXRestNavvyImOpenLinesBotSession  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Автоматические сообщения чат-бота (`imopenlines.bot.session.message.*`).

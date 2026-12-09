@@ -11,7 +11,7 @@ import { iBXRestParamCatalogGet } from '../../typification/rest/catalog'
 import { $add, $catalog, $delete, $get, $getFieldsExact, $list, $roundingRule, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogRoundingRule  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет правило округления цен

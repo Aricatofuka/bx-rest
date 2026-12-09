@@ -3,7 +3,7 @@ import type { iBXRestVoximplantTtsVoicesGetResult } from '../../../typification/
 import { $get, $tts, $voices, $voximplant } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantTtsVoices  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список доступных голосов для синтеза речи

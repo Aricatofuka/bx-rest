@@ -3,7 +3,7 @@ import { iBXRestCrmObject, iBXRestCrmParams } from '../../../typification/rest/c
 import { $activity, $communication, $crm, $fields } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmActivityCommunication  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание полей коммуникации дела

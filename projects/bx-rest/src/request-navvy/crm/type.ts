@@ -12,7 +12,7 @@ import {
 import { $add, $crm, $delete, $fields, $get, $getByEntityTypeId, $list, $type, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCrmType {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Создаёт новый смарт-процесс

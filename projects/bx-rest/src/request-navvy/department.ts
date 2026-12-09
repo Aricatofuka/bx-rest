@@ -18,7 +18,7 @@ export class BXRestNavvyDepartment {
     add: [$department, $add],
     update: [$department, $update]
   }
-  protected Navvy = new Navvy()
+  protected Navvy = Navvy.forCurrentContext()
 
   /** Returns names and descriptions of the available department fields */
   fields() {

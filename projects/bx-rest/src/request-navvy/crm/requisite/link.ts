@@ -19,7 +19,7 @@ import {
 
 /** Связи реквизитов с объектами CRM (`crm.requisite.link.*`). */
 export class BXRestNavvyCrmRequisiteLink {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     register: [$crm, $requisite, $link, $register],
     get: [$crm, $requisite, $link, $get],

@@ -28,7 +28,7 @@ export class BXRestNavvyCrmAutomatedSolution {
     fields: [$crm, $automatedsolution, 'fields']
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Создает новое цифровое рабочее место

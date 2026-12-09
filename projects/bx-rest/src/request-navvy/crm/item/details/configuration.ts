@@ -7,7 +7,7 @@ import {
 import { $configuration, $crm, $details, $forceCommonScopeForAll, $get, $item, $reset, $set } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyCrmItemDetailsConfiguration {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Принудительно устанавливает общую карточку элемента для всех пользователей

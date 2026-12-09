@@ -4,7 +4,7 @@ import { $chat, $im, $list, $search } from '../../../consts/part-name-methods'
 import { IM_SEARCH_NAV } from '../../../services/navvy/sequential-navs'
 
 export class BXRestNavvyImSearchChat {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Ищет чаты по названию

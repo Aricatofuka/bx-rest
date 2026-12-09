@@ -3,7 +3,7 @@ import { iBXRestTasksObject, iBXRestTasksParams } from '../../../../typification
 import { $field, $file, $get, $list, $task, $tasks } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyTasksTaskFileField  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает описание поля файлов задачи

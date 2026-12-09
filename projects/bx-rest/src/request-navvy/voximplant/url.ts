@@ -3,7 +3,7 @@ import type { iBXRestVoximplantUrlGetResult } from '../../typification/rest/voxi
 import { $get, $url, $voximplant } from '../../consts/part-name-methods'
 
 export class BXRestNavvyVoxImplantUrl  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает ссылки для навигации по страницам телефонии

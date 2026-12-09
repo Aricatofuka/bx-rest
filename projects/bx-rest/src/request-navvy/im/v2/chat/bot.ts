@@ -3,7 +3,7 @@ import type { iBXRestParamImV2ChatBotSendContext } from '../../../../typificatio
 import { $Bot, $Chat, $im, $sendContext, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImV2ChatBot  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отправляет боту контекст сообщений чата

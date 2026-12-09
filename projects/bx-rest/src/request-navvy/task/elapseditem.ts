@@ -49,7 +49,7 @@ export class BXRestNavvyElapsedItem {
    */
   public readonly operation = new BXRestNavvyOperationElapsedItem(this)
 
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список записей о затраченном времени через делегирующий сервис

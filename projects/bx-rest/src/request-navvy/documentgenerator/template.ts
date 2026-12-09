@@ -11,7 +11,7 @@ import type {
 import { $add, $delete, $documentgenerator, $get, $getFields, $list, $template, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyDocumentGeneratorTemplate  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Загружает новый шаблон документа

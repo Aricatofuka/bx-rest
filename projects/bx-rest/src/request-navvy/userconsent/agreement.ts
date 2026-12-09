@@ -7,7 +7,7 @@ import type {
 import { $agreement, $list, $text, $userconsent } from '../../consts/part-name-methods'
 
 export class BXRestNavvyUserConsentAgreement {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список соглашений

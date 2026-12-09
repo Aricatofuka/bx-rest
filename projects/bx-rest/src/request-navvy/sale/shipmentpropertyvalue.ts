@@ -11,7 +11,7 @@ import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $delete, $get, $getFieldsExact, $list, $modify, $sale, $shipmentPropertyValue } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleShipmentPropertyValue  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Удаляет значение свойства отгрузки

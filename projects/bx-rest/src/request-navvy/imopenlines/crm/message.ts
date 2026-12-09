@@ -3,7 +3,7 @@ import type { iBXRestParamImopenlinesCrmMessageAdd } from '../../../typification
 import { $add, $crm, $imopenlines, $message } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImOpenLinesCrmMessage  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Отправляет сообщение в открытую линию

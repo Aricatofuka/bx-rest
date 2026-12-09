@@ -11,7 +11,7 @@ import type {
 import { $demos, $getList, $getPageList, $getSiteList, $landing, $register, $unregister } from '../../consts/part-name-methods'
 
 export class BXRestNavvyLandingDemos  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список зарегистрированных шаблонов

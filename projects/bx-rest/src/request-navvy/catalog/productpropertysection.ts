@@ -10,7 +10,7 @@ import { iBXRestParamCatalogProductPropertySectionGet } from '../../typification
 import { $catalog, $get, $list, $productPropertySection, $set } from '../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogProductPropertySection  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает секционные настройки свойства

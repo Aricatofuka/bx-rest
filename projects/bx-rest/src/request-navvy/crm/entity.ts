@@ -7,7 +7,7 @@ import {
 
 /** Операции над универсальными CRM-объектами (`crm.entity.*`). */
 export class BXRestNavvyCrmEntity {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
   private readonly url = {
     mergeBatch: [$crm, $entity, $mergeBatch]
   }

@@ -17,7 +17,7 @@ import {
 import { $add, $catalog, $delete, $download, $get, $getFieldsByFilter, $list, $product, $service, $update } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogProductService  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет услугу

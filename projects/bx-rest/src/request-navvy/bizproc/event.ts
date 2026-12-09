@@ -8,7 +8,7 @@ import { iBXRestParamBizprocEventSend } from '../../typification/rest/bizproc'
 
 /** События действий и роботов (`bizproc.event.*`). */
 export class BXRestNavvyBizProcEvent {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Возвращает выходные значения действию или роботу. */

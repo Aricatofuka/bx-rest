@@ -54,7 +54,7 @@ export class BXRestNavvyCrmContact {
     fields: [$crm, $contact, $fields]
   }
 
-  private Navvy = new Navvy()
+  private Navvy = Navvy.forCurrentContext()
 
   /**
    * Создает новый контакт

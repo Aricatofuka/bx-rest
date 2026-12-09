@@ -16,7 +16,7 @@ import { PAGE_SIZE } from '../../consts/page-size'
 import { BXRestNavvyBiConnectorDatasetFields } from './dataset/fields'
 
 export class BXRestNavvyBiConnectorDataset {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * @see https://apidocs.bitrix24.ru/api-reference/biconnector/dataset/biconnector-dataset-fields.html

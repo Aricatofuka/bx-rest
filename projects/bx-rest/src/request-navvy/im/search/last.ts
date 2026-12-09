@@ -3,7 +3,7 @@ import { iBXRestImObject, iBXRestParamImSearchLastDialog, iBXRestParamImSearchLa
 import { $add, $delete, $get, $im, $last, $search } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyImSearchLast {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет запрос в историю поиска

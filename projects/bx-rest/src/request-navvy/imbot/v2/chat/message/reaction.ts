@@ -7,7 +7,7 @@ import type {
 import { $Chat, $add, $delete, $imbot, $message, $reaction, $v2 } from '../../../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2ChatMessageReaction  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет реакцию на сообщение

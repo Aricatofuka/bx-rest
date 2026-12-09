@@ -9,7 +9,7 @@ import type {
 import { $Chat, $add, $delete, $imbot, $list, $user, $v2 } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvyImBotV2ChatUser  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет участников в чат

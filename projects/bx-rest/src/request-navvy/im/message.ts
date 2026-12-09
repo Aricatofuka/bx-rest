@@ -3,7 +3,7 @@ import { iBXRestParamImMessageAdd, iBXRestParamImMessageCommand, iBXRestParamImM
 import { $add, $command, $delete, $im, $like, $message, $share, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvyImMessage {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет сообщение в чат

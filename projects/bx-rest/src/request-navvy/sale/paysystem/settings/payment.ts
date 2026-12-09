@@ -4,7 +4,7 @@ import { iBXRestParamSalePaySystemSettingsPaymentGet } from '../../../../typific
 import { $get, $payment, $paysystem, $sale, $settings } from '../../../../consts/part-name-methods'
 
 export class BXRestNavvySalePaySystemSettingsPayment  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает настройки оплаты платёжной системы

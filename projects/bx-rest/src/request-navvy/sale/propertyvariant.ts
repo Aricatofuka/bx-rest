@@ -11,7 +11,7 @@ import { iBXRestParamSaleGet } from '../../typification/rest/sale'
 import { $add, $delete, $get, $getFieldsExact, $list, $propertyVariant, $sale, $update } from '../../consts/part-name-methods'
 
 export class BXRestNavvySalePropertyVariant  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет значение списочного свойства заказа

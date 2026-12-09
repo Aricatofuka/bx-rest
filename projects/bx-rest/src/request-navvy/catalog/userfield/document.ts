@@ -8,7 +8,7 @@ import { iBXRestParamCatalogUserFieldDocumentList } from '../../../typification/
 import { $catalog, $document, $list, $update, $userfield } from '../../../consts/part-name-methods'
 
 export class BXRestNavvyCatalogUserfieldDocument  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Возвращает список пользовательских полей документов складского учёта

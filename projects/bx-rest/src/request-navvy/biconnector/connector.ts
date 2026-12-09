@@ -15,7 +15,7 @@ import { pageNumberNav } from '../../services/navvy/sequential-navs'
 import { PAGE_SIZE } from '../../consts/page-size'
 
 export class BXRestNavvyBiConnectorConnector {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет новый коннектор

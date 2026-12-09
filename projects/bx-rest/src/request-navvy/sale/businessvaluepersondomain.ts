@@ -9,7 +9,7 @@ import type {
 import { $add, $businessValuePersonDomain, $deleteByFilter, $getFieldsExact, $list, $sale } from '../../consts/part-name-methods'
 
 export class BXRestNavvySaleBusinessValuePersonDomain  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет соответствие типа плательщика и типа пользовательского поля

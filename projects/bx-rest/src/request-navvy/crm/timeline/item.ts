@@ -10,7 +10,7 @@ import { iBXRestParamCrmTimelineItemPin } from '../../../typification/rest/crm'
 
 /** Действия над записями таймлайна (`crm.timeline.item.*`). */
 export class BXRestNavvyCrmTimelineItem {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   readonly url = {
     /** Закрепляет запись в таймлайне элемента CRM. */

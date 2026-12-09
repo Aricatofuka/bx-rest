@@ -6,7 +6,7 @@ import type {
 import { $attachTranscription, $call, $telephony } from '../../consts/part-name-methods'
 
 export class BXRestNavvyTelephonyCall  {
-  private readonly Navvy = new Navvy()
+  private readonly Navvy = Navvy.forCurrentContext()
 
   /**
    * Добавляет расшифровку записи к звонку
