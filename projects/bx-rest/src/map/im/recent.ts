@@ -27,31 +27,36 @@ export class BXRestMapImRecent {
   }
 
   static list(value: iBXRestImDialogRecentListHttp | undefined): iBXRestImDialogRecentList | undefined {
-    return (value)
-      ? {
-        ...value, ...{
-          items: value.items.map(i => ({
-            ...i, ...{
-              id: toNum(i.id),
-              date_update: toDate(i.date_update),
-              lines: (i.lines) ? {...i.lines, ...{date_create: toDate(i.lines.date_create)}} : undefined,
-              message: {...i.message, ...{date: toDate(i.message.date)}},
-              chat: (i.chat) ? {...i.chat, ...{date_create: toDate(i.chat.date_create)}} : undefined,
-              user: (i.user)
-                ? {
-                  ...i.user,
-                  ...{
-                    birthday: (i.user.birthday) ? toDate(i.user.birthday) : false,
-                    last_activity_date: (i.user.last_activity_date) ? toDate(i.user.last_activity_date) : undefined,
-                    mobile_last_date: (i.user.mobile_last_date) ? toDate(i.user.mobile_last_date) : false,
-                  }
-                }
-                : undefined,
-            }
-          }))
-        }
-      }
-      : undefined
+    if (!value) return undefined
+
+    return {
+      ...value,
+      items: value.items.map(item => ({
+        ...item,
+        id: typeof item.id === 'string' && item.id.startsWith('chat') ? item.id : toNum(item.id),
+        date_update: toDate(item.date_update),
+        lines: item.lines ? { ...item.lines, date_create: toDate(item.lines.date_create) } : undefined,
+        message: { ...item.message, date: toDate(item.message.date) },
+        chat: item.chat && 'date_create' in item.chat
+          ? { ...item.chat, date_create: toDate(item.chat.date_create) }
+          : item.chat,
+        user: item.user
+          ? {
+            ...item.user,
+            birthday: BXRestMapImRecent.mapBirthday(item.user.birthday),
+            last_activity_date: item.user.last_activity_date ? toDate(item.user.last_activity_date) : undefined,
+            mobile_last_date: item.user.mobile_last_date ? toDate(item.user.mobile_last_date) : false,
+          }
+          : undefined,
+      })),
+    }
+  }
+
+  private static mapBirthday(value?: string | false): Date | false {
+    if (!value) return false
+
+    // Портал отдаёт день и месяц без года. Високосный год позволяет сохранить 29 февраля.
+    return /^\d{2}-\d{2}$/.test(value) ? toDate(`${value}-2000`, 'dd-MM-yyyy') : toDate(value)
   }
 
   static isIBXRestImDialogRecentGetChatChatDataHttp(item: iBXRestImDialogRecentGetChatChatDataHttp | iBXRestImDialogRecentGetChatUserDataBase): item is iBXRestImDialogRecentGetChatChatDataHttp {

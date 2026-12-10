@@ -1,20 +1,24 @@
 import { iBXRestTimeManStatus, iBXRestTimeManStatusHttp } from '../typification/rest/timeman/status'
 
+function durationInSeconds(value?: string | null): number {
+  const parts = value?.split(':')
+  if (parts?.length !== 3) return 0
+
+  const [hours, minutes, seconds] = parts.map(Number)
+  return hours * 3600 + minutes * 60 + seconds
+}
+
 export class BXRestMapTimeMan {
   static status(status: iBXRestTimeManStatusHttp | undefined): iBXRestTimeManStatus | undefined {
     if (status) {
-      const duration = status.DURATION.split(':')
-      const time_leaks = status.TIME_LEAKS.split(':')
-      let res: iBXRestTimeManStatus= {
+      const res: iBXRestTimeManStatus = {
         STATUS: status.STATUS,
         TIME_START: (status.TIME_START) ? new Date(status.TIME_START) : undefined,
         TIME_FINISH: (status.TIME_FINISH) ? new Date(status.TIME_FINISH) : undefined,
-        DURATION: (duration.length && duration.length == 3)
-          ? Number(duration[0]) * 60 * 60 + Number(duration[1]) * 60 + Number(duration[2]) : 0,
-        TIME_LEAKS: (time_leaks.length && time_leaks.length == 3)
-          ? Number(time_leaks[0]) * 60 * 60 + Number(time_leaks[1]) * 60 + Number(time_leaks[2]) : 0,
+        DURATION: durationInSeconds(status.DURATION),
+        TIME_LEAKS: durationInSeconds(status.TIME_LEAKS),
         ACTIVE: status.ACTIVE,
-        IP_OPEN: status.IP_CLOSE,
+        IP_OPEN: status.IP_OPEN,
         IP_CLOSE: status.IP_CLOSE,
         LAT_OPEN: status.LAT_OPEN,
         LON_OPEN: status.LON_OPEN,
@@ -22,8 +26,8 @@ export class BXRestMapTimeMan {
         LON_CLOSE: status.LON_CLOSE,
         TZ_OFFSET: status.TZ_OFFSET
       }
-      if(status.TIME_FINISH_DEFAULT) {
-        res.TIME_FINISH_DEFAULT = (status.TIME_FINISH_DEFAULT) ? new Date(status.TIME_FINISH_DEFAULT) : undefined
+      if (status.TIME_FINISH_DEFAULT) {
+        res.TIME_FINISH_DEFAULT = new Date(status.TIME_FINISH_DEFAULT)
       }
       return res
     }

@@ -21,6 +21,9 @@ export class BXRestMapCrmCompany {
    * Преобразует компанию из HTTP формата в локальный
    */
   static httpToLocal(company: iBXRestCrmCompanyHttp): iBXRestCrmCompany {
+    const employees = company.EMPLOYEES || undefined
+    const numericEmployees = Number(employees)
+
     return Object.assign(clone(company), {
       ID: toNum(company.ID),
       LEAD_ID: company.LEAD_ID ? toNum(company.LEAD_ID) : undefined,
@@ -31,7 +34,7 @@ export class BXRestMapCrmCompany {
       DATE_MODIFY: company.DATE_MODIFY ? toDate(company.DATE_MODIFY) : undefined,
       OPENED: company.OPENED ? toBool(company.OPENED) : undefined,
       IS_MY_COMPANY: company.IS_MY_COMPANY ? toBool(company.IS_MY_COMPANY) : undefined,
-      EMPLOYEES: company.EMPLOYEES ? toNum(company.EMPLOYEES) : undefined,
+      EMPLOYEES: Number.isNaN(numericEmployees) ? employees : numericEmployees,
       REVENUE: company.REVENUE ? toNum(company.REVENUE) : undefined
     })
   }

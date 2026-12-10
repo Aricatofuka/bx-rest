@@ -127,11 +127,11 @@ export const REQUIRED_READ_METHODS = [
     client.documentGenerator.document.get(params)),
   defineReadMethod('documentgenerator.document.getfields', { id: 1 }, (client, params) =>
     client.documentGenerator.document.getFields(params)),
-  defineReadMethod('documentgenerator.region.get', { id: 1 }, (client, params) =>
+  defineReadMethod('documentgenerator.region.get', { id: '1' }, (client, params) =>
     client.documentGenerator.region.get(params)),
-  defineReadMethod('documentgenerator.template.get', { templateId: 1 }, (client, params) =>
+  defineReadMethod('documentgenerator.template.get', { id: 1 }, (client, params) =>
     client.documentGenerator.template.get(params)),
-  defineReadMethod('documentgenerator.template.getfields', { templateId: 1 }, (client, params) =>
+  defineReadMethod('documentgenerator.template.getfields', { id: 1 }, (client, params) =>
     client.documentGenerator.template.getFields(params)),
 
   defineReadMethod('sale.basketitem.get', { id: 1 }, (client, params) => client.sale.basketItem.get(params)),

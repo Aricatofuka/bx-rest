@@ -63,7 +63,9 @@ for (const source of sources) {
     const relPath = relative(source.dir, filePath).split('\\').join('/')
     typeFiles.push({
       path: `${source.packageName}/${relPath}`,
-      content: readFileSync(filePath, 'utf8')
+      // Monaco получает декларации без .d.ts.map. Убираем ссылку, чтобы Angular
+      // не удалил её вместе с закрывающей кавычкой внутри блока с текстом декларации.
+      content: readFileSync(filePath, 'utf8').replace(/\r?\n\/\/# sourceMappingURL=[^\r\n]*(?=\r?\n?$)/, '')
     })
   }
   console.log(`[generate-typings] ${source.packageName}: ${files.length} файлов .d.ts`)

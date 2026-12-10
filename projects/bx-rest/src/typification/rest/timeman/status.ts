@@ -63,13 +63,13 @@ export interface iBXRestTimeManStatus extends iBXRestTimeManStatusBase {
 /** Ответ timeman.status в сыром виде от API */
 export interface iBXRestTimeManStatusHttp extends iBXRestTimeManStatusBase {
   /** Дата начала рабочего дня в ISO-8601 */
-  TIME_START: string | null
+  TIME_START?: string | null
   /** Дата завершения рабочего дня в ISO-8601 */
-  TIME_FINISH: string | null
+  TIME_FINISH?: string | null
   /** Длительность рабочего дня в HH:MM:SS */
-  DURATION: string
+  DURATION?: string | null
   /** Суммарная длительность перерывов в HH:MM:SS */
-  TIME_LEAKS: string
+  TIME_LEAKS?: string | null
   /** Дефолтное значение закрытого дня */
   TIME_FINISH_DEFAULT?: string
 }
@@ -79,21 +79,21 @@ interface iBXRestTimeManStatusBase {
   /** Статус текущего рабочего дня */
   STATUS: BXRestTimeManStatusDay,
   /** Требуется подтверждение руководителем (false если ждет) */
-  ACTIVE: boolean
+  ACTIVE?: boolean
   /** IP при открытии дня */
-  IP_OPEN: string
+  IP_OPEN?: string
   /** IP при закрытии дня */
-  IP_CLOSE: string
+  IP_CLOSE?: string | null
   /** Широта точки начала дня */
-  LAT_OPEN: number
+  LAT_OPEN?: number
   /** Долгота точки начала дня */
-  LON_OPEN: number
+  LON_OPEN?: number
   /** Широта точки окончания дня */
-  LAT_CLOSE: number
+  LAT_CLOSE?: number
   /** Долгота точки окончания дня */
-  LON_CLOSE: number
+  LON_CLOSE?: number
   /** Смещение часового пояса начала дня */
-  TZ_OFFSET: number
+  TZ_OFFSET?: number
 }
 
 /** Настройки учета рабочего времени пользователя */

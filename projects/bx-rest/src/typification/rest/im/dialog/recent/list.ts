@@ -60,6 +60,7 @@ export interface iBXRestImDialogRecentListMessageBase {
 }
 
 export interface iBXRestImDialogRecentListUserData extends iBXRestImDialogRecentListUserDataBase {
+  /** Для дат без года используется 2000 год. */
   birthday?: Date | false
   last_activity_date?: Date
   mobile_last_date?: Date | false
@@ -67,7 +68,7 @@ export interface iBXRestImDialogRecentListUserData extends iBXRestImDialogRecent
 
 export interface iBXRestImDialogRecentListUserDataHttp extends iBXRestImDialogRecentListUserDataBase {
   birthday?: string | false
-  last_activity_date?: string
+  last_activity_date?: string | false
   mobile_last_date?: string | false
 }
 
@@ -90,6 +91,13 @@ export interface iBXRestImDialogRecentListUserDataBase {
   status?: string
   idle?: string | false
   absent?: string | false
+}
+
+/** Настройки личного диалога в поле chat */
+export interface iBXRestImDialogRecentListDirectChatData {
+  text_field_enabled: boolean
+  background_id: number | null
+  mute_list: number[]
 }
 
 // Объект чата (если type === 'chat')
@@ -158,8 +166,8 @@ export interface iBXRestImDialogRecentListLinesDataBase {
 
 
 export interface iBXRestImDialogRecentListChatListItem extends iBXRestImDialogRecentListChatListItemBase {
-  /** Уникальный идентификатор (строка chatXXX или число) */
-  id: number
+  /** Числовой идентификатор пользователя или строковый идентификатор чата вида chatXXX */
+  id: number | string
   /** Дата последнего обновления чата */
   date_update: Date
   /** Информация об открытой линии */
@@ -167,7 +175,7 @@ export interface iBXRestImDialogRecentListChatListItem extends iBXRestImDialogRe
   /** Последнее сообщение */
   message: iBXRestImDialogRecentListMessage
   /** Информация о чате, если доступна */
-  chat?: iBXRestImDialogRecentListChatData
+  chat?: iBXRestImDialogRecentListChatData | iBXRestImDialogRecentListDirectChatData
   /** Информация о пользователе */
   user?: iBXRestImDialogRecentListUserData
 }
@@ -175,7 +183,7 @@ export interface iBXRestImDialogRecentListChatListItem extends iBXRestImDialogRe
 
 export interface iBXRestImDialogRecentListChatListItemHttp extends iBXRestImDialogRecentListChatListItemBase {
   /** Уникальный идентификатор (строка chatXXX или число) */
-  id: string
+  id: string | number
   /** Дата последнего обновления чата */
   date_update: string
   /** Информация об открытой линии */
@@ -183,7 +191,7 @@ export interface iBXRestImDialogRecentListChatListItemHttp extends iBXRestImDial
   /** Последнее сообщение */
   message: iBXRestImDialogRecentListMessageHttp
   /** Информация о чате, если доступна */
-  chat?: iBXRestImDialogRecentListChatDataHttp
+  chat?: iBXRestImDialogRecentListChatDataHttp | iBXRestImDialogRecentListDirectChatData
   /** Информация о пользователе */
   user?: iBXRestImDialogRecentListUserDataHttp
 
@@ -208,7 +216,7 @@ export interface iBXRestImDialogRecentListChatListItemBase {
   /** Признак непрочитанного чата */
   unread: boolean
   /** Информация о чате, если доступна */
-  chat?: iBXRestImDialogRecentListChatDataBase
+  chat?: iBXRestImDialogRecentListChatDataBase | iBXRestImDialogRecentListDirectChatData
   /** Информация об открытой линии */
   lines?: iBXRestImDialogRecentListLinesDataBase
   /** Информация о пользователе */

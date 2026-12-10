@@ -10,7 +10,8 @@ export interface iBXRestCrmCompany extends iBXRestCrmCompanyBase {
   DATE_MODIFY?: Date
   OPENED?: boolean
   IS_MY_COMPANY?: boolean
-  EMPLOYEES?: number
+  /** Код диапазона численности из справочника EMPLOYEES. Числовые коды возвращаются как числа. */
+  EMPLOYEES?: string | number
   REVENUE?: number
 }
 
@@ -24,7 +25,7 @@ export interface iBXRestCrmCompanyHttp extends iBXRestCrmCompanyBase {
   DATE_MODIFY?: string
   OPENED?: iBXRestYesNo
   IS_MY_COMPANY?: iBXRestYesNo
-  EMPLOYEES?: string
+  EMPLOYEES?: string | null
   REVENUE?: string
 }
 

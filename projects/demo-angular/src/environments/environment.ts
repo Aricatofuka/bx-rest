@@ -62,9 +62,9 @@ export const environment = {
 
     'documentgenerator.document.get': { id: 1 },
     'documentgenerator.document.getfields': { id: 1 },
-    'documentgenerator.region.get': { id: 1 },
-    'documentgenerator.template.get': { templateId: 1 },
-    'documentgenerator.template.getfields': { templateId: 1 },
+    'documentgenerator.region.get': { id: '1' },
+    'documentgenerator.template.get': { id: 1 },
+    'documentgenerator.template.getfields': { id: 1 },
 
     'sale.basketitem.get': { id: 1 },
     'sale.basketproperties.get': { id: 1 },
